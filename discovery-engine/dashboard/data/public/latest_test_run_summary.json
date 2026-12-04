@@ -1,0 +1,14 @@
+{
+  "test_name": "5-record n8n smoke test",
+  "recorded_at": "2026-12-03",
+  "source": "Counts transcribed from the user's actual n8n execution output shared in this conversation; not a live Google Sheets read.",
+  "evidence_records_processed": 5,
+  "valid_records": 3,
+  "incomplete_records": 2,
+  "aggregate_groups": 3,
+  "bias_analysis_valid_records": 3,
+  "bias_analysis_negative": 3,
+  "bias_analysis_positive": 0,
+  "bias_analysis_neutral": 0,
+  "limitations": "The row-level Evidence_Log and Analysis_Results from this run were not included in the project ZIP. These summary counts must not be used as row-level review evidence or merged into the older local CSV snapshot."
+}

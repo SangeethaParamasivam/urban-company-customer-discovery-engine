@@ -1,0 +1,5 @@
+﻿source,raw_records,raw_share_pct,processed_records,processed_share_pct,eligible_records,eligible_share_pct,valid_records,valid_share_pct
+Google Play Store,1361,84.48,96,87.27,84,87.5,37,97.37
+Apple App Store,245,15.21,11,10.0,11,11.46,1,2.63
+Trustpilot,3,0.19,1,0.91,1,1.04,0,0.0
+Earnings Call,2,0.12,2,1.82,0,0.0,0,0.0

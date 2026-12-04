@@ -1,0 +1,61 @@
+﻿metric,value,notes
+generated_utc,2026-12-03T04:54:04Z,
+workbook_name,Urban Company Reviews.xlsx,
+raw_sheet_rows,1611,
+raw_sheet_columns,10,"Date, Rating, Title, Review, App version, Helpful votes, Developer reply, Reply date, Review URL, Source"
+raw_total_records,1611,
+raw_earnings_call_records,2,Excluded by Source matching earnings call / investor call / transcript.
+raw_quick_service_records,129,Excluded when Title + Review matches insta help / insta maid / insta active.
+raw_eligible_customer_feedback_records,1480,
+raw_eligible_share_pct,91.87,
+raw_missing_review_text_records,0,
+raw_duplicate_review_ids,0,Rows sharing an extracted review ID or fallback hash.
+raw_duplicate_review_ids_extra,0,Extra rows beyond the first in each duplicate group.
+raw_distinct_review_ids,1611,
+raw_exact_text_date_source_repeat_rows,63,"Rows with identical normalized Title + Review, Source and Date; usually different users and review IDs, so not auto-deduplicated."
+raw_exact_text_date_source_repeat_extra,38,
+raw_non_ascii_reviews,176,"Any non-ASCII character, including punctuation and emoji."
+raw_non_ascii_letters_reviews,0,
+raw_devanagari_reviews,0,
+raw_other_non_latin_script_reviews,0,
+raw_hinglish_marker_reviews,8,Heuristic: at least two distinct Hinglish markers in Latin text.
+raw_mean_rating,3.29,
+raw_1_star_records,613,
+raw_2_star_records,49,
+raw_3_star_records,47,
+raw_4_star_records,61,
+raw_5_star_records,839,
+raw_date_min,2018-06-06,
+raw_date_max,2026-11-26,
+raw_review_chars_min,2,
+raw_review_chars_median,167.0,
+raw_review_chars_mean,265.81,
+raw_review_chars_max,2385,
+processed_evidence_source,public_snapshot,Public redacted snapshot when available; otherwise the workbook Evidence_Log sheet.
+processed_snapshot_rows,110,Includes excluded records kept for the audit trail.
+processed_eligible_rows,96,
+processed_excluded_rows,14,Earnings call or quick-service records in the snapshot.
+processed_valid_rows,57,Eligible and quote-verified records used in dashboard aggregates.
+processed_incomplete_rows,39,Eligible but quote unverified or missing.
+processed_valid_share_of_eligible_pct,59.38,
+processed_quote_verified_rows,65,
+processed_quote_unverified_rows,43,
+processed_quote_missing_rows,2,
+processed_human_review_flagged_rows,0,
+processed_confidence_high_rows,110,
+processed_confidence_medium_rows,0,
+processed_confidence_low_rows,0,
+processed_deterministic_positive_repeat_rows,0,Deterministic first-person rule on eligible snapshot records.
+processed_deterministic_negative_repeat_rows,6,Deterministic first-person rule on eligible snapshot records.
+processed_deterministic_mixed_repeat_rows,0,Deterministic first-person rule on eligible snapshot records.
+processed_deterministic_unclear_repeat_rows,90,Deterministic first-person rule on eligible snapshot records.
+analysis_results_rows,33,
+analysis_results_mentions_sum,110,Legacy LLM aggregate; may include records the corrected pipeline marks Incomplete.
+bias_analysis_rows,1,
+legacy_bias_total_analyzed_reviews,109,Legacy Bias_Analysis sheet; retained to show the difference from the corrected valid-only view.
+legacy_bias_negative_reviews,106,Legacy Bias_Analysis sheet; retained to show the difference from the corrected valid-only view.
+legacy_bias_positive_reviews,3,Legacy Bias_Analysis sheet; retained to show the difference from the corrected valid-only view.
+legacy_bias_neutral_reviews,0,Legacy Bias_Analysis sheet; retained to show the difference from the corrected valid-only view.
+test_reviews_rows,28,
+n8n_testdata_rows,126,
+note_live_execution,Not run,"This audit is offline; no n8n, Google Sheets, or LLM call was made."

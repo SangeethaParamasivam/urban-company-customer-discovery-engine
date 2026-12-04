@@ -1,0 +1,16 @@
+Offline validation results — 2026-12-03
+
+Python: 17/17 passed
+Command: python -B -m unittest discover -s discovery-engine/tests -v
+
+JavaScript workflow-node tests: 16/16 passed
+Command: node discovery-engine/workflows/tests/test_workflow_nodes.js
+
+Python source compilation: PASS (all .py files under discovery-engine compiled in memory)
+JavaScript syntax validation: PASS (all workflow source/test .js files passed node --check)
+Main workflow JSON parse: PASS (17 nodes; 12 connection groups)
+Protected workflow/Google Sheets structure comparison: PASS
+Maintained JS/prompt source synchronisation: PASS
+Dashboard derived data reconciliation: PASS
+Live n8n/Google Sheets/Ollama execution: NOT RUN (not authorised)
+Browser-based Streamlit smoke test: NOT RUN

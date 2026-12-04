@@ -1,0 +1,45 @@
+﻿metric,value,category,notes
+generated_utc,2026-12-04T02:28:04Z,meta,
+raw_total_records,1611,funnel,Raw workbook rows collected.
+raw_earnings_call_records,2,funnel,Excluded investor/earnings-call records.
+raw_quick_service_records,129,funnel,Excluded Insta Help / Insta Maid / Insta Active records.
+raw_eligible_customer_feedback_records,1480,funnel,Raw customer-feedback records before the processed-snapshot subset.
+raw_duplicate_review_ids_extra,0,funnel,Extra rows with a repeated extracted review ID.
+raw_exact_text_date_source_repeat_extra,38,funnel,Exact-text repeats retained because they have distinct review IDs/users.
+processed_snapshot_rows,110,funnel,"Evidence Log snapshot rows, including excluded records."
+processed_eligible_rows,96,funnel,Eligible customer-feedback rows in the snapshot.
+processed_excluded_rows,14,funnel,Earnings-call or quick-service rows retained in the snapshot.
+processed_valid_rows,38,quality,"Eligible rows passing quote, taxonomy, sentiment, confidence, subtheme, and human-review checks."
+processed_incomplete_rows,58,quality,Eligible rows whose evidence quote is not an exact substring or is missing.
+processed_quote_verified_rows,65,quality,
+processed_quote_unverified_rows,43,quality,
+processed_quote_missing_rows,2,quality,
+processed_human_review_flagged_rows,72,quality,
+processed_negative_rows,37,quality,Valid records only.
+processed_positive_rows,1,quality,Valid records only.
+processed_neutral_rows,0,quality,Valid records only.
+repeat_positive_valid_rows,0,repeat,Deterministic personal-behaviour rule plus explicit negative future-reliance warning detection; LLM fields ignored.
+repeat_negative_valid_rows,1,repeat,Deterministic personal-behaviour rule plus explicit negative future-reliance warning detection; LLM fields ignored.
+repeat_mixed_valid_rows,0,repeat,Deterministic personal-behaviour rule plus explicit negative future-reliance warning detection; LLM fields ignored.
+repeat_unclear_valid_rows,37,repeat,Deterministic personal-behaviour rule plus explicit negative future-reliance warning detection; LLM fields ignored.
+severity_0_valid_rows,10,severity,Deterministic severity; LLM severity is ignored.
+severity_1_valid_rows,1,severity,Deterministic severity; LLM severity is ignored.
+severity_2_valid_rows,4,severity,Deterministic severity; LLM severity is ignored.
+severity_3_valid_rows,17,severity,Deterministic severity; LLM severity is ignored.
+severity_4_valid_rows,6,severity,Deterministic severity; LLM severity is ignored.
+subtheme_groups,9,coverage,Valid-only aggregate groups after alias normalisation.
+theme_groups,6,coverage,
+source_count,4,coverage,
+language_hinglish_marker_reviews,8,coverage,Heuristic: at least two distinct Hinglish markers in Latin text.
+language_non_ascii_reviews,176,coverage,"Any non-ASCII character, including punctuation and emoji."
+language_devanagari_reviews,0,coverage,
+analysis_results_rows,33,legacy,Legacy aggregate rows retained for traceability.
+analysis_results_mentions_sum,110,legacy,Legacy aggregate mentions; the corrected view counts only Valid rows.
+legacy_bias_total_analyzed_reviews,109,legacy,
+legacy_bias_negative_reviews,106,legacy,
+legacy_bias_positive_reviews,3,legacy,
+limit_configured,600,workflow,n8n Limit node value in the corrected Part 1 workflow.
+workflow_run_status,"Part 1 workflow built and node-tested offline; full 1,480-record run pending.",workflow,
+live_execution_status,Not executed in this environment.,workflow,
+target_processed,"500+ raw collected; 1,480 eligible; full run pending.",workflow,
+claim_processed,96 eligible processed / 38 valid in this 110-row snapshot.,workflow,

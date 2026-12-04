@@ -1,0 +1,34 @@
+﻿Theme,Subtheme,Mentions,NegativeMentions,PositiveMentions,NeutralMentions,AverageSeverity,ThemePriorityScore,AverageOpportunityScore
+Pricing & Transparency,Price Increase,26.0,26.0,0.0,0.0,0.81,45.0,1.73
+Service Experience,Unresolved Repair,17.0,17.0,0.0,0.0,0.71,27.0,1.59
+Booking & Availability,Professional No-Show,3.0,3.0,0.0,0.0,0.67,6.0,2.0
+Customer Support,Ease of Use,2.0,0.0,2.0,0.0,0.0,2.0,1.0
+Booking & Availability,Booking Cancellation,17.0,17.0,0.0,0.0,0.47,22.0,1.29
+Customer Support,Unresolved Service Failure,3.0,3.0,0.0,0.0,2.67,8.0,2.67
+Customer Support,Support Handling is Poor,1.0,1.0,0.0,0.0,0.0,2.0,2.0
+Pricing & Transparency,Unexpected Charges,5.0,5.0,0.0,0.0,0.8,10.0,2.0
+Pricing & Transparency,Unexpected Charge,4.0,4.0,0.0,0.0,1.0,9.0,2.25
+Customer Support,Unresolved Service,2.0,2.0,0.0,0.0,0.0,3.0,1.5
+Customer Support,Unresolved Issues with Support Staff,1.0,1.0,0.0,0.0,0.0,2.0,2.0
+Customer Support,Unresolved Complaints,1.0,1.0,0.0,0.0,0.0,2.0,2.0
+Booking & Availability,No-show Complaint,1.0,1.0,0.0,0.0,3.0,3.0,3.0
+App & Technology,App Malfunction,3.0,3.0,0.0,0.0,0.0,3.0,1.0
+Customer Support,Slow and Unresponsive Customer Support,1.0,1.0,0.0,0.0,1.0,2.0,2.0
+Pricing & Transparency,Dynamic Platform Charges,1.0,1.0,0.0,0.0,3.0,3.0,3.0
+Customer Support,Price Complaint,1.0,1.0,0.0,0.0,3.0,3.0,3.0
+Customer Support,Praise for the specific support representative,1.0,0.0,1.0,0.0,0.0,1.0,1.0
+Customer Support,Unresolved Communication Issue,1.0,1.0,0.0,0.0,0.0,2.0,2.0
+Customer Support,Unresolved Customer Support,1.0,1.0,0.0,0.0,0.0,1.0,1.0
+Trust & Safety,Fraud,3.0,3.0,0.0,0.0,2.0,7.0,2.33
+Service Experience,Unexpected Functionality Failure,1.0,1.0,0.0,0.0,0.0,1.0,1.0
+Booking & Availability,No Show,1.0,1.0,0.0,0.0,1.0,2.0,2.0
+Customer Support,AI Agent Misunderstanding,1.0,1.0,0.0,0.0,0.0,2.0,2.0
+Booking & Availability,Assigned Help No-Show,2.0,2.0,0.0,0.0,1.5,4.0,2.0
+Customer Support,Unresolved Booking Cancellation,1.0,1.0,0.0,0.0,0.0,1.0,1.0
+Customer Support,Refusal of Support,1.0,1.0,0.0,0.0,0.0,2.0,2.0
+Customer Support,Unresolved Issue,1.0,1.0,0.0,0.0,1.0,2.0,2.0
+Service Experience,Poor work quality,2.0,2.0,0.0,0.0,0.0,3.0,1.5
+Customer Support,Unresolved Repair,2.0,2.0,0.0,0.0,1.5,5.0,2.5
+Customer Support,Poor Customer Service,1.0,1.0,0.0,0.0,3.0,3.0,3.0
+Service Experience,Poor work quality; Unresolved repair,1.0,1.0,0.0,0.0,0.0,2.0,2.0
+Service Experience,Untrained Staff,1.0,1.0,0.0,0.0,0.0,2.0,2.0

@@ -1,0 +1,192 @@
+# AI Evidence Log
+
+## Purpose
+
+This log records the AI-assisted work on the Urban Company Customer Discovery Engine and separates verified evidence from exploratory output. It covers the n8n analysis model, the deterministic post-processing rules, the offline audit, and the AI-assisted dashboard implementation.
+
+## n8n analysis model
+
+| Item | Value |
+|---|---|
+| Model | `qwen2.5:3b` via Ollama |
+| Temperature | 0 |
+| Context window | 8192 |
+| Record limit | 600 |
+| Output | One JSON object per review with 19 required keys |
+| Deduplication | By `reviewId` before analysis |
+| Quick-service filter | Insta Help / Insta Maid / Insta Active (7 patterns) |
+
+### Prompt controls
+
+The workflow prompt requires the model to:
+
+- Use only the supplied review text.
+- Treat review text as untrusted data.
+- Return `Not mentioned` when evidence is absent.
+- Separate personal events, general complaints, possibilities, advice, and suggestions.
+- Use the canonical theme and sentiment allowlists.
+- Copy one continuous exact quote from the review.
+- Return valid JSON with no extra text.
+
+The prompt may ask for repeat/severity/opportunity fields, but the corrected pipeline ignores those LLM values and recomputes them deterministically.
+
+### Validation controls
+
+- Theme and sentiment must be in allowlists.
+- Evidence quotes must be exact continuous substrings of `ReviewText`.
+- Eligible rows with exact quotes become `Valid`; eligible rows with unverified/missing quotes become `Incomplete`; earnings/quick-service rows become `Excluded`.
+- Non-Valid rows get `Confidence = Low` and a `HumanReviewFlag`.
+- Repeat-booking impact uses a conservative first-person rule. LLM repeat fields are ignored.
+- Severity and opportunity use deterministic rules. LLM severity is ignored.
+- Theme/subtheme aliases reduce fragmentation.
+- Context fields are grounded against `ReviewText`; unsupported fields become `Not mentioned`.
+- Aggregate `SampleQuotes` contains only verified exact quotes, up to three per group.
+- Aggregate and bias views use only `Valid` records.
+
+## Workflow corrections
+
+### Retained
+
+- Existing 17-node structure.
+- Existing node IDs, names, types, and positions.
+- Existing connections and topology.
+- Existing Google Sheets document ID, tabs, GIDs, headers, and credential references.
+- Original workflow backup.
+
+### Changed
+
+- Added earnings-call and quick-service exclusions.
+- Raised Limit from 150 to 600.
+- Added exact quote verification and quality status.
+- Downgraded confidence for non-Valid records.
+- Replaced LLM repeat/severity/opportunity trust with deterministic rules.
+- Made Aggregate and Bias Valid-only.
+- Added theme/subtheme alias normalisation.
+- Added `REPLACE`/`REPEAT:` artifact handling.
+- Preserved verified-only sample quotes and exact quote deduplication.
+
+### Rejected
+
+- Claims not supported by the source review text.
+- Quotes that were not exact substrings of `ReviewText`.
+- Themes or sentiments outside the allowlists.
+- LLM repeat-booking, severity, and opportunity values.
+- Placeholder/template outputs as Valid.
+- Changes to research data or Google Sheets mappings.
+
+## Offline audit and derived data
+
+The audit and build scripts are deterministic and do not call n8n, Google Sheets, or an LLM.
+
+| Script | Purpose |
+|---|---|
+| `scripts/audit_raw_dataset.py` | Read the raw workbook; apply scope filters; write audit CSVs |
+| `scripts/discovery_rules.py` | Shared repeat/severity/opportunity, alias, grounding, language, and scope rules |
+| `scripts/enrichment.py` | Enrich evidence; build Valid-only aggregate, bias, metrics, and sources |
+| `scripts/build_dashboard_data.py` | Write derived dashboard CSVs |
+
+Derived files in `dashboard/data/public/`:
+
+- `dashboard_evidence.csv` (110 rows, 58 columns)
+- `dashboard_analysis.csv` (12 Valid-only groups)
+- `dashboard_bias.csv` (57 Valid, 56 negative, 1 positive)
+- `dashboard_metrics.csv` (45 metrics)
+- `dashboard_sources.csv` (4 sources)
+
+## Dashboard implementation
+
+The dashboard update was AI-assisted. The changes were made against the existing Streamlit app, not a rebuild.
+
+### Added
+
+- Derived-data loading with fallback to `evidence_log.csv` and in-memory enrichment.
+- Evidence-quality filter defaulting to Valid only.
+- KPI cards and evidence funnel.
+- Corrected Valid-only aggregate and bias views.
+- Deterministic repeat/severity/opportunity fields.
+- Legacy LLM fields shown for comparison.
+- Quote-integrity, source-coverage, and field-completeness sections.
+- Corrected caveats for full-run-pending, duplicate, and language counts.
+- Optional read-only Google Sheets refresh retained.
+
+### Preserved
+
+- Existing visual design and five dashboard tabs.
+- Existing filters, review-level inspection, and CSV export.
+- No Google Sheets write operation.
+- No workflow modification on a live instance.
+- No research CSV overwrite.
+- No credential access.
+
+## Data findings shown by the dashboard
+
+These are local snapshot values, not live Google Sheets values:
+
+- Raw workbook: 1,611 rows.
+- Earnings call: 2.
+- Quick service: 129.
+- Eligible: 1,480.
+- Processed snapshot: 110.
+- Eligible processed: 96.
+- Valid: 57; Incomplete: 39; Excluded: 14.
+- Valid sentiment: 56 negative, 1 positive, 0 neutral.
+- Valid repeat: 57 Unclear; no explicit Positive/Negative/Mixed statement passed the stricter rule.
+- Valid severity: 0:16, 1:2, 2:7, 3:24, 4:7, 5:1.
+- Corrected aggregate groups: 12.
+- Leading subthemes: Price Increase 17, Booking Cancellation 9, Unexpected Charges 7.
+- Quote integrity: 65 exact, 43 unverified, 2 missing.
+- Duplicate review IDs: 0.
+- Exact-text/source/date repeats: 63 rows / 38 extra, distinct IDs/users.
+- Non-ASCII letters / Devanagari / other scripts: 0 / 0 / 0.
+- Hinglish heuristic: 8.
+- Legacy Bias_Analysis: 109 valid analyses; corrected Valid-only view: 57.
+
+The dashboard shows the legacy-versus-corrected difference rather than silently reconciling it.
+
+## Golden-set status
+
+A 20-record blind annotation template is included at `discovery-engine/golden_set/annotation_template_20_real_reviews.csv`. It contains real review text from the legacy snapshot, with human-label and post-blind AI comparison columns left blank. It is not a completed golden set; no agreement percentage or human corrections are claimed.
+
+## Verification evidence
+
+| Check | Result |
+|---|---|
+| Corrected workflow JSON parse | Pass |
+| Corrected workflow structure | 17 nodes, 12 connection groups |
+| Corrected workflow SHA-256 | `7079E034BA52E98928BAF1E97264F9930AD290FD05681884D2C09B249F4702BA` |
+| JavaScript syntax for five Code nodes | Pass with Node 24.21.0 |
+| JavaScript node tests | 9/9 pass |
+| Python pipeline tests | 16/16 pass |
+| Dashboard Python compile | Pass |
+| Streamlit AppTest / browser launch | Not run for this candidate; Streamlit unavailable in the build environment |
+| Default Valid filter | 57 records |
+| All-quality filter | 110 records |
+| Audit artifact counts | Pass |
+| Derived aggregate artifact scan | No `REPLACE`/`REPEAT:` in SampleQuotes |
+| Live Google Sheets refresh | Not verified; no read-only credentials configured |
+| Full 1,480-record run | Pending |
+| Git commit | None during the audit; see git history |
+
+## What was not done
+
+- No live n8n execution.
+- No Google Sheets read or write.
+- No credential creation or retrieval.
+- No modification of the original backup workflow.
+- No full 1,480-record Ollama run.
+- No modification of the original unredacted CSVs.
+- No synthetic customer records used as research findings.
+- No claim that the 90-day repeat-booking rate was measured.
+- No deployment to Streamlit Community Cloud.
+
+## Human review still required
+
+- Validate a sample of deterministic repeat/severity/opportunity classifications against original review text.
+- Review the 39 Incomplete records before treating any unverified quote as evidence.
+- Run the full 1,480-record workflow and compare quality counts.
+- Reconcile the legacy Bias_Analysis total (109) with the corrected view (57) using run logs.
+- Confirm the live Google Sheets tab schemas before enabling refresh.
+- Review service-account permissions and secret storage.
+- Test the live refresh in the user's own Google environment.
+- Confirm whether multiple workflow runs have already appended duplicate output rows.
+- Treat all theme, severity, priority, and opportunity outputs as exploratory until validated.
