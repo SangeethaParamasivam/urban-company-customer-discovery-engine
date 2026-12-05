@@ -127,7 +127,7 @@ A safe 8-review sample in the input format is included at `discovery-engine/samp
 
 ### 2. Execute the existing n8n workflow
 
-The workflow file is `discovery-engine/workflows/Urban Company Customer Discovery Engine FINAL - PART 1 COMPLETE.json` (17 nodes). The repository does not host a public n8n instance, so you run it in your own n8n.
+The workflow file is `discovery-engine/workflows/Urban Company Customer Discovery Engine FINAL - PART 1 COMPLETE.json` (15 nodes). The repository does not host a public n8n instance, so you run it in your own n8n.
 
 1. **Import** the JSON into n8n (Workflows → Import from file).
 2. **Create your own copy** of the spreadsheet with these four tabs and exact headers (spelling, case and order must match):

@@ -1,8 +1,9 @@
 """Verify that protected structures are unchanged against audit/protected_baseline.json.
 
-Checks the n8n workflow (17 node IDs/names/types/positions/credentials, all parameters except
+Checks the n8n workflow (15 retained node IDs/names/types/positions/credentials, all parameters except
 Code-node bodies, connections, Google Sheets documents/tabs/column schemas/mappings), that only the
 allowed Code node changed, and that the source review text/IDs in evidence_log.csv are unchanged.
+The two disconnected Sample Reviews Set nodes are explicitly excluded from the protected baseline.
 
 Usage: python scripts/verify_protected_structures.py        (exit code 0 = all protected items unchanged)
 """
@@ -20,6 +21,10 @@ BASELINE = ENGINE.parent / "audit" / "protected_baseline.json"
 WORKFLOW = ENGINE / "workflows" / "Urban Company Customer Discovery Engine FINAL - PART 1 COMPLETE.json"
 EVIDENCE = ENGINE / "dashboard" / "data" / "public" / "evidence_log.csv"
 ALLOWED_CODE_CHANGES = {"Parse Analysis"}  # changed deliberately in the final completion pass
+REMOVED_NODE_IDS = {
+    "febeff0f-e185-4c6f-a3b6-8b18de7d3d82",
+    "364c169c-38d5-4a62-8b8b-c67e514754e4",
+}
 
 
 def _sha(text: str) -> str:
@@ -32,6 +37,7 @@ def verify() -> list[tuple[str, bool, str]]:
     results: list[tuple[str, bool, str]] = []
     nodes = {n["id"]: n for n in wf["nodes"]}
     results.append(("Node count and IDs", set(nodes) == set(base["nodes"]), f"{len(nodes)} nodes"))
+    results.append(("Disconnected sample nodes removed", not (set(nodes) & REMOVED_NODE_IDS), ""))
     for key, label in [("name", "names"), ("type", "types"), ("position", "positions"), ("credentials", "credential references")]:
         same = all(nodes[i].get(key) == b.get(key) for i, b in base["nodes"].items() if i in nodes)
         results.append((f"Node {label}", same, ""))

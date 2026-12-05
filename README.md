@@ -55,7 +55,7 @@ The model only proposes. Quote verification, field grounding, taxonomy reconcili
 
 | Layer | Technology |
 |---|---|
-| Workflow orchestration | n8n (17-node workflow JSON) |
+| Workflow orchestration | n8n (15-node workflow JSON) |
 | Language model | Ollama `qwen2.5:3b`, temperature 0, 8192 context |
 | Workflow code nodes | JavaScript |
 | Data processing and tests | Python (pandas) |

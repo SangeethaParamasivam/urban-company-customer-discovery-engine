@@ -3,7 +3,7 @@
 | # | Item | Status | Notes |
 |---|---|---|---|
 | 1 | Final project ZIP `UrbanCompany_Customer_Discovery_Engine_FINAL.zip` | Done | Delivered with `UrbanCompany_Customer_Discovery_Engine_FINAL.zip.sha256`. A ZIP cannot contain its own checksum, so the SHA-256 is a separate file. |
-| 2 | Final n8n workflow JSON | Done | `discovery-engine/workflows/Urban Company Customer Discovery Engine FINAL - PART 1 COMPLETE.json` (17 nodes). SHA-256 in `WORKFLOW_GUIDE.md`. |
+| 2 | Final n8n workflow JSON | Done | `discovery-engine/workflows/Urban Company Customer Discovery Engine FINAL - PART 1 COMPLETE.json` (15 nodes). SHA-256 in `WORKFLOW_GUIDE.md`. |
 | 3 | Import and run instructions | Done | `README.md`, `USER_GUIDE.md` |
 | 4 | Safe sample input | Done | `discovery-engine/sample_input/n8n_testdata_sample_8_real_reviews.csv` (8 real reviews, original text) |
 | 5 | Required sheet headers documented | Done | `USER_GUIDE.md` (generated from the workflow) |

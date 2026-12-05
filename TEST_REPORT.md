@@ -4,7 +4,9 @@ Run date (UTC) for the detailed build-environment run: 2026-12-04 02:32
 Environment for that run: Python 3.12.3, Node v22.23.5, pandas 3.0.6, Linux  
 All commands in the detailed section were executed from the project folder in an offline sandbox; the output below is the actual captured output.
 
-> **Final handover re-run (2026-12-04, Windows, Node v24.21.0).** Only the Node workflow-node suite was re-executed: **26/26 passed**. The Python/pandas-dependent checks (unit tests, protected-structure verifier, JS-vs-Python parity, derived-CSV reproduction, Streamlit AppTest) could **not** be re-run because the environment's Application Control policy blocks the pandas DLL (`pandas/_libs/tslibs/...`). The build-environment results below are retained as historical evidence; they are **not** claimed as a final-pass execution. No code or data was changed between those runs and this documentation pass.
+> **Final handover re-run (2026-12-04, Windows, Node v24.21.0).** Only the Node workflow-node suite was re-executed: **26/26 passed**. The Python/pandas-dependent checks (unit tests, protected-structure verifier, JS-vs-Python parity, derived-CSV reproduction, Streamlit AppTest) could **not** be re-run because the environment's Application Control policy blocks the pandas DLL (`pandas/_libs/tslibs/...`). No code or data was changed between those 2026-12-04 runs and that documentation pass.
+>
+> **Cleanup-pass re-run (2026-12-05, Windows, Node v24.21.0).** Removed the two disconnected sample Set nodes, regenerated the workflow (**15 nodes**, 12 connection groups), and added 21 regression tests. The Node suite now passes **47/47**; the protected-structure verifier passes with 15 nodes; modified Python files pass `py_compile`. The pandas-dependent Python unit/parity/derived-CSV checks remain blocked by the same Application Control policy.
 
 ## Summary
 
@@ -215,6 +217,39 @@ Environment: Windows, Node v24.21.0, Python 3.14/3.15 with pandas present but un
 | Human or semantic-model validation | **Not done** — no human labels or agreement rates exist |
 
 The 26 Node tests are the only automated checks executed in the final handover environment. Everything in the build-environment section above remains historical evidence and must be described as such.
+
+## Cleanup pass (2026-12-05)
+
+This pass removed the two disconnected `Sample Reviews` / `Sample Reviews1` Set nodes, regenerated the workflow JSON, updated the protected baseline, added 21 regression tests, and aligned the JS/Python taxonomy and severity rules.
+
+| Check | Result in cleanup pass |
+|---|---|
+| Workflow regeneration (`build_final_workflow.py`) | **PASS** - 15 nodes, 12 connection groups, 100,120 bytes |
+| Workflow SHA-256 | `658C3B730536EBDFAD25FADA0C0A3C1F19D41A9F5F0B5FEF60E094391479E4B4` |
+| JavaScript workflow-node tests | **PASS - 47/47** |
+| Protected-structure verifier (`verify_protected_structures.py`) | **PASS** - 15 nodes; disconnected sample nodes absent; Sheets schemas 25/16/7 |
+| Python source compilation of modified files | **PASS** |
+| Python/pandas unit, parity and derived-CSV checks | **Not run** - Application Control blocks the pandas DLL |
+| Live n8n, Google Sheets, Ollama, browser dashboard | **Not run** |
+
+The 21 new Node tests cover the ten reconstructed review fixtures, six strict-quote cases, and five theme-allowlist cases. They run in addition to the 26 existing workflow-node tests.
+
+### Ten-record before/after comparison
+
+The "before" values are the legacy/derived fields in `dashboard_evidence.csv` (not a live run). The "after" values are the deterministic parser results asserted by the new fixtures.
+
+| Review fixture | Before | After |
+|---|---|---|
+| Subscription price increase (`2e796528`) | Severity 0; all analytic fields empty | Severity 3; quote accepted; fields stay Not mentioned rather than invented |
+| Refrigerator repair (`816c9168`) | Incomplete; only trigger grounded | Valid; need, expectation, trigger and unmet need grounded; severity 4 |
+| Professional no-show (`0e2f8bf4`) | Valid; support fields already grounded | Valid; Booking & Availability / Professional No-Show; severity 4 preserved |
+| Positive app ease of use (`e99e89e6`) | Incomplete on paraphrased quote | Still Incomplete / Low; paraphrase rejected; theme Convenience |
+| Booking cancellation (`52ab4fb5`) | Valid; need/expectation/unmet need empty | Valid; grounded fields added; explicit reliance risk preserved |
+| Poor customer support (`0397e6af`) | Incomplete; Service Experience / Unresolved Service | Valid; Customer Support / Poor Support Handling |
+| Refund delay (`4eb106b9`) | Incomplete; Pricing & Transparency / Unexpected Charges | Valid; Customer Support / Refund Delay |
+| Poor cleaning (`text_bk73my`) | Incomplete; Professional Quality / Poor Work Quality; severity 0 | Valid; Service Experience / Poor Work Quality; severity 3 |
+| Unexpected charges (`64e9ba53`) | Valid; severity 3 | Valid; severity 3 preserved |
+| Laptop overcharge (`20d5117f`) | Incomplete; Service Experience / Unresolved Repair | Valid; Service Experience / Poor Work Quality; severity 3 |
 
 ## Environment blocker detail
 

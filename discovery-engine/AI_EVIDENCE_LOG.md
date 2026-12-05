@@ -47,7 +47,7 @@ The prompt may ask for repeat/severity/opportunity fields, but the corrected pip
 
 ### Retained
 
-- Existing 17-node structure.
+- Existing 15 connected production nodes.
 - Existing node IDs, names, types, and positions.
 - Existing connections and topology.
 - Existing Google Sheets document ID, tabs, GIDs, headers, and credential references.
@@ -55,6 +55,7 @@ The prompt may ask for repeat/severity/opportunity fields, but the corrected pip
 
 ### Changed
 
+- Removed the two disconnected `Sample Reviews` / `Sample Reviews1` Set nodes (no connections or expression references).
 - Added earnings-call and quick-service exclusions.
 - Raised Limit from 150 to 600.
 - Added exact quote verification and quality status.
@@ -152,11 +153,13 @@ A 20-record blind annotation template is included at `discovery-engine/golden_se
 | Check | Result |
 |---|---|
 | Corrected workflow JSON parse | Pass |
-| Corrected workflow structure | 17 nodes, 12 connection groups |
-| Corrected workflow SHA-256 | `7079E034BA52E98928BAF1E97264F9930AD290FD05681884D2C09B249F4702BA` |
+| Corrected workflow structure | 15 nodes, 12 connection groups |
+| Corrected workflow SHA-256 | `658C3B730536EBDFAD25FADA0C0A3C1F19D41A9F5F0B5FEF60E094391479E4B4` |
 | JavaScript syntax for five Code nodes | Pass with Node 24.21.0 |
-| JavaScript node tests | 26/26 pass (final completion pass) |
-| Python pipeline tests | 16/16 pass in the build environment; **not re-run in the final handover environment** because the pandas DLL was blocked by Application Control |
+| JavaScript node tests | 47/47 pass (cleanup pass) |
+| Protected-structure verifier | Pass (15 nodes; disconnected sample nodes removed) |
+| Python source compilation (modified rules/build/verifier files) | Pass |
+| Python pipeline tests | 33/33 passed in the build environment; **not re-run in the final handover environment** because the pandas DLL was blocked by Application Control |
 | Dashboard Python compile | Pass in the build environment; **not re-run** in the final handover environment |
 | Streamlit AppTest / browser launch | Not run; pandas/Streamlit could not be reintroduced in the final handover environment |
 | Default Valid filter | 38 records |
@@ -165,7 +168,7 @@ A 20-record blind annotation template is included at `discovery-engine/golden_se
 | Derived aggregate artifact scan | No `REPLACE`/`REPEAT:` in SampleQuotes |
 | Live Google Sheets refresh | Not verified; no read-only credentials configured |
 | Full 1,480-record run | Pending |
-| Git commit | None during the audit; see git history |
+| Git commit | Cleanup pass committed; see git history |
 
 ## What was not done
 

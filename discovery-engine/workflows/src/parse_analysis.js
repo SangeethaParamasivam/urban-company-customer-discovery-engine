@@ -216,7 +216,7 @@ const subthemeTheme = {
   "Unexpected Charges": "Pricing & Transparency", "Price Increase": "Pricing & Transparency",
   "Subscription Renewal": "Pricing & Transparency", "Transparent Pricing": "Pricing & Transparency", "Price Complaint": "Pricing & Transparency",
   "Booking Cancellation": "Booking & Availability", "Late Arrival": "Booking & Availability",
-  "Professional No-Show": "Booking & Availability", "Poor Work Quality": "Professional Quality", "Incomplete Work": "Professional Quality",
+  "Professional No-Show": "Booking & Availability", "Poor Work Quality": "Service Experience", "Incomplete Work": "Service Experience",
   "Unprofessional Behaviour": "Professional Quality", "Rude Behaviour": "Professional Quality", "Unresolved Repair": "Service Experience", "Unresolved Service": "Service Experience",
   "Poor Support Handling": "Customer Support", "Support Praise": "Customer Support", "Refund Refused": "Customer Support", "Refund Delay": "Customer Support",
   "App Malfunction": "App & Technology", "Ease of Use": "Convenience", "Property Damage": "Trust & Safety",
@@ -397,7 +397,8 @@ const severityRules = [
       /\b(?:no[- ]?show|did not (?:show|turn up)|didn'?t (?:show|turn up)|never (?:showed|turned up)|not (?:show|turn up))\b/i.test(t) ||
       /\b(?:they|company|urban company|professional|technician|provider|booking|appointment)\b[^.!?;]{0,30}\b(?:cancel|cancelled|canceled|cancellation)\b/i.test(t) ||
       /\b(?:unexpected charge|extra charge|additional charge|cancellation fees?|overcharg\w*|hidden charges?|(?:fee|charge|cost)s? (?:are|were|is|was) hidden|charged more than (?:quoted|expected)|price (?:increase|hike|rise) (?:was |is |felt |seems )?(?:without notice|without informing|without telling|unfair|unreasonable)|(?:prices?|price) (?:increased|went up|hiked|has gone up) (?:without notice|without informing|without telling)|increased the price without (?:notice|informing|telling)|price(?:s)? (?:is|are|was|were) (?:too high|unfair|unreasonable|excessive))\b/i.test(t) ||
-      /\b(?:unresolved|not fixed|not resolved|not solved|still not (?:fixed|resolved|working)|poor (?:service|quality|work)|bad (?:service|experience)|worst|terrible|horrible|rude|unprofessional|untrained|incomplete work|left dirty|not clean|damaged|broke(?:n)?|refused|did not (?:complete|do)|didn'?t (?:complete|do))\b/i.test(t)
+      /\b(?:(?:random|pending|surprise|undisclosed|hidden)\s+(?:pending\s+)?charges?|(?:charges?[^.!?;]{0,20}(?:are|were|is|was|added|applied|levied)[^.!?;]{0,40}(?:random|pending|hidden|unexpected))|(?:increased|hiked|raised)\s+(?:the\s+)?price\b[^;]{0,220}\b(?:not\s+(?:what\s+)?(?:i|we)\s+(?:had\s+)?expected|unfair|unreasonable|cannot|can't|market standard))\b/i.test(t) ||
+      /\b(?:unresolved|not fixed|not resolved|not solved|still not (?:fixed|resolved|working)|poor (?:service|quality|work)|bad (?:service|experience)|worst|terrible|horrible|rude|unprofessional|untrained|incomplete work|left dirty|not clean|remain(?:s|ed)? dirty|damaged|broke(?:n)?|refused|did not (?:complete|do)|didn'?t (?:complete|do))\b/i.test(t)
   },
   {
     level: 2,

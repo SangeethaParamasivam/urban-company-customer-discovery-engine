@@ -48,3 +48,9 @@ This later pass changed documentation only. No workflow JSON, Code-node source, 
 - Updated `SUBMISSION_CHECKLIST.md` and the target GitHub repository status.
 
 Historical figures in dated audit addenda and `audit/pre_final_originals/` are retained as historical records and are explicitly superseded where they conflict with the current figures.
+
+## Cleanup pass (2026-12-05)
+
+- Removed the two disconnected `Sample Reviews` / `Sample Reviews1` Set nodes; regenerated the workflow to **15 nodes / 12 connection groups** with SHA-256 `658C3B730536EBDFAD25FADA0C0A3C1F19D41A9F5F0B5FEF60E094391479E4B4`; updated `audit/protected_baseline.json` and the verifier.
+- Reconciled `Poor Work Quality` and `Incomplete Work` to `Service Experience`; added severity rules for random/pending/hidden charges and explicit unfair price increases in both JS and Python.
+- Added 21 regression tests (ten reconstructed real-review fixtures, six strict-quote cases, five theme-allowlist cases). The Node suite now passes **47/47**; `verify_protected_structures.py` passes at 15 nodes; modified Python files compile. The pandas-dependent Python suite and live integrations remain unrun.

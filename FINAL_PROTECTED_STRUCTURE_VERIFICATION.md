@@ -5,7 +5,8 @@ The verifier was also mutation-tested: temporarily altering a credential referen
 
 ## Verifier output
 ```text
-PASS Node count and IDs [17 nodes]
+PASS Node count and IDs [15 nodes]
+PASS Disconnected sample nodes removed
 PASS Node names
 PASS Node types
 PASS Node positions
@@ -20,7 +21,7 @@ PASS evidence_log.csv column headers and order
 ```
 
 ## What this confirms
-- **n8n:** 17 nodes with identical IDs, names, types, positions and credential references; identical connections; identical workflow-level settings.
+- **n8n:** 15 retained production nodes with identical IDs, names, types, positions and credential references; identical connections; identical workflow-level settings. The two disconnected sample Set nodes were removed and the baseline was updated to 15 nodes.
 - **Google Sheets:** the four Sheets nodes have identical spreadsheet/document references, tab names, column schemas (Analysis_Results 16, Evidence_Log 25, Bias_Analysis 7) and field mappings, append behaviour included. Verified as "all node parameters other than Code-node bodies are identical".
 - **Code nodes:** only `Parse Analysis` changed (its code embeds `workflows/src/parse_analysis.js`); the other four Code nodes are byte-identical (after line-ending normalisation).
 - **Source data:** `ReviewID` and `ReviewText` of all 110 snapshot rows, and the `evidence_log.csv` headers and order, are identical to the baseline.
@@ -36,7 +37,7 @@ PASS evidence_log.csv column headers and order
 | `discovery-engine/workflows/src/evidence_log.js` | yes |
 | `discovery-engine/workflows/src/bias_analysis.js` | yes |
 | `discovery-engine/workflows/src/prompt.txt` | yes |
-| `discovery-engine/workflows/scripts/build_final_workflow.py` | yes |
+| `discovery-engine/workflows/scripts/build_final_workflow.py` | no (cleanup pass removes disconnected sample nodes) |
 | `discovery-engine/data/audit/dataset_audit.csv` | yes |
 | `discovery-engine/data/audit/language_summary.csv` | yes |
 | `discovery-engine/data/audit/processed_quality_summary.csv` | yes |
@@ -47,5 +48,5 @@ PASS evidence_log.csv column headers and order
 | `discovery-engine/dashboard/requirements.txt` | yes |
 
 ## Changed on purpose (not protected structures)
-`workflows/src/parse_analysis.js`, the `Parse Analysis` code inside the workflow JSON, `scripts/discovery_rules.py`, `scripts/enrichment.py`, `dashboard/app.py` (text only), regenerated derived CSVs (`dashboard_*.csv`), tests, and documentation. See `IMPLEMENTATION_NOTE.md`.
+`workflows/src/parse_analysis.js`, the `Parse Analysis` code inside the workflow JSON, `scripts/discovery_rules.py`, `scripts/enrichment.py`, `workflows/scripts/build_final_workflow.py`, `audit/protected_baseline.json`, `dashboard/app.py` (text only), regenerated derived CSVs (`dashboard_*.csv`), tests, and documentation. See `IMPLEMENTATION_NOTE.md`.
 Originals of every modified file are preserved in `audit/pre_final_originals/`.

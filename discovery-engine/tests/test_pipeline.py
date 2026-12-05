@@ -124,6 +124,9 @@ class RuleTests(unittest.TestCase):
         self.assertEqual(rules.deterministic_severity("There was not a safety hazard."), 0)
         self.assertEqual(rules.deterministic_severity("The service was not bad and there were no hidden charges."), 0)
         self.assertEqual(rules.deterministic_severity("The charges are hidden until checkout."), 3)
+        self.assertEqual(rules.deterministic_severity("random pending charges are added."), 3)
+        self.assertEqual(rules.deterministic_severity("Many areas of my kitchen remain dirty specially floor."), 3)
+        self.assertEqual(rules.deterministic_severity("They increased the price by almost 1500 when trying to renew the same plan. This is not I had expected."), 3)
         self.assertEqual(rules.deterministic_severity("I was overcharged for the service."), 3)
         self.assertEqual(rules.deterministic_severity("They increased the price without notice."), 3)
         self.assertEqual(rules.deterministic_severity("The price has gone up again."), 0)
@@ -157,6 +160,8 @@ class RuleTests(unittest.TestCase):
         self.assertEqual(rules.reconcile_theme_subtheme("Professional Quality", "Professional No-Show")[:2], ("Booking & Availability", "Professional No-Show"))
         self.assertEqual(rules.reconcile_theme_subtheme("Customer Support", "Ease of Use")[:2], ("Convenience", "Ease of Use"))
         self.assertEqual(rules.reconcile_theme_subtheme("Customer Support", "Unresolved Repair")[:2], ("Service Experience", "Unresolved Repair"))
+        self.assertEqual(rules.reconcile_theme_subtheme("Professional Quality", "Poor Work Quality")[:2], ("Service Experience", "Poor Work Quality"))
+        self.assertEqual(rules.reconcile_theme_subtheme("Professional Quality", "Incomplete Work")[:2], ("Service Experience", "Incomplete Work"))
         refrigerator_review = (
             "I booked a service appointment for my refrigerator and paid the full amount, including the additional charges requested. "
             "However, the issue remains unresolved. Although a technician had already revisited once, the problem still wasn’t fixed, "

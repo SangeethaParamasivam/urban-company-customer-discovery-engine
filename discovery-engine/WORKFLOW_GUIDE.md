@@ -6,14 +6,14 @@
 
 | Item | Value |
 |---|---|
-| SHA-256 | `6EE24879465A7FF5DDDB5D7E0BD1ACB55CA70C7954A52DB466BBDA2097C5805B` |
-| Size | 101,255 bytes (UTF-8, LF) |
-| Nodes | 17 |
+| SHA-256 | `658C3B730536EBDFAD25FADA0C0A3C1F19D41A9F5F0B5FEF60E094391479E4B4` |
+| Size | 100,120 bytes (UTF-8, LF) |
+| Nodes | 15 |
 | Connection groups | 12 |
 | Limit value | 600 |
 | Quick-service patterns | 7 |
 
-The workflow was built and node-tested offline. It was not imported, executed, deployed, or modified on a live n8n instance. Existing node identities, positions, connections, Google Sheet ID, tab mappings, and credential references are preserved.
+The workflow was built and node-tested offline. It was not imported, executed, deployed, or modified on a live n8n instance. Existing production node identities, positions, connections, Google Sheet ID, tab mappings, and credential references are preserved. The two disconnected `Sample Reviews` Set nodes were removed because they had no connections and no expression references.
 
 ## Flow
 
@@ -37,7 +37,6 @@ The Ollama Chat Model connects to the Basic LLM Chain as its language model.
 
 | Node | Type | Role |
 |---|---|---|
-| Sample Reviews | Set | Sample/branch input fixture |
 | When clicking "Execute workflow" | Manual trigger | Manual execution entry point |
 | Clean Reviews | Code | Normalise source rows, combine Title + Review, derive stable review IDs |
 | Get row(s) in sheet | Google Sheets | Read input rows from `N8n-testdata` |
@@ -49,7 +48,6 @@ The Ollama Chat Model connects to the Basic LLM Chain as its language model.
 | Evidence-Log | Google Sheets | Append review-level rows |
 | Bias Analysis | Code | Build a Valid-only processing and sentiment-bias summary |
 | Bias_Analysis | Google Sheets | Append the bias summary |
-| Sample Reviews1 | Set | Additional sample input fixture |
 | Ollama Chat Model | Ollama chat model | `qwen2.5:3b`, temperature 0, 8192 context |
 | Basic LLM Chain | LLM chain | Review analysis prompt |
 | Limit | Limit | Maximum 600 records |

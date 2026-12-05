@@ -239,7 +239,14 @@ _SEVERITY_3 = [
         re.IGNORECASE,
     ),
     re.compile(
-        r"\b(?:unresolved|not fixed|not resolved|not solved|still not (?:fixed|resolved|working)|poor (?:service|quality|work)|bad (?:service|experience)|worst|terrible|horrible|rude|unprofessional|untrained|incomplete work|left dirty|not clean|damaged|broke(?:n)?|refused|did not (?:complete|do)|didn'?t (?:complete|do))\b",
+        r"\b(?:(?:random|pending|surprise|undisclosed|hidden)\s+(?:pending\s+)?charges?|"
+        r"(?:charges?[^.!?;]{0,20}(?:are|were|is|was|added|applied|levied)[^.!?;]{0,40}(?:random|pending|hidden|unexpected))|"
+        r"(?:increased|hiked|raised)\s+(?:the\s+)?price\b[^;]{0,220}\b"
+        r"(?:not\s+(?:what\s+)?(?:i|we)\s+(?:had\s+)?expected|unfair|unreasonable|cannot|can't|market standard))\b",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"\b(?:unresolved|not fixed|not resolved|not solved|still not (?:fixed|resolved|working)|poor (?:service|quality|work)|bad (?:service|experience)|worst|terrible|horrible|rude|unprofessional|untrained|incomplete work|left dirty|not clean|remain(?:s|ed)? dirty|damaged|broke(?:n)?|refused|did not (?:complete|do)|didn'?t (?:complete|do))\b",
         re.IGNORECASE,
     ),
 ]
@@ -325,8 +332,8 @@ _SUBTHEME_THEME = {
     "Subscription Renewal": "Pricing & Transparency", "Transparent Pricing": "Pricing & Transparency",
     "Price Complaint": "Pricing & Transparency", "Unexpected Charges": "Pricing & Transparency",
     "Booking Cancellation": "Booking & Availability", "Late Arrival": "Booking & Availability",
-    "Professional No-Show": "Booking & Availability", "Poor Work Quality": "Professional Quality",
-    "Incomplete Work": "Professional Quality", "Unprofessional Behaviour": "Professional Quality",
+    "Professional No-Show": "Booking & Availability", "Poor Work Quality": "Service Experience",
+    "Incomplete Work": "Service Experience", "Unprofessional Behaviour": "Professional Quality",
     "Rude Behaviour": "Professional Quality", "Unresolved Repair": "Service Experience",
     "Unresolved Service": "Service Experience", "Poor Support Handling": "Customer Support",
     "Support Praise": "Customer Support", "Refund Refused": "Customer Support", "Refund Delay": "Customer Support",

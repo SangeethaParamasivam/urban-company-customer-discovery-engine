@@ -123,35 +123,6 @@
    "type": "n8n-nodes-base.filter",
    "typeVersion": 2.3
   },
-  "364c169c-38d5-4a62-8b8b-c67e514754e4": {
-   "id": "364c169c-38d5-4a62-8b8b-c67e514754e4",
-   "name": "Sample Reviews1",
-   "parameters": {
-    "assignments": {
-     "assignments": [
-      {
-       "id": "a8cfdec0-7fd7-415d-a2b2-b20e7f232d1a",
-       "name": "review_text",
-       "type": "string",
-       "value": "The cleaning service was rushed and many areas were left dirty."
-      },
-      {
-       "id": "386bef6d-9877-4541-9916-71d086c10c9b",
-       "name": "review_id",
-       "type": "string",
-       "value": "1"
-      }
-     ]
-    },
-    "options": {}
-   },
-   "position": [
-    -800,
-    1408
-   ],
-   "type": "n8n-nodes-base.set",
-   "typeVersion": 3.5
-  },
   "580c328d-9d40-434d-9f6f-fff34c66b980": {
    "id": "580c328d-9d40-434d-9f6f-fff34c66b980",
    "jsCodeSha256": "be97a59ed4cd3298c40e2e3d3423fe7951f3f56229754d90168ab9c92d1c57b5",
@@ -913,35 +884,6 @@
    ],
    "type": "n8n-nodes-base.googleSheets",
    "typeVersion": 4.7
-  },
-  "febeff0f-e185-4c6f-a3b6-8b18de7d3d82": {
-   "id": "febeff0f-e185-4c6f-a3b6-8b18de7d3d82",
-   "name": "Sample Reviews",
-   "parameters": {
-    "assignments": {
-     "assignments": [
-      {
-       "id": "a8cfdec0-7fd7-415d-a2b2-b20e7f232d1a",
-       "name": "review_text",
-       "type": "string",
-       "value": "The cleaning service was rushed and many areas were left dirty."
-      },
-      {
-       "id": "386bef6d-9877-4541-9916-71d086c10c9b",
-       "name": "review_id",
-       "type": "string",
-       "value": "1"
-      }
-     ]
-    },
-    "options": {}
-   },
-   "position": [
-    -5232,
-    1264
-   ],
-   "type": "n8n-nodes-base.set",
-   "typeVersion": 3.5
   }
  },
  "source_reviews": {

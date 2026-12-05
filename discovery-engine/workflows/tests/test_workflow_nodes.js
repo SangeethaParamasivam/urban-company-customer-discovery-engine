@@ -389,13 +389,220 @@ test("Aggregate Results does not let a record the parser marked Incomplete into 
 test("Every workflow Code node matches its maintained source file", () => {
   const wf = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "Urban Company Customer Discovery Engine FINAL - PART 1 COMPLETE.json"), "utf8"));
   const files = { "Clean Reviews": "clean_reviews.js", "Parse Analysis": "parse_analysis.js", "Aggregate Results": "aggregate_results.js", "Evidence Log": "evidence_log.js", "Bias Analysis": "bias_analysis.js" };
-  assert.strictEqual(wf.nodes.length, 17);
+  assert.strictEqual(wf.nodes.length, 15);
+  const removedIds = ["febeff0f-e185-4c6f-a3b6-8b18de7d3d82", "364c169c-38d5-4a62-8b8b-c67e514754e4"];
+  for (const id of removedIds) {
+    assert.ok(!wf.nodes.some((n) => n.id === id), "disconnected sample node " + id + " must be removed");
+  }
   for (const [name, file] of Object.entries(files)) {
     const node = wf.nodes.find((n) => n.name === name);
     assert.ok(node, name + " node present");
     const eol = (text) => text.replace(/\r\n/g, "\n");
     assert.strictEqual(eol(node.parameters.jsCode), eol(load(file)), name + " code is in sync with src/" + file);
   }
+});
+
+const PRICE_INCREASE_TEXT = "The cleaning subscriptions were fairly prices which was the highlight of UC when compared to any other cleaning services and I booked a subscription but after the first time, they'll know that the customer would book again hence increased the price by almost 1500 when trying to renew the same plan. This is not I had expected from UC but at the end they show you their true color. PS: For the below response, the market standard rate cannot go from 2100 to 3400 in 2 months, people are not stupid.";
+const FRIDGE_TEXT = "I booked a service appointment for my refrigerator and paid the full amount, including the additional charges requested. However, the issue remains unresolved. Although a technician had already revisited once, the problem still wasn't fixed, and I was told there would be no further visit and that a refund wasn't possible. When I contacted customer care for help, they refused to assist and ended the call. This is not the kind of service I expected.";
+const NOSHOW_TEXT = "Twice it has happened - The help assigned didn't turn up and then we follow up with the support to reschedule the booking and wasting time. When we call assigned help, they say- 1. I cannot see the booking on my phone, 2. Next says - I am on leave today. The system needs to be improved. There should be a 2 way confirmation from the help, that she will arrive at scheduled time or not.";
+const APP_TEXT = "extremely helpful app for people of all ages, for young office goers, it is EXTREMELY helpful to get jobs done around the house quickly during downtime while for older people, the app interface is easy to use and the professionals provided by the app have good communication to make them understand what is required, what needs to be done and what is the ACTUAL scope of work. 10/10, highly recommend";
+const CANCELLATION_TEXT = "Very disappointing experience with Urban Company's Bathroom Cleaning Service! They cancel bookings so casually without providing proper information or timely communication. This is extremely inconvenient, especially when you have urgent requirements and make plans based on a confirmed booking. My suggestion: Don't rely on Urban Company if you need a service urgently. They may cancel at the last minute, leaving you with no alternative. Very poor service and unreliable booking experience!";
+const SUPPORT_TEXT = "I wish I could give lower ratings than this for my experience, just horrible. The customer support team as well as most of the professionals employed especially in the appliance repair and servicing domain. It would be best for you guys to stop promising those services if you aren't capable of providing.";
+const REFUND_TEXT = "Even after having a written chat history about refund being processed, they don't honor and there is no option to call any helpline number. Even if they call, they keep you on hold for 10mins or longer on the pretext of checking the issue, so that you will get frustrated and disconnect the call yourself Pathetic service to say the least";
+const CLEANING_TEXT = "[NAME REDACTED] Very bad experiance today with my kitchen cleaning which was booked for total kitchen cleaning with package of Rs 2395/-, today in my home at [ADDRESS REDACTED] three persons come to clean my kitchen and bathroom, leader of the team and one of his companion forced me to give good rating but after full payment I find that many areas of my kitchen remain dirty specially floor, I took this matter to their notice but they just ignore it as if payment done so what you can do? which is just ununbelievable from such professional company although I have paid a handsome amount, not only that I also want to inform the company that the leader and one of his companion frequently told me to take their personal ph no as I can call them personally next time without informing the company, when I told them about the company they told us nothing to worry it is a regular practice, so I want to request the company to identify such type of betrayer of the company as well as very poor unskilled performars who are actually killing the reputation of the company.";
+const CHARGES_TEXT = "people are so unprofessional. random pending charges are added. it's just the same they are running. it was professional before. they are running a lot of hidden pending charges. be careful while you place any order. no support person will help, they will just lecture you saying we cannot remove those charges, we don't have any way to do. just pay and move on.";
+const LAPTOP_TEXT = "Used it for fixing my HP laptop screen. He took my laptop for a couple days. Not only did he overcharge and use an unoriginal part ( which I now believe to be a possibly unnecessary replacement since it seemed to be a wiring problem) but also, my laptop started dying, one thing at a time. Within 1-2 months, 4 functions had developed problems. Screen, battery, keyboard, touchpad. Horrendous service. Never ever had any issue with my laptop before it.";
+
+test("Regression 10.1: price increase quote accepted and explicit unfair increase is severity 3", () => {
+  const out = runParse(PRICE_INCREASE_TEXT, {
+    theme: "Pricing & Transparency", subtheme: "Price Increase", sentiment: "Negative",
+    quote: "For the below response, the market standard rate cannot go from 2100 to 3400 in 2 months, people are not stupid.",
+  });
+  assert.strictEqual(out.analysisStatus, "Valid");
+  assert.strictEqual(out.theme, "Pricing & Transparency");
+  assert.strictEqual(out.subtheme, "Price Increase");
+  assert.strictEqual(out.severity, 3);
+});
+
+test("Regression 10.2: refrigerator repair keeps grounded need, trigger and unmet need", () => {
+  const out = runParse(FRIDGE_TEXT, {
+    theme: "Customer Support", subtheme: "Poor Support Handling", sentiment: "Negative",
+    quote: "However, the issue remains unresolved.",
+    customerNeed: "A working refrigerator repair",
+    expectation: "The refrigerator issue would be fixed",
+    trigger: "A service appointment for the refrigerator repair",
+    unmetNeed: "A refund because the refrigerator was not fixed",
+  });
+  assert.strictEqual(out.analysisStatus, "Valid");
+  assert.strictEqual(out.theme, "Service Experience");
+  assert.strictEqual(out.subtheme, "Unresolved Repair");
+  assert.strictEqual(out.severity, 4);
+  assert.strictEqual(out.customerNeed, "A working refrigerator repair");
+  assert.strictEqual(out.trigger, "A service appointment for the refrigerator repair");
+  assert.strictEqual(out.unmetNeed, "A refund because the refrigerator was not fixed");
+});
+
+test("Regression 10.3: professional no-show keeps grounded expectation, need, trigger and unmet need", () => {
+  const out = runParse(NOSHOW_TEXT, {
+    theme: "Professional Quality", subtheme: "Professional No-Show", sentiment: "Negative",
+    quote: "The help assigned didn't turn up",
+    customerNeed: "On-time service delivery",
+    expectation: "Assigned help arrives as scheduled",
+    trigger: "A rescheduled booking after the no-show",
+    unmetNeed: "Confirmation before the help arrives",
+  });
+  assert.strictEqual(out.analysisStatus, "Valid");
+  assert.strictEqual(out.theme, "Booking & Availability");
+  assert.strictEqual(out.subtheme, "Professional No-Show");
+  assert.strictEqual(out.severity, 4);
+  assert.strictEqual(out.expectation, "Assigned help arrives as scheduled");
+  assert.strictEqual(out.customerNeed, "On-time service delivery");
+  assert.strictEqual(out.trigger, "A rescheduled booking after the no-show");
+  assert.strictEqual(out.unmetNeed, "Confirmation before the help arrives");
+});
+
+test("Regression 10.4: positive app paraphrase is rejected but taxonomy still normalises", () => {
+  const out = runParse(APP_TEXT, {
+    theme: "Customer Support", subtheme: "Ease of Use", sentiment: "Positive",
+    quote: "The app interface is easy to use and the professionals provided by the app have good communication skills.",
+  });
+  assert.strictEqual(out.analysisStatus, "Incomplete");
+  assert.strictEqual(out.confidence, "Low");
+  assert.strictEqual(out.theme, "Convenience");
+  assert.strictEqual(out.subtheme, "Ease of Use");
+  assert.ok(out.parseError.includes("Quote not verified"));
+});
+
+test("Regression 10.5: booking cancellation keeps exact quote, taxonomy and stated reliance risk", () => {
+  const out = runParse(CANCELLATION_TEXT, {
+    theme: "Booking & Availability", subtheme: "Booking Cancellation", sentiment: "Negative",
+    quote: "They cancel bookings so casually without providing proper information or timely communication.",
+    customerNeed: "Timely information about a cancelled booking",
+    expectation: "Timely communication when bookings are cancelled",
+    unmetNeed: "Reliable booking communication",
+  });
+  assert.strictEqual(out.analysisStatus, "Valid");
+  assert.strictEqual(out.theme, "Booking & Availability");
+  assert.strictEqual(out.subtheme, "Booking Cancellation");
+  assert.strictEqual(out.severity, 3);
+  assert.strictEqual(out.repeatBookingImpact, "Negative");
+  assert.ok(out.nonReturnSignal.includes("Don't rely on Urban Company"));
+  assert.strictEqual(out.returnBehaviour, "Not mentioned");
+});
+
+test("Regression 10.6: poor customer support stays Customer Support with grounded fields", () => {
+  const out = runParse(SUPPORT_TEXT, {
+    theme: "Customer Support", subtheme: "Poor Support Handling", sentiment: "Negative",
+    quote: "The customer support team as well as most of the professionals employed especially in the appliance repair and servicing domain.",
+    customerNeed: "Appliance repair support",
+    painPoint: "Support for appliance repair was horrible",
+  });
+  assert.strictEqual(out.analysisStatus, "Valid");
+  assert.strictEqual(out.theme, "Customer Support");
+  assert.strictEqual(out.subtheme, "Poor Support Handling");
+  assert.strictEqual(out.customerNeed, "Appliance repair support");
+  assert.strictEqual(out.painPoint, "Support for appliance repair was horrible");
+});
+
+test("Regression 10.7: refund delay alias is normalised and supported fields survive", () => {
+  const out = runParse(REFUND_TEXT, {
+    theme: "Customer Support", subtheme: "refund not processed", sentiment: "Negative",
+    quote: "Even after having a written chat history about refund being processed, they don't honor",
+    painPoint: "The refund was not honored and there was no helpline",
+  });
+  assert.strictEqual(out.analysisStatus, "Valid");
+  assert.strictEqual(out.theme, "Customer Support");
+  assert.strictEqual(out.subtheme, "Refund Delay");
+  assert.strictEqual(out.painPoint, "The refund was not honored and there was no helpline");
+});
+
+test("Regression 10.8: poor cleaning quality is Service Experience with exact quote", () => {
+  const out = runParse(CLEANING_TEXT, {
+    theme: "Service Experience", subtheme: "Poor work quality", sentiment: "Negative",
+    quote: "many areas of my kitchen remain dirty specially floor",
+    painPoint: "Dirty kitchen and unskilled cleaners",
+    unmetNeed: "Skilled cleaning staff",
+  });
+  assert.strictEqual(out.analysisStatus, "Valid");
+  assert.strictEqual(out.theme, "Service Experience");
+  assert.strictEqual(out.subtheme, "Poor Work Quality");
+  assert.strictEqual(out.severity, 3);
+  assert.strictEqual(out.painPoint, "Dirty kitchen and unskilled cleaners");
+});
+
+test("Regression 10.9: pending and hidden charges are severity 3, not zero", () => {
+  const out = runParse(CHARGES_TEXT, {
+    theme: "Pricing & Transparency", subtheme: "Unexpected Charges", sentiment: "Negative",
+    quote: "random pending charges are added",
+    painPoint: "Random hidden charges were added",
+    customerNeed: "Transparent pricing without hidden charges",
+  });
+  assert.strictEqual(out.analysisStatus, "Valid");
+  assert.strictEqual(out.theme, "Pricing & Transparency");
+  assert.strictEqual(out.subtheme, "Unexpected Charges");
+  assert.strictEqual(out.severity, 3);
+  assert.strictEqual(out.painPoint, "Random hidden charges were added");
+});
+
+test("Regression 10.10: laptop overcharge and unoriginal part remain Service Experience / Poor Work Quality", () => {
+  const out = runParse(LAPTOP_TEXT, {
+    theme: "Service Experience", subtheme: "Poor Work Quality", sentiment: "Negative",
+    quote: "use an unoriginal part",
+    customerNeed: "Fix the laptop and stop the overcharge",
+    expectation: "A fair repair charge for the laptop",
+    painPoint: "He overcharged and the repair was horrendous",
+  });
+  assert.strictEqual(out.analysisStatus, "Valid");
+  assert.strictEqual(out.theme, "Service Experience");
+  assert.strictEqual(out.subtheme, "Poor Work Quality");
+  assert.strictEqual(out.severity, 3);
+  assert.strictEqual(out.painPoint, "He overcharged and the repair was horrendous");
+});
+
+const QUOTE_TEXT = "The professional arrived late.";
+const quoteCase = (quote) => runParse(QUOTE_TEXT, { theme: "Service Experience", subtheme: "Late Arrival", sentiment: "Negative", quote });
+test("Strict quote Q1: exact quote is valid", () => {
+  assert.strictEqual(quoteCase(QUOTE_TEXT).analysisStatus, "Valid");
+});
+test("Strict quote Q2: case-changed quote is incomplete", () => {
+  assert.strictEqual(quoteCase("the professional arrived late.").analysisStatus, "Incomplete");
+});
+test("Strict quote Q3: changed whitespace is incomplete", () => {
+  assert.strictEqual(quoteCase("The professional arrived  late.").analysisStatus, "Incomplete");
+});
+test("Strict quote Q4: exact contiguous substring is valid", () => {
+  assert.strictEqual(quoteCase("The professional arrived").analysisStatus, "Valid");
+});
+test("Strict quote Q5: substituted word is incomplete", () => {
+  assert.strictEqual(quoteCase("The professional arrived early.").analysisStatus, "Incomplete");
+});
+test("Strict quote Q6: empty quote is incomplete", () => {
+  assert.strictEqual(quoteCase("").analysisStatus, "Incomplete");
+});
+
+const themeCase = (theme) => runParse(QUOTE_TEXT, { theme, subtheme: "General", sentiment: "Negative", quote: QUOTE_TEXT });
+test("Theme allowlist T1: canonical theme is valid", () => {
+  assert.strictEqual(themeCase("Trust & Safety").analysisStatus, "Valid");
+});
+test("Theme allowlist T2: lowercase alias normalises and stays valid", () => {
+  const out = themeCase("trust & safety");
+  assert.strictEqual(out.analysisStatus, "Valid");
+  assert.strictEqual(out.theme, "Trust & Safety");
+});
+test("Theme allowlist T3: uppercase alias normalises and stays valid", () => {
+  const out = themeCase("BOOKING & AVAILABILITY");
+  assert.strictEqual(out.analysisStatus, "Valid");
+  assert.strictEqual(out.theme, "Booking & Availability");
+});
+test("Theme allowlist T4: unknown theme is incomplete and preserved", () => {
+  const out = themeCase("Random Category");
+  assert.strictEqual(out.analysisStatus, "Incomplete");
+  assert.strictEqual(out.theme, "Random Category");
+});
+test("Theme allowlist T5: empty theme is incomplete", () => {
+  const out = themeCase("");
+  assert.strictEqual(out.analysisStatus, "Incomplete");
+  assert.strictEqual(out.theme, "Not mentioned");
 });
 
 let failures = 0;

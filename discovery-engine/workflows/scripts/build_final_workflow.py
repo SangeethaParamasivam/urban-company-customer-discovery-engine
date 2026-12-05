@@ -1,8 +1,10 @@
 """Build the Part 1 complete n8n workflow from the audited base export.
 
-The script preserves every node ID, name, type, position, credential reference,
-sheet mapping and connection. It replaces only the Code-node bodies, the LLM
-prompt, the LLM input limit and the InstaHelp-family filter conditions.
+The script preserves every retained node ID, name, type, position, credential
+reference, sheet mapping and connection. It replaces only the Code-node bodies,
+the LLM prompt, the LLM input limit and the InstaHelp-family filter conditions.
+The two disconnected Sample Reviews Set nodes are removed after verification
+that they have no connections or expression references.
 """
 
 from __future__ import annotations
@@ -36,6 +38,11 @@ QUICK_SERVICE_PATTERNS = [
 ]
 
 LLM_LIMIT = 600
+REMOVED_NODE_IDS = {
+    "febeff0f-e185-4c6f-a3b6-8b18de7d3d82",
+    "364c169c-38d5-4a62-8b8b-c67e514754e4",
+}
+EXPECTED_NODE_COUNT = 15
 
 
 def load_json(path: Path) -> dict:
@@ -64,6 +71,15 @@ def filter_conditions() -> list[dict]:
 
 def build() -> dict:
     workflow = load_json(BASE)
+    removed = {node["name"] for node in workflow["nodes"] if node["id"] in REMOVED_NODE_IDS}
+    if removed != {"Sample Reviews", "Sample Reviews1"}:
+        raise SystemExit(f"Unexpected disconnected sample nodes: {sorted(removed)}")
+    connected_text = json.dumps(workflow["connections"]) + json.dumps(
+        [node for node in workflow["nodes"] if node["id"] not in REMOVED_NODE_IDS]
+    )
+    if any(node_id in connected_text for node_id in REMOVED_NODE_IDS):
+        raise SystemExit("Disconnected sample nodes still referenced in connections or expressions")
+    workflow["nodes"] = [node for node in workflow["nodes"] if node["id"] not in REMOVED_NODE_IDS]
     base_nodes = {node["name"]: node for node in workflow["nodes"]}
 
     for node_name, source_name in CODE_NODES.items():
@@ -90,8 +106,11 @@ def build() -> dict:
 
 def validate(workflow: dict) -> None:
     base = load_json(BASE)
-    if len(workflow["nodes"]) != len(base["nodes"]):
-        raise SystemExit("Node count changed")
+    if len(workflow["nodes"]) != EXPECTED_NODE_COUNT:
+        raise SystemExit(f"Expected {EXPECTED_NODE_COUNT} nodes, found {len(workflow['nodes'])}")
+    present_ids = {node["id"] for node in workflow["nodes"]}
+    if present_ids & REMOVED_NODE_IDS:
+        raise SystemExit("Disconnected sample nodes were not removed")
     if workflow["connections"] != base["connections"]:
         raise SystemExit("Connections changed")
 
