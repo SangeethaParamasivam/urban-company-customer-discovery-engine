@@ -1,0 +1,14 @@
+{
+  "inputRows": 1480,
+  "cleaned": 1480,
+  "deduped": 1480,
+  "filtered": 1480,
+  "processed": 1,
+  "valid": 1,
+  "incomplete": 0,
+  "parseFailed": 0,
+  "aggregateGroups": 1,
+  "model": "qwen2.5:3b",
+  "checkpointPath": "C:\\Users\\Welcome\\Downloads\\UrbanCompany_Discovery_Engine_Project_PLUS_1480_Reviews_OpenCode\\UrbanCompany_Customer_Discovery_Engine\\discovery-engine\\data\\audit\\probe_ckpt.jsonl",
+  "timestamp": "2026-12-07T11:24:04.705Z"
+}

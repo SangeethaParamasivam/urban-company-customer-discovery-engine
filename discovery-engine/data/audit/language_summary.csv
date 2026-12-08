@@ -1,0 +1,5 @@
+﻿language_bucket,raw_records,raw_share_pct,processed_records,processed_share_pct,valid_records,valid_share_pct
+Latin script,1603,99.5,108,98.18,57,100.0
+Hinglish markers (heuristic),8,0.5,2,1.82,0,0.0
+Devanagari,0,0.0,0,0.0,0,0.0
+Other non-Latin script,0,0.0,0,0.0,0,0.0

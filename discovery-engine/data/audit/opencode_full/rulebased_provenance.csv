@@ -1,0 +1,1111 @@
+ReviewID,Method,AnalysisModel,Confidence,Theme,Subtheme,QuoteLength
+22a83e96-02d8-46e5-8be6-8d2fb4e4ff77,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,124
+6d4c14a1-6e35-40d8-8dd3-e2be5b1c2bbd,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,126
+47d9ca99-76e3-4814-8114-798918df4913,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,123
+9aeec54b-9e30-482d-afe8-356f785ca500,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,120
+a640b2ef-8d0b-418d-9cf2-93484f6b22b8,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,121
+ffce6d3c-4b5a-4a16-9c60-9c474d56003f,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,120
+d1f038a8-4aa3-4344-8387-8f97b27a5b04,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,121
+ce2c573a-fe7f-4546-aa11-ee37df74ea6e,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,120
+a9653c8c-ce53-4a25-8205-e3b7fbcc3eae,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,120
+a270c513-4641-49fc-8b07-3963fa0daf09,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,118
+26324129-4aad-47ac-8812-0675553d16b7,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,120
+892058e5-24a9-4cee-97e5-ae192c8def2e,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,124
+fa041980-bf63-4cf6-8075-776b67b9ec34,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,117
+a1e95dab-611b-44e4-ba9f-5284a2a492b3,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,120
+e258312c-8721-4ac9-b407-720c9b635140,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,119
+5fa66580-0d89-4726-a0a5-b08313b43856,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,120
+72f38f63-3fd2-491c-b012-942c43ab2c47,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,113
+4145d80b-0a0c-46d8-a255-7d4311ae0faf,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,121
+02e6c659-ab34-413c-b09c-5b5739049a7b,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,122
+46caeefe-13e8-4f40-bf94-1475b7c37798,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,125
+aba65339-73e5-4628-825f-f7d8ccdce862,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,127
+06d76c6d-d61a-43e6-b404-07ca5d367015,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,124
+e4eb4601-665b-4a7f-855c-fe7cc030c6c1,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,123
+0ee18e79-2c3b-492d-abef-17cac5566b1e,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Unreliable Service,126
+d0f9afde-3e29-4a39-846b-9d9e123c6c7c,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,114
+b8dc97d0-d9bf-433b-a4a8-66f5f09f61c9,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,119
+0fbe0912-53d1-4df1-bee0-779af6318e30,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,121
+9b044ee4-b730-45c2-a216-4bdf8fc601c9,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,120
+b35e5ce9-3673-4e15-b7f4-720782610f9a,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,121
+95cbac06-078d-4858-83f9-576f1412e16a,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,113
+cdb432bb-ad24-4dd4-9fde-ea237cf8f414,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,121
+37e79d48-3c1e-4419-b074-72c1d295ab99,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,121
+9fbcf6e5-f4f2-4208-b1ca-fc0dce979bd8,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,121
+8e3e118f-5ccc-4eac-98e5-92dd510e44b5,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,128
+0e8de389-4e33-4578-9858-bf9c110d49ad,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,119
+8a2f0493-6f43-4172-8e9c-d6486cdc04f0,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,127
+fc410439-6246-437f-a96e-915b94a0aaf2,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,123
+e81b1c79-3cde-4b85-b2d4-28824d7617cf,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,118
+7efcd7ff-9fd8-4684-9993-7bed1bcb0649,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,123
+0e76584a-c514-4e04-a6b6-7daee4a065ac,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,114
+c88db5e5-d31a-43d5-8f2a-7b5a9a3cd633,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,118
+f53be46e-9c78-4819-b05b-324e97ffab9c,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,121
+7ccf9b18-2168-4ee7-b41b-ae83e27a87f4,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,122
+757108e7-148d-4419-ba18-3c955b1a32a6,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,105
+609b3d27-d01b-4599-bbe2-6ee27a03ecfa,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,123
+6e7a8d58-7e10-4482-85e2-1356bfbc290e,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Poor Work Quality,130
+044fe7bb-3f31-4647-9cf9-2d7ff19a7f93,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,119
+22f498d9-9dac-45ea-aea4-0aa0f1d15ae4,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,122
+7945c68b-3a74-4d6a-b025-a4706e14adc0,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,118
+1c1f35bb-7db0-48a4-b328-b71d1f6fbb19,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,129
+0e5c0a17-bee0-412b-86e3-a37a3438b382,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,79
+fe5e25a0-2fb1-48d6-8292-78d4d3cef865,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,124
+858c2956-d7f2-4230-b12b-a103461d0dcf,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,129
+f150445d-2c2b-451f-9b64-a482953fe4f9,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,116
+a48e26d5-9ffd-48fa-8023-fa680e9e3f6a,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,88
+339afb04-b7bd-440f-9e2a-0d45bf9bdf8e,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,129
+91d27509-3c60-46fb-9583-80f1a87bc611,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,119
+f9691d74-5eff-4f3b-b533-cc8ee81db17f,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,122
+d772e67c-66db-4211-ae3f-8b6cbc5d2008,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,117
+92e52ef9-c6c8-40ba-9cdf-0acd37ca55ce,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,122
+18a8a4e3-5022-4540-b64b-30618bc93fb7,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,125
+acdc6b20-23a8-48c6-bfc2-e38735cb8875,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,120
+376aa1e4-dee8-4aa5-bbae-6ebf8baea30d,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,118
+389bd27d-9dca-44c4-ab51-4f80f734f147,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,122
+9ab0b85e-9946-4092-9fa6-bbd4fc376c05,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,116
+4f671256-5a80-4ad6-8daa-39759d200394,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,119
+09deda23-8781-4631-815f-98ad95664618,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,124
+dbb152ef-16af-4352-a4a9-e948c5f04d57,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,120
+4ce2f350-42ab-41f0-ae2e-a34282b9b299,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,123
+dfa4faed-1d29-41ea-8c37-884a3c6a6d1a,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,124
+fd64eda2-8812-4a2f-9f20-bf380e702557,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,116
+a031266a-f597-4527-9e84-b63751a5ccef,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,116
+66f4636c-a78d-45b9-9a74-034ab14e7aba,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,123
+95f87143-2965-423d-b702-06cf9373e7fb,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,122
+cf85c16b-c7b4-41a4-98ba-22b297cffd31,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,117
+dbe6e80c-d3f8-48bb-a244-cbde624a339a,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,115
+da8b523b-e5d4-4f02-8fdc-8340803d5795,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,122
+8b574c32-6061-42e2-a6f2-81eda939adbb,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,122
+d5b68fe3-659b-4e65-b904-ee385b5a3a82,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,120
+74c0432a-a7ad-46be-9051-19fd21f09b36,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,124
+46f6e93f-5498-493a-9336-b196b0192d24,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,121
+db8839f1-b386-427e-9862-dca32b455f01,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,115
+a3c83102-9335-4e04-85b4-8fa239a8da70,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,72
+fa61367f-58a7-436b-870c-562d8b396137,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,107
+b6892e3e-e46f-4779-9f2a-24493a3f4a45,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,104
+8dde56ea-2605-4a12-b266-f40b11144923,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,129
+5cc7f0fd-7d5e-49c1-844d-bf9733c69062,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,122
+98e33ed5-1909-4fd2-b332-6d84ecaf310d,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,122
+5298aba9-e411-4a04-ada1-75e66790140b,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,98
+624f00c7-f7e1-43e7-a585-0eeae57af1e7,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,100
+e3370266-0fd0-4d97-8bbd-7699d6bed731,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,108
+9287cf77-a5cf-467a-a807-b5f20f60308b,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,87
+24de998c-429b-49b9-8764-8b3481907828,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,59
+10819bb5-f8ca-4076-ac3d-604f64ba2c41,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,91
+bb6c711f-c8b0-4d7e-aefa-784c0b327d6f,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,86
+35428c17-8dba-4342-863c-b597687ad9fd,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,100
+39524759-72e9-4dcd-b889-2191a3482f8c,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,115
+7199a623-7588-4872-9e48-b25237099593,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,125
+dad38e6a-8c35-41b7-bce6-5ab1d24246f0,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,125
+b580664e-fc5f-45c2-be86-be39508b92bd,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,83
+7656f1e9-a17c-4e1d-8466-947a87ea8ec7,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,118
+02d7c0c9-154e-4606-99ee-adb24f2fdf23,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,106
+f483ca22-0aa8-49b3-9f8a-6d680ce2ca8d,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,46
+65f77a93-5552-4eb7-853b-18e60df645c1,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,120
+fab2377e-7693-477b-9dc4-8c6eab00f0c8,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,119
+312a3890-3cac-4d1d-825a-17c5adcbb874,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,128
+1cd15624-5b16-410c-95f2-4fb123812f7f,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,121
+6f7d2aac-f4eb-4ae4-870d-f15285932e8a,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,101
+852ce64f-979a-4d4b-ac08-eec5ddbb8ed6,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,116
+b15ce2b8-a7d5-46bd-a337-87fa875456d8,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,86
+bcd484be-c769-4087-8019-e0737c41e119,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,67
+3d2ca939-8a36-40ef-9c1c-3be361ad5b7d,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,53
+377efd62-4ae7-4e69-8985-977b2083aab4,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,49
+8f6f87c4-8b47-464f-af6b-0ca5f8004ac6,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,105
+050bba6a-b207-4059-a047-0624b67bbeec,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Convenience,Ease of Use,65
+d2500c8e-2299-4216-90e8-78f1867778b7,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,117
+f3eb63b0-98fd-49b1-a530-d0ceff3bf22e,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,75
+b07d5789-8477-40d3-a9bc-7367ec1ee54d,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,97
+685cd7a0-d2bb-48c1-b789-bc47d4245c70,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,117
+d12551a8-7a4f-4925-8b39-d6d4ba048aec,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,119
+b18cba87-6d31-474f-a32b-4c7966adc727,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,123
+0963ef7a-eca4-4dbb-b191-7d8aaf24fe0c,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,113
+cb95b13d-6491-4b48-b60c-2d3e6ed78630,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,121
+10bf7b83-697e-4c05-993e-2b1e6e4ca47e,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,119
+62b4f725-ba9a-4cba-8305-24597cc73b89,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,122
+6c264474-55df-4d6d-a30d-4b9178bef125,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,124
+bc278e55-398e-4af9-adb5-90c2c4d763a7,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,116
+7a259e99-43eb-4146-a4f4-bcdfa4a1b7c6,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,118
+b113e785-d045-4ef8-bad5-22a856e3385e,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,117
+76d9f770-24c0-4eb3-800b-e9adc2ded8ac,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,120
+a2eef4a4-ead6-4fd6-a84e-77a560ac7bff,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,122
+2acd345b-a25f-4e0e-8d57-0d0f970264db,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,111
+1c63c499-d462-40f4-9dc1-bd042301db91,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,125
+6cf77c06-9516-41c7-b02f-60e6710e4b0f,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,128
+ceed00ad-6640-43da-b64b-47fdc59d6060,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,126
+3110347f-d179-4d72-95cb-061df34d6d89,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,120
+ebcca2a8-3fe2-466e-89f3-5e125bd147c4,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,108
+94a74e95-e777-4809-a8fd-d4d18acaa4c9,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,122
+4377a966-f9b2-49d0-96de-ef9c10d52ac6,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,122
+f9f5d783-0e08-4966-8b81-2f367263ce29,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,126
+dc8b5cd3-b02f-4642-906d-6c0e896aa496,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,109
+fe0a881c-940d-4d96-815e-c2954532af6a,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,121
+e619ff16-2f98-4db5-8f18-3d3a6daa66fc,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,123
+5b541956-cdc3-44ac-85e3-4a076905603f,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,117
+4cda3c06-2b44-483a-9d2e-936782de674c,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,124
+2a528838-72a8-4e69-a4e9-4a68dad11151,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,117
+2eae5ed3-4a53-46b5-b432-b87959c2b77e,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,118
+2d8c7188-b6eb-411c-85de-6002ecc4e7d6,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,109
+6e89b2db-f019-4d84-9f55-eb6ffd652d68,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,106
+056b1aa4-0cd2-4be8-b21a-9262afc77aff,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,123
+d1212849-dfea-4608-9491-b770b399169f,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,112
+c9dc455e-d169-4a64-b824-50756a4cbecc,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,122
+a9c5ad8e-ef8c-4cbf-a444-080b4da54be8,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,81
+d3d15ed0-fbcf-438c-a339-74405dce9862,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,128
+afdd7372-f8b4-46fd-bffe-6c1ada3323db,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,106
+b0258d70-80e9-4433-90aa-d4933934bbfe,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,121
+a70f0b2a-1097-49f7-826e-7d94e176e2f8,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,97
+1e84a567-5cba-4423-bf70-a29791c5da2d,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,126
+6d606fe5-1462-4d74-846e-52c0a34f306f,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,104
+8aa31fdb-1148-4d44-bd8b-232a6d6845d4,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,117
+3fd15cf3-c207-4ac9-9682-01adfceff329,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,124
+a38ad06b-b44d-41ef-8b01-9c5b9e74d339,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,101
+3d1c34e5-6da7-4107-9d55-1dbad567879e,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,99
+2635dc1e-82c0-4682-b7af-6e13dab40913,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,127
+b36e064f-901a-4a84-811f-eb519c6eda30,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,127
+c96d5948-863d-4be0-a1e1-5b0f57778dd2,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,124
+389dc6c1-4e43-4f2f-8ce4-16eb0ff8feee,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,107
+5a02299c-6794-42c8-b4e2-92c2032fdeb5,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,130
+bcad4fb3-0266-48be-b064-1d7df4ee92c3,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,124
+7f2d439c-9c81-4b37-8202-3c7092ac7437,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,116
+e3ebda52-730a-4316-a92f-65cdbb6aa54d,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,103
+e56c30bd-0653-4ebe-9bba-74f48cb5d772,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,57
+ace8e8b3-9dfb-4aa3-b9e6-ac953bd4fb30,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,123
+97364891-7d6c-4539-902b-6172ab9632bc,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,68
+f5b95042-9ab1-472d-b601-bdcad3d24666,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,124
+a1cc1624-d987-41b6-beb9-431268292f4a,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,58
+8fe7bc20-ab22-4d81-bd38-24f51861a26a,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,120
+54efec92-eb92-47d5-803b-805cb9c2b491,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,122
+854db0a1-0cbf-40cb-9391-0a8de30eb911,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,73
+4dc38747-eb46-4439-8ec8-c4fe725ad7b8,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,88
+b8cda6f9-5730-4d0e-b4a4-ab028c2eb0d2,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,65
+16d8ba35-700f-41e7-9415-6ba0ecaf549d,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,123
+cea3d883-4a9b-42f9-858c-e50e1740d09f,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,121
+6290af89-5c98-4b18-831d-cf61cce49f9a,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,88
+348cc4a5-c95c-407c-86fb-02d228b6bf94,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,122
+27a8aa42-1992-4733-8d8e-4f57bd02f61b,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,118
+61a67a7c-16aa-4db2-9154-eb062e7298ad,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,121
+856d93ba-a115-4f37-b136-7eb20be43b06,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,119
+06b3dbd8-9b13-4ee5-86a9-935e66f22878,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,57
+a405a47d-f932-4330-a2fd-16923e518885,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,129
+a971a87a-e3e0-4269-8430-a9d73a0cca91,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,128
+33270d45-4ae9-41f9-aab3-47cf8aee28a3,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,117
+578131a3-5abd-43fd-a92c-bcdb27b8a3f9,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,85
+60edf09b-ae85-4922-8b06-70485e6bfc9e,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,122
+c4ef2387-95cb-49c7-a7d7-b602866fa091,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,75
+fe5b7cca-f879-4f3c-8ab4-8d8ba180b442,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,127
+bb81193d-cf36-41b3-abce-4d201b3c4a59,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,79
+07ee5a8d-10c6-493b-ac34-3c58b091aace,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,53
+4ed1edfc-de98-4268-b9af-5e91691f44f2,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,50
+9a7d120e-0300-4429-b7b9-8a072c2867c2,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,62
+368da015-f8b8-4e5f-85be-5c38b8ca9f8f,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,127
+9d219646-3ed4-4abc-ac58-fe632af2772e,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,57
+0604909b-bfed-4708-9dba-423a570a199d,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,103
+93364952-31e3-4c24-a87c-093fbdac380a,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Convenience,Ease of Use,50
+56d928d3-ed1f-49ad-a881-5da612734513,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,46
+f75d8e0f-4077-44a5-8e7e-1254c7dd8f2d,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,76
+9d150c2c-d826-4aad-97f5-0969392fa7a0,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,57
+d9057841-4251-4b91-bea2-6ae0d21a9be3,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,74
+5921bf12-894f-4042-9171-15e92e1bd14d,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,65
+468a9659-cd54-4f99-91c3-f03c6b51cf22,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,99
+b794e74a-eefb-4930-9dea-a2ccdfee88a1,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,106
+64f50626-8a48-446f-ada3-c838402b751c,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,119
+84adcff2-237c-4797-b954-a78c7c86f8f1,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,122
+699c43c8-8fba-43ed-93f9-19bcee78b63c,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,84
+2e1f4ac3-1c73-426c-806a-44e9fafd9c67,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Convenience,Ease of Use,69
+cee4d91e-77b8-4b43-8542-7c8b508c257a,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,58
+4e5a1307-7c5a-446c-bcb2-14051dd01a40,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,55
+1d87586d-b798-4b36-9cff-1aedb7f8946a,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,57
+87107de6-5ee3-4528-ad6e-3921b7640d3c,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,91
+2f6bb6f6-9ea5-4f91-9950-9850f2f2d46f,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,89
+995fc064-5951-4c6d-b4b0-f275d6572310,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,68
+56ada7e5-6a20-4b5f-9b91-311b0f366a51,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,121
+9595ea58-ed84-4952-84bf-cab9b1262fb5,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,129
+c765fec1-0073-4fa6-a3bf-eee9174ae175,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,125
+90321a49-51af-461b-a924-61bbf67fb099,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,38
+d23e2068-882b-4e47-8c12-98c47178d22b,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,48
+1cbc6591-cf6d-4648-8919-c608b0e7d5b5,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,83
+65e67c0e-f09e-4482-b268-19ea0332141c,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,117
+d3ab14ae-daa2-4767-a7e8-7868e0d2450b,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,86
+81ddf976-0229-4c43-b144-8217437480ec,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,46
+ccfc60a6-fd5b-4103-95b4-69e4fe3294ad,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,79
+93dcb6b9-9c80-4abe-b073-b933d2c15654,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,48
+e77688d8-aa2f-4174-a38d-79628c64e1bc,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,49
+85bc4a9f-2ccd-4587-b3a2-1b7205486905,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,123
+f28e3d13-6387-4767-96e4-084541b61511,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,114
+d980f824-9e4c-4634-8802-b427db2a575b,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,107
+cd664f7a-b3fd-4a27-b866-fcbeab02b009,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,87
+73af3b3e-855a-44e6-9c38-ae3ec9b10f01,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,59
+ecc3a43c-c3ef-4f15-b6ed-882cac4f1c59,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,118
+303fc387-4f97-4b3f-aeea-8d8d2fefd734,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,90
+4ca54b8f-99b3-49d8-8717-d5af915d2264,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,50
+2be2a185-9c8f-4e38-a4ee-b5d846c373b6,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,120
+1afd858a-1942-4f6e-b767-9e7eff2430e5,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,124
+39ed6a99-3537-4334-b694-12370d48e100,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,45
+e05a13bb-29ae-45f3-ba73-705bd472372c,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,47
+48dba293-06cc-4589-8c34-55b6fbf27102,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,58
+77b9460e-c96a-4b05-979e-4fd2a0b56b2e,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,60
+ae96ceec-6f46-4727-b532-8f3e1c2b2c0a,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,68
+9043da7a-c7a5-437b-90ec-8eb024f60a2a,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,61
+b53f6c37-8e41-4060-85cd-51e0082b18fb,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,61
+ba10dc59-429e-4a27-8306-404a63941699,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,48
+e103d3e7-b7cb-4286-82fe-757c087d1fca,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,54
+0a38ddb3-6f1f-40d4-9404-820c9d049316,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,131
+dd4e1abb-0003-4cf6-b74c-9c53330d8085,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,46
+99226311-a2f2-4ecf-b1ed-7d28518cd95e,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,91
+1fef3167-ac6d-4d28-aadc-69e4f0e3631a,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,74
+9c92cf74-0cd3-46ed-97b2-ea14d69e4b42,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,47
+ee0ac263-1523-4d9d-be1f-1b90435ad7d7,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,71
+f31945d6-4b1c-4b0d-a1ed-3af94e0d89b6,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,85
+13fb99a8-a1f8-4c31-8ec2-cfaecd7d30de,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,121
+ba5660f2-54ea-4df9-827b-77e9ba0e8231,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,87
+13873b0e-02c0-4d0e-afb0-1dc44b42fed9,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,59
+2eb93d43-6a2a-4352-87a4-5fa81064b2e5,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,51
+e79842ac-971e-4751-91bc-fee61fbfa2eb,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,97
+bca91cda-5896-4ee1-b179-09b3b81801e3,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,48
+da336f4d-05e8-4244-8ac4-615b604c11ea,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,123
+a34b1f61-e7f5-4d00-b6d0-369455a5c514,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,56
+c5276461-a4e4-4292-8193-dd240e11322b,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,81
+3285ae13-f70b-487c-a7e1-6cd6d545e31c,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,65
+a376f963-9ee3-4d1a-84e2-1981f282f031,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,119
+7e0fef5f-1131-4d1e-943a-6b21357eac61,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,73
+c24229b1-f064-4266-b87a-744e401af5ea,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,48
+37da511a-978f-471d-89f3-d0f284721252,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,118
+ec2bb552-8fea-4418-bfef-26c10a5ba13f,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,70
+ea5df3de-fe0a-487d-9d4b-12753a4ab09b,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,73
+03a8c607-91ea-4c30-bfbf-78b713cca70d,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,43
+fc054d86-075f-46b2-89c3-7b781a33d758,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,73
+bf416085-7cf7-4ead-88ca-5e036281cfbb,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,48
+d40da37d-40b0-4732-9454-83d44f424ce5,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,122
+41d0719f-47f5-4d96-b70b-963c8b7d623b,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,30
+a1542e4b-a3d8-42f6-b884-8b29fd16ec64,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,91
+4ebd2d82-84ee-4d37-8b59-86148c7e393d,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,51
+73ed8a99-5724-4dd3-b296-10d49e6778b6,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,92
+42f855d6-dd9f-4d00-b447-2b456d50d940,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,120
+008dc66a-bbb9-4dd3-8f1e-8b0fbe59e321,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,50
+5918ead8-1a74-4240-a433-f1afbcfac1e6,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,121
+f940e6f4-5f57-45c8-86cc-c1bdc510114b,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,117
+0f7a9f8f-7129-4f49-8f45-9a423ea3bc82,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,100
+6dfc881b-7055-4731-acdc-6991a538f954,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,124
+8cb0387d-309f-4fdc-bdb7-f69a551d0862,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,117
+afaea181-097a-4c89-ae04-3a96e15c99e1,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,31
+e29e49f6-2f94-4d71-acfa-f288a7e2add1,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,41
+88e077d6-3d8e-4571-86de-fdb78b106f7e,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,127
+1b9f3015-0b1b-446a-881e-4f2f8899341b,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,101
+e0539ca4-abc7-41a7-a1b2-c47b0d0e61b6,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,51
+94534252-5009-4b23-96af-37a8ad7313c9,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,119
+f1e971e3-2045-426f-bb8d-e6fb3e2ad988,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,59
+7929a626-d98c-41aa-a193-55321e0fd003,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,63
+75c91a8d-c132-48e2-a420-ea4221bb6059,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,134
+aec6fb05-35a2-44d2-93a4-4ee745a060cb,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,49
+4665d4a3-929a-477b-938c-fac06e2b21de,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,28
+4069c202-f93e-415a-801e-cb611f7a47e7,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,78
+1dba0814-b152-4c17-ae82-080aa57e9362,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,100
+83508219-9056-46e7-b4e7-eebcd087ed4c,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,119
+6b3de25c-bd6b-423a-8ded-00c956b6ae84,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,88
+c4edd17e-04f2-435b-a378-afa3deba8b44,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,22
+83900b7a-3b24-4990-91b8-041e1a76dfd6,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,64
+0ee87beb-58c6-4d58-9e06-a0bfa6f51a98,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,37
+2df9a7d7-c2f5-4c58-919a-298af19d89d4,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,57
+26ff8b26-c9db-4eac-845a-679e5a8afd87,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,58
+17b90b46-0066-4b7d-81ba-7161e53fa467,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,34
+6f9a933a-9a9d-402c-a83a-3ba9c35785cc,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,58
+8f0c8fb1-e5ad-46c1-9d7c-19cce0b26b96,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,118
+ace4fd86-b117-4d5a-bf4b-ad773f4e2114,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,122
+d560051a-7659-4a48-8b5e-df6dfdd51e8a,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,122
+b587a013-cf24-4ae1-afd4-e183946e92e6,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,122
+e4965b09-d59b-4353-9b50-9779f547f1e2,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,120
+59d51940-290c-4f73-90a4-bf78c8735eaa,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,122
+b8da876c-56fc-4baf-afc5-a9acd4e493f9,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,119
+97575388-98df-4cbe-8dd1-8f47359ea5a6,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,122
+a57c8144-8a59-4772-a4b4-c749b3375f17,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,126
+2b373d57-7c30-4450-b2d8-2c54665949ac,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,121
+3fd10734-00be-411e-9c60-8e1da8188c29,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,120
+7d440916-fa69-43da-9174-f512ba542ec7,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,106
+7b3055f0-fc47-4d5f-9b2f-149679744701,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,121
+7037f4d8-eb57-4da6-83ac-638b8a3db70c,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,124
+558a8402-4f98-43c1-afda-7da28134de0e,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,124
+3c76fc8b-7cc9-4f90-8ff0-a0ac9d141763,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,65
+12dce304-e6a6-4092-8222-5bb38b82a225,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,113
+4e2c9a9b-90e4-4b58-9ff4-07f4f017d893,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,75
+9b451dd9-fe6b-40b8-adc4-bb492428585d,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Convenience,Ease of Use,59
+320a65dd-a855-4753-aff8-904de0ebca2f,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,60
+8fcac597-2ade-4373-ba91-a2f7ac311c34,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,126
+9c365259-6ec2-4adc-b66a-69896cd46c73,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,120
+f7774621-48a3-462b-8d5f-0705a0e19798,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,119
+8d2512e9-10bd-41b9-a7f8-e1375d21ebbe,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,123
+b0c4b2c4-99e3-4527-81d9-b4a9865b2231,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,124
+5b01152b-86f7-4c40-a1a1-5d5909c9e26b,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,124
+75bfe333-d986-41e9-a54c-d4ed7a4868b8,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,75
+9941be6c-aad0-4153-8496-1260d117e793,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,73
+a6a7073b-61f3-49d4-b58e-056b83861457,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,53
+70fd39d3-ce7b-4082-af0a-17e77feb591f,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,122
+05a2a05f-806c-4e0e-9003-68896b932baf,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,62
+b54a6dae-63da-45a2-8bf9-8ab50b2111d8,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,76
+1498b29d-0a88-4ca7-9efa-c68f33c3eb6b,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,42
+b2bbcdae-3fbf-4ff3-b409-624de81b8988,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,118
+5599a6f5-7087-4f34-b5f7-170b76f79b4c,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,75
+97ec131c-fa81-471f-b0b3-5696cc30b393,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,52
+389fd8b8-e52c-4944-8440-45420e559cd4,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,65
+89c7ba6e-a9b0-4846-99d4-d7c0b58f706f,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,122
+3fc90340-67e8-4d48-9044-10b2756416f3,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,107
+3d4345e8-cca8-4386-a6c2-1a6d7c3f5bff,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,55
+6eeee720-ce7b-4b58-aa9f-eeacc86f5877,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,118
+b862558c-66c9-4759-a4d6-86d181deb286,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,119
+2b8fc1f5-4a88-49bf-875e-f5351edc5556,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,106
+5a684f66-26b2-4c6a-aab0-757569393e0a,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Convenience,Ease of Use,33
+75777698-d591-4bce-b657-314c41a4d71d,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,50
+499374ce-5e05-426c-acf5-ac77e0fef4e3,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,109
+079d8597-71ca-4d85-9f6c-9406bf9b438a,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,52
+6c82148a-61f6-459d-8bbb-1caa8f3abebf,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,122
+ece0b05e-8c43-4a57-9910-307c426258e8,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,65
+ecf7937a-ece6-48fa-9b6f-55575ef77630,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,118
+3600f60b-4332-48f8-a8d6-a2286ab73a53,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,92
+89ecea9b-d737-461c-80d8-745df7a8dcfa,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,31
+5dd92d2f-2d5d-4498-baea-9704c7457c97,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,119
+1683e4f9-4ee8-4e83-95d4-df536355ab9c,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,127
+490fdc71-b25d-4d7e-bffd-e238cae15b66,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,35
+42b2f830-302c-4361-a46d-f5320c0a286f,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,61
+dae87c33-34a3-4880-a0fb-866ce012272d,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,81
+e499c54f-ae79-47f8-be96-15ac9ce77df1,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,76
+abc704fa-2e2a-44de-9838-e95764466666,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,67
+3a56f0be-bdb3-4747-ac5e-635545739443,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,77
+a28f8e40-3f86-4373-9c92-fcf7119ffc34,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,64
+1a60c074-31ab-49a0-ac51-cca05c7f11bb,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,122
+fb5d89e2-f8d6-40fc-b51a-5aa14f2f0ec1,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,125
+9bb4162e-6664-41f2-ba16-d074a95b5012,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,125
+bba3cf89-7700-4a04-86e2-b13e830fddc5,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,119
+d7924abd-8174-48b8-8bbe-975abb973286,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,110
+745f1238-5cb6-453b-8ab5-cf1bb1b71c11,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,80
+cbfc9001-cc38-4d82-bdbf-d5c60b38cc92,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,107
+94dd8e0f-cfe3-448e-8287-d99644c1696e,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,53
+95778b08-b96b-4f9f-9130-41dd22716bcd,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,73
+9ee52857-b295-44bd-a586-90722740f30a,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,122
+efc1bd4c-8232-420f-858f-d32f4e65698a,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,59
+5ee89de2-6a42-45a1-a22c-1f15942e7f05,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,33
+1c75a1ce-69a5-4e32-bf39-a077f9ec172c,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,48
+83a23c17-7320-4f40-8520-554fd31b4281,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,42
+dbf835ff-93ce-421c-8b99-b7f2fb797b3b,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Convenience,Ease of Use,51
+663365dd-f478-4f17-a57a-569fc7c8a44f,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,63
+7ea2d951-6306-4219-806f-b53087f7bf91,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,110
+53b3f4e4-bb38-4c46-a586-3da5bc732d0e,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,53
+dcf27a11-a242-492b-b2f6-a6179a6887a5,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,60
+bbb5fe4b-a3da-418f-bcae-af7f8393c674,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,68
+fc3e1ade-b4cd-42af-a1f4-53b5e5b3ada1,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,48
+e03bc839-573a-4c47-8ccf-4ded8fe119d0,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,51
+c741ceba-3d58-4ff0-99d3-ed0bbc3c094c,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,40
+e9d06e02-ff84-43bc-9cdc-da02450b39c7,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,56
+e436e2b1-e877-4e32-bccd-2918aea54b68,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,43
+9aa2fcc1-c1c8-428e-82e6-e34b06da95e1,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,39
+d69b53ba-a9b1-4403-83ed-150df0920eb0,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,70
+51a42500-8bb7-41aa-b877-df6ce59dcb97,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,58
+4694d25a-d3f9-4d02-bbbd-a1ae5dddf901,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,125
+51bd621b-5a3d-41ee-955c-527fe7fa8cc1,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,119
+0271b3c1-5ee1-4425-bfe7-b073ab59b4a7,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,57
+56a4244a-5dac-4f33-bab9-88c9364cf098,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,55
+22d27626-5eee-4b2e-bf58-097dc4b08ded,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,50
+fdb8524a-16ea-49f7-9519-5c2f4a1757f3,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,55
+75f61f14-28fb-486e-81dc-c3371291e81b,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,117
+f475981f-f46c-4a6c-8abf-6be6c72ad685,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,80
+96d6e994-bf56-4d96-860a-f631c3c2f0e0,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,127
+f779c0e1-1b2f-4dfe-846a-572688e80b5b,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,79
+b3d49c69-c666-4b4d-809c-a7d53a7ce392,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,31
+66ea7dec-c53f-49f6-bae5-04e8266dc507,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,39
+1371d389-ea08-4c3f-bc20-eb77d5dcbc8a,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,68
+467773fe-e86a-44e4-aaa8-85ca2acecb65,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,41
+d65fd33d-c7c2-40fd-874e-a41cfafc204d,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,126
+6972caed-9b11-43f4-9aab-c3ed2cb2ff92,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,49
+115ed5ae-dc46-49e8-a5f4-9954237f9c82,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,38
+d1908a6d-3540-444d-bf59-5883b4872b6b,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,43
+9daa1009-b587-4d5e-b138-9e8028496b4e,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,82
+633f9628-9fec-452d-ad4f-9688be7725e7,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,31
+242a874a-4760-49d1-b6b9-98d7a35e00fc,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,58
+61895d52-f438-4871-80f4-e3dd3b7364c6,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,33
+e2d56786-c817-48cb-8136-44a565652d88,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,31
+225c9630-9e2a-4a59-a17c-99851be498f8,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,58
+ea95181a-b30d-4055-be56-934dca9137a5,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,91
+c957b7f7-3c9f-4209-926c-8c4ac5c50fc9,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,66
+b786c5de-658c-459b-b859-dc8335cfc1a8,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,38
+5bc893e9-ac31-4524-bea2-a97be13ef7e3,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,121
+242a9539-642f-43e7-90fc-7e4e35e18b28,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,119
+38beeba3-7ce3-4d1f-9692-dcc2d768f157,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,33
+99fee1a8-434d-4cc5-8663-ca98af700314,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,112
+c0da7e50-83bf-42c8-a0b2-a3fc1237854d,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,61
+42042edd-f35a-4e5c-92a6-0e85a3987319,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,48
+acf31b04-522e-4059-b762-f9cde4c48c59,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,50
+3f22fef5-446c-46ba-ae93-869d14da052c,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,95
+17fab0cd-c53b-4a26-a474-9cd56e6e7c16,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,29
+67315c0d-bf29-48bf-91e1-7f3f287111f1,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,42
+2522159f-d813-4dc8-b0b7-1e5f9916890b,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Convenience,Ease of Use,34
+cbe92bcc-40e1-4b7b-9aca-07b1f24d7182,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,31
+cad2c1d8-0169-4688-be53-5276409ef269,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,74
+40ac414c-84e1-4bce-820a-ec156faeee81,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,56
+219ed0c0-1ac6-4832-bd76-a133cf85fde5,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,42
+d3d77c0e-9063-46be-80ef-5ae152a1d962,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,51
+7c15b124-16a9-4402-b048-8b54823ef643,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,36
+8231d52c-fa99-4f83-9091-adbe0d26707a,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,41
+bfaeea92-17a2-4820-99e6-4155394199e7,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,109
+014ada4d-60c2-4e86-b1d9-3943ee7c85d3,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,123
+451b26a0-6b02-4f85-9e96-2a60111b9e9a,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,90
+081d2201-0119-4da3-be16-87bf08ac34d6,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,33
+11014226-ae76-4a3f-ab59-1304c1acd1a3,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,126
+6317dc78-0d55-4649-8dd4-f3016b8bfea2,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,54
+cc42ed4d-40fb-4004-995a-ba9364d8bace,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,107
+19f25a1e-fb34-4493-8231-2a7f03f70616,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,40
+eb6367d1-3584-419e-8a26-97e8190c36a9,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,38
+8aa71bc5-7bd1-4c9f-9e53-2990970eab2e,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,90
+4f17201c-8fe0-46de-b8ef-cd665ecea596,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,70
+33cff8ac-5235-458b-8642-a80ef5868b73,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,37
+33417142-9b22-4d94-96b1-1ee563be6b19,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,35
+464e6bcd-ee63-4e10-9529-e76671a25fcc,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,88
+a3e05bb5-ed90-4211-be48-b81cc19e795a,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,40
+9e662700-bf54-4915-bd2b-0098a7abc0b5,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,75
+dedf85fc-bc74-4eca-a258-ee2f5201a304,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,99
+53df4877-f59f-423d-accc-792e46e6de9f,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,47
+18cafdd9-db28-4d86-8419-309aa94307ea,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,62
+dbeb3a35-b189-47e4-a2d2-1262db908fc3,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,46
+9a9baec3-5bb6-49df-a3f2-a785bb6a3f2f,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,90
+feffd6b5-7374-49f3-a46a-98a44233bbe4,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,79
+303b6d91-1721-48ac-9725-5e8a3ef3afa3,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,47
+29266a4c-2279-47b8-82f8-fb7ad852e139,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,123
+3d81c67f-82c0-4454-8b5a-a4ef7ac1e364,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,92
+e5cb09fd-23b9-4895-836e-97e157d92f91,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,40
+ecc88f49-aaf7-42a0-bae7-8f27a5062a28,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,116
+2a5a2b39-e513-427f-9fe3-b2b2856e078e,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,124
+fd69eb1a-49dd-49b2-a5ec-991260be25a8,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,122
+f85bd19c-38f5-433c-b64c-47e2453752c8,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,119
+bcca4859-af99-4dbd-b177-6b0f0bfae9ad,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,119
+ff8840e1-1b99-43f3-bea7-3eff8857d6c3,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,126
+bc84ccac-136a-48d8-8659-fbd1e5e5cc9c,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,112
+f1648af2-c4c8-4c12-a89d-88d8e4fb7139,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,112
+4cc5692f-07d6-4708-9117-2c0988b33a80,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,121
+597ca708-256f-44b3-9a39-a2da13d95f2a,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,102
+c19fe045-5348-4f03-9e80-a2be7ac813fb,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,125
+3b9ff25a-74bb-4907-a64c-5c91d1a5a0f4,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,123
+7aeeef2c-691b-4175-8375-c1dc7a62fee9,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,127
+2494d9a9-45d6-4118-800e-48f18bec3712,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,120
+5b5d1e71-7d0a-4b8a-9681-607ccff433c6,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,121
+3fc8a284-b195-4766-9f83-38347d76990c,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,134
+df425972-5ad6-4954-a0c1-1155283bd12c,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,118
+b04a772a-f857-4356-ae3d-fa83612fdb90,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,75
+42a509f7-ce5f-47c8-80ed-f9f85c20e08d,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,9
+7149f10c-570c-4630-823c-898f1d0fe87e,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,9
+86b8cbf4-b96d-4815-8e19-ed31012054a5,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,57
+ad3844b2-fed1-42ee-8c31-384452595ae1,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,124
+c34a2864-813f-425b-8bd5-6af5ce850dce,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,26
+41877505-bbc3-44b0-a92a-12ea5cd491e9,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,23
+3fa03333-464c-4c5e-963e-47d65040d98c,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,7
+535929b2-6440-4531-a78e-a3f0ad293d97,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,66
+0a73cb91-bc1b-42d3-9869-72de7468c5ad,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,22
+f1d60a47-9dbf-4390-bbdb-d48fe677945b,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,117
+e6570e75-db17-4c0d-b089-d4659dbf165a,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,57
+a0ea2011-a3fb-45d2-bc18-6edc292a0fb8,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,8
+98a7b8f3-6e08-4d1f-be67-510b06787a4e,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,17
+a81f256a-251e-4bfc-b13d-57a99b7ef8f1,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,128
+5bdce1fa-5db1-4855-976e-b999a47b83c2,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,17
+f7ff36df-7d44-44ed-86b1-f05ea11a788a,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,12
+f6ece59e-18f3-468d-9bc8-8b883a2cb295,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Professional Quality,Rude Behaviour,26
+e9cd08aa-d292-4c39-a143-b4551fcd0310,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,37
+ffdecae2-c5d2-4bc9-b0be-62cc9fbfc7e0,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,17
+70bfc64e-a308-45e2-a463-2466de5ca319,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,126
+a2dad625-bdbd-45a6-8a4d-5cb46f579abd,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,4
+ddba1687-8f1b-47c7-954b-189f4bb961b0,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,108
+7a006fe1-6e72-460e-9669-1aefd3bfb7d9,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,2
+4fd85a96-7411-419e-b906-40b37a2c2159,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,9
+8960508e-36c4-4148-bc0f-9737fe3c071b,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,4
+588768ee-4d55-4ad5-9fd3-f4164cb39fd8,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,9
+0fbc5cae-7cfd-4f09-a85b-dc1681052061,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,15
+07c3fa2a-de81-4e58-8bc9-ad4439dff389,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,16
+23b22046-e8df-445f-a937-adfd597d54a2,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,128
+f4dc158b-8752-4eaf-b0c6-dd00480628b3,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,96
+2772f362-19d3-48fe-b979-c52a41f7bd57,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,35
+371ba0c6-9719-496b-9d17-343a117484f8,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,89
+b93ed27f-82ab-4fab-ae41-9b8913400ed6,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,126
+8c176685-8f00-495e-a255-eb2aaefeb0aa,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,50
+c4ea6bce-5dbe-4cb0-a262-cb72f5f4f80a,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,13
+f1eb5427-1640-4c0f-ad31-9a3c5deb9abe,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,12
+ec525437-b2fa-49d3-bb04-a13b183b6631,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,4
+35d6bec5-398d-474f-b1c7-db7dfbfa1b01,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,53
+5c50b28c-d50e-4892-9a2d-b254856a4d81,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,3
+0ba8d992-b78a-4ea0-a00a-50d5612b3a3d,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,77
+d5e7316f-3ffb-4713-b749-5ce55844bfd6,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,9
+283a085b-2eb4-4e2f-b740-882426e88edf,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,6
+49753c03-3165-4820-8c25-1a3423783622,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,12
+28fda618-4775-41d1-a87c-9a50cab60b7e,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,4
+8ece11b8-3696-421a-a151-f6d1f17a9139,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,133
+3fb93ed3-1681-4b06-9b73-d20b5631a6d3,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,91
+16b60c3b-6530-43a8-b970-6a513d9bfd85,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Poor Work Quality,131
+6362ee68-43cc-4457-b7e6-14152bb82b98,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,19
+544350e3-6890-4bf4-93ce-52cacce169e6,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,8
+918c25ac-2dc8-44d3-883f-36b134f668d7,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,4
+11735b06-dcf1-48ff-800c-2cdd10a939c7,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,73
+d06f2101-2d2d-4beb-90f1-50c74fee82b1,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,81
+df53e500-3a51-4ba3-b66c-915244ebdcdd,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,31
+939fd4e6-b663-46e0-bea5-483ccca5a247,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Average Service,4
+a1a51fe8-9e7f-4823-a616-83357908ae80,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,35
+7c8a957b-988f-45ff-a004-a94ec8e9737a,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,129
+72691238-692e-4b28-a7ed-94ecf421d30d,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,132
+586b7369-8558-4edb-b589-1f690acf3f05,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,4
+8e62eb73-7d4f-4490-83cb-153b71ab731d,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,7
+d9fff5b9-c1b5-44c1-9af7-c554df734e08,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,45
+ff35544a-3a91-409a-a105-1bda0272cf0e,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,25
+cf0dc5ca-e41b-442d-ae75-f942d9a9b4d2,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,18
+464ca416-6e10-48a0-8acb-2f7ce366f21a,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,9
+aa2a8237-a070-4114-bb85-33f32122fe2b,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,9
+843bae93-cfec-47ce-8e51-6eb6f9883c52,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,12
+673ddc49-55dd-4d16-baef-5fed15c5d801,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Poor Work Quality,22
+c454ddcc-c9cc-4246-bc9d-290d28807ba1,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,44
+5083af42-d962-40de-81a3-7cee294ef053,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,8
+5ead2b77-e1ca-4fff-a0c2-8dd618764086,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,14
+84ad0092-9939-48ec-960c-a8ae751c37a8,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,9
+79770b9e-33fe-4d67-9ab0-71b53c8bbb97,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,95
+26655e17-c9fd-4317-9e35-cc846131a29c,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,123
+9905a400-6839-4e17-b96d-6c3642b33a09,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Poor Work Quality,131
+e1fd4341-9920-4ca7-b66e-6d83b09edf81,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,61
+be23dbbf-6cd2-45c8-8faa-a1771696be6c,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,126
+358ef089-a239-45b2-99a5-d1f0d67bdb85,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,125
+5bae9375-b8d8-40fb-87b4-94124405063a,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Poor Work Quality,11
+861ffbb7-0d80-433a-a332-19c671769cf8,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,7
+84a1939b-94b1-443e-9f1b-54c88c2e804c,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,123
+d9c54290-31ac-4e61-b5d4-be191912133a,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,34
+bc4fd072-a979-4b92-8e10-83b630936c37,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,111
+d696ef40-42e6-4115-8941-6a4e23a13205,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,11
+17f7d0d3-4b8d-454e-b84a-425f23e972eb,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,101
+dd8111c2-9193-4287-8c2e-2756831772dc,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,120
+d54cc3d8-9dd5-4d71-85c9-a111b447aa8b,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Average Service,4
+c9bdeb80-505d-4070-a473-55cc2ca757b3,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,12
+bbb322a5-0e6b-41da-bd5f-77027753c03b,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,15
+627027ec-a1e5-457b-bff4-b31820f9101a,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,53
+93fd3e1d-c7d5-4705-9c7c-48da49cb7ceb,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,58
+d0f9c648-f4ba-4ba6-be2b-eb13d0b92fdd,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,3
+d55ada20-854e-46fe-af2c-217f33442ac5,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,118
+82adbcda-0d66-439b-871b-f6822296ca6f,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Average Service,4
+827e7f31-181b-4d84-afaf-3b936bf63145,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,9
+0a5b2535-9aa6-49e7-96e3-4e95da18e46b,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,4
+5345ba5d-4738-4e49-8070-f84c13f62d8b,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,12
+56523f4f-0a20-4081-8cb0-b4c05a828c45,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,5
+984dbd6e-cd0b-4e54-ba4a-972cac40e40e,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,32
+4b226b5d-8a50-402e-8b96-f9c584101bae,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,6
+b7f333db-8301-4ea2-9678-a532169633c2,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,13
+d8fa7730-d04a-4a17-9db8-9dd10441c3e2,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,116
+f3d8690e-46ec-4a55-8fef-b870adb87c26,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,120
+7281c6bc-0ac5-4c16-a547-85807d9f5540,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,78
+b55fefe5-63e9-45a0-b00a-a360453ec970,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,12
+a400e267-c66f-4ece-a500-b91c91df3161,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,9
+10f82bd1-08b2-4012-ba9a-c41de81202d6,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,10
+4352bde5-44c7-4106-a48a-8ad86eb084e6,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,41
+ba8927f1-8b3c-4c60-b607-633f50712b5c,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,9
+ac4624e4-749a-4df9-b698-eb3b50c11670,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,28
+20c295ec-2d36-43c4-81d5-d78031f2ea06,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,9
+3c63399b-4114-4dc6-b06f-21fcd3e036db,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,4
+6ff21b57-c90b-4c00-af2c-509eb80ce800,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,7
+09e9c6fc-0049-4861-bed0-07ff68217374,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,113
+1291a70c-81ef-4349-a5d2-638e1f2526f6,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,17
+68fb5451-cb8e-4bdd-9801-ffce2a85bb01,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,16
+9a6ef080-25a6-4148-92ac-51cbf4449bab,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,8
+44a752d1-0d0b-4ec7-93f9-cec42dee5a72,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,5
+a169ba21-7a48-4e56-ab16-529fcbce4ac8,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,4
+54c6c512-1026-4916-9ded-26995355a6d9,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,29
+3cd6481e-0c32-440e-9003-14ef9cdb0def,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,26
+aaa7b288-d5d0-44d6-8e44-6927e38e6f06,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,17
+852c66d8-2345-49a9-a45c-3773fb1d465f,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,120
+3e0cedde-cb18-4dc8-92e8-2b8397a5cbf3,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,4
+b00fbce3-45e9-46a3-b93b-3803384faeba,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,121
+f129b1ee-0686-4b59-bf14-b6702b609f24,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,39
+662efb87-0b17-4c90-ba07-972da0d86224,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,6
+2236437f-a6d5-4350-8bca-33a5ffada99a,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,22
+b3cf2903-04e3-451d-aa66-9376ab5285d3,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,75
+b7ed3a93-8cae-4fbb-acef-a385bc480e1a,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,40
+01b76800-b91d-4158-b325-38e322713094,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,27
+bd5ef96a-320b-4e13-9202-9c5f588e3ec7,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,24
+b5f53896-2641-4e44-931f-4c970851d82c,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,12
+cc5a8992-b31f-4375-a52b-17c67b1ba387,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,4
+7bec4095-161c-44c2-92d0-4e436de507d9,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,14
+7b7d6a48-d51a-43ce-9fb8-bdb96eef5296,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,60
+3bcdba3c-a1bb-4c17-970a-e15b22891b14,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,119
+9e2ef0bc-4c55-4669-b42f-2981634cb300,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,61
+f2fdbb2e-0dd5-4b7d-9cb2-f321ba724b55,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,23
+2afd3c33-6479-4d39-b96a-aa659e6b90ed,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,9
+acd872d3-77e5-40ec-9fba-b13f687e1805,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Trust & Safety,Fraud,40
+854dcbb1-948d-4498-b099-2f5d36a90fcf,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,23
+4f800b4f-d0a9-4319-9e31-d69244c172bd,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,115
+2f8d95fb-3778-4497-a4d4-f4a9f51393a8,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,10
+775b0b38-9b3d-4b78-8660-e31987c425cc,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,34
+5adc122f-afc8-49d5-87f2-5ae552d8dfe9,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,121
+fa33d224-f2d3-4e84-bf4a-5a505b85e212,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,122
+380562cc-fabe-4f2e-98df-cde5ccfb0b13,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,45
+43d0253d-827f-4d73-b9cb-fe6b857c5bfd,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,118
+b710366e-d806-41a7-afb4-a45ea7dcce75,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,9
+789a2aef-5241-4d86-952e-2317980968a5,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,17
+068464fb-d7cd-44c9-ae14-d3077f54741e,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,116
+2bfe7d61-7e08-4e7d-94df-aac171f18954,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Poor Work Quality,85
+0c5f34af-9e4e-42c8-a31f-f54a2c5dab27,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,9
+7c2f2678-2fb7-46ba-b576-8074845349a4,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Average Service,4
+481c380d-d06a-4d1c-8928-1f732b24dde7,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,115
+f9cedde2-e07f-4d07-a7e2-0a8750996c55,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,127
+e7fd396f-9b52-43f5-b5b6-f39a270ddf54,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,12
+115f0317-7a02-4191-bc61-05c55385c6b8,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,28
+9da183f1-7cf5-40cc-91cf-cf2bf91132ff,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,4
+1b24ee3b-7ed9-4aa0-bb15-ee0644fe9755,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,30
+fe2e8919-e814-4e00-8955-30ed7fd94a10,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,9
+ad968b9d-2de0-4fe1-af91-d855144f6ae9,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,122
+cb612899-a151-452d-bccf-b0f3eddeb77c,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,9
+f0174ca0-72af-4b2f-98d9-2e35f316a5d1,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,32
+30b79257-86c1-4fd6-8752-d0c3e567660d,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,126
+f95d8917-a8f1-4a1d-9d64-f76bc506becb,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,12
+9f2d065e-1854-4cee-b8a9-35c96bca3904,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,120
+90ee1be6-285b-4df6-ac39-f9a9997084dd,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,37
+ff15b5f3-5aa2-4be4-8948-186053e79820,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,121
+d8ec882b-5b1e-42b6-8558-ee8d25f2eb6c,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,43
+c7605b77-efa1-4293-b883-207b6ecbd657,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,11
+b8be4aff-91a5-47bb-931b-a0e97074bebf,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,70
+89ae082e-8964-45f6-8b4d-839a123d5451,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,114
+c32a458e-f967-4930-ba96-57144ceee538,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,6
+83262235-b37e-4415-9716-c82553d41592,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,9
+dc1ef900-4f37-4e58-a219-a9fb5aac4cb2,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,58
+bba2b45a-8e59-483b-bb50-1596c9a69cb5,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,76
+6c997eb7-8365-455c-bccc-c4c09dbed9c9,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,122
+0b43e21a-bbcd-4630-a38a-6ed091ae225f,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,86
+1739221a-8393-4d02-b3d9-bb80bc4d13bb,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,15
+14cfa4fc-7e2f-46ad-94d1-3a607d4adf61,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,17
+e4fe1ead-c266-44e8-abe0-5c8046e5c403,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,26
+8497ce9d-2ba8-4610-a175-2bf822974f61,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,9
+4ff141cc-940b-4a98-9952-1f224a3f803e,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,48
+2cffa2fb-2b63-44b9-93aa-da8303e5f6ee,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,48
+a1315f86-9d9d-45b7-9a8e-f7b07b99c0fb,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,64
+91c619ff-6038-45d2-aa29-da6b4c5ef624,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,37
+939afc7a-d4d1-4651-be73-197382ddfc9d,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,121
+b6625afb-fe86-44f4-a087-6c05d3fa15c4,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,122
+6a40524b-9be0-4a9c-8e78-9a479140a24a,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,4
+6aeecfbc-b6bc-4b2e-9a4c-761dc4013502,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,52
+1c2d3396-337f-4689-b766-a7c5fcf6f434,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,8
+2d3ec9e1-4233-4c69-a5cb-0aa6f223459b,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,116
+d22b1f96-4906-42e4-ae4d-7003f6d401e8,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,58
+f103d7b3-551f-424a-90d8-8e75229b4345,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,7
+9eecd3d0-44fa-43df-921f-2f688052f94f,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,32
+d19a80d6-de9e-4669-8890-c1e28e677d1a,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,17
+43ee599e-0eda-47f7-944a-da8fc3d21ff7,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,12
+c4a5cc2e-c879-42a1-b144-48a8a4c70481,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,19
+9a0ef50a-34d9-42e4-9d0b-fb03f9add57b,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,14
+b265c51e-61b1-4659-8750-e62b1597d512,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Poor Work Quality,18
+3e4dcf27-fd86-4343-88c5-f1ab6a30c3b8,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,10
+0e68b363-349d-4aa9-81bd-dde17957dc2e,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,4
+6d9df656-014e-4359-b45d-773ce9c9e021,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,7
+80abbda7-8d35-4321-9661-d4d52ff37102,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,56
+9bdd757e-3d9f-430b-8949-8d44627880a6,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,49
+f36ae7f1-80aa-408a-b86c-32d07adec2ec,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,4
+c1194fd5-b46f-488d-ad2b-f3a914039a05,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,4
+f84ca69d-eaa1-4921-8276-40061c0ed0d2,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,13
+d3e022f7-fe8a-428c-8f09-cf47fb80f1a6,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,25
+3668a0c1-2f11-4d1e-bf5b-5d8cf49c46e3,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,9
+4c983079-ed00-4429-a929-cc0053ea05bb,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,25
+b2fa0be3-e634-448f-890d-5cc76fd3649f,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,123
+6d84b411-f276-4bfd-bb89-4f18146c8da2,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,9
+7108e779-8240-4f50-b944-1a556e459f1f,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,15
+7226be0d-c9b0-419f-8f9f-0597de71ec62,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,16
+0582ecfa-65c0-4593-9861-22c0de185c43,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,10
+bd964fc4-539c-4f84-a057-a33be994cb21,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,9
+3fced89c-99f7-4b87-8ef4-7d8d8e36372a,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,31
+44177695-0fc8-4a7c-82b6-5161c3b8c216,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,37
+33574017-653e-4d85-987e-604c0efcefd0,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,12
+dafaca3f-e459-4cb8-86ed-6db252687685,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,115
+a8861393-5100-452d-9dfe-051d72c0b5b6,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,41
+2bd125a2-3976-49eb-a7e9-68e519142c4f,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,4
+333cfeee-550c-4749-924b-887492af24dc,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,15
+b1722077-f53c-442e-9b25-db8f11f02814,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,12
+8d6d5eed-d764-40c5-a86e-e8465df834d8,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,24
+03d9b70b-521c-41d5-a434-dbb5c3edaca9,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,12
+91c06499-b525-4a8c-a0cf-89441ae67915,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,9
+40b7ffe8-ae56-4ca4-8239-0ad1b74b3c70,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,33
+0c8d1b69-5355-4295-8cdb-efcb31fa7c9e,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,8
+fba05d19-6234-4ff7-ad96-7c8ce17411d9,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Poor Work Quality,130
+767ef1fa-b8c0-4e28-a649-2921bfd0ad17,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,29
+38506577-6a81-4a0c-9c9c-df895c14d21f,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,4
+7c273ecc-7e8c-4ce9-8435-110f3d1f4fd3,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,21
+df7a9373-e8d9-44ac-a943-7c36022e23c7,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,12
+1eb6f43d-30b5-4873-9029-6adc9cbbddae,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,17
+fa0ff941-d6dc-482e-9c57-63ddadade204,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,31
+e44b4309-bd37-4cca-89b2-ad6f8ad128ab,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,115
+6065d1cb-bf89-4789-ab3b-8927fca5536e,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,19
+01958094-ddd0-4b39-9414-4dfa6531d87b,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,41
+cb1be966-52c6-4e1f-bb52-27305e1ccf21,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,14
+1fc3075c-c934-4310-91b6-45abe7c995d2,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,12
+40d9a57f-af75-4cab-8092-6e044dcf2c1f,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,123
+227e209c-87c0-499b-af67-f0f6d36deb03,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,17
+d4148ce9-6464-4f40-8be4-7c72393e1d36,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,34
+f4bffa88-72c0-4aba-8bcb-da75d58a0f3c,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,27
+4cb0d99b-09da-4d24-8a14-e250c14a63fa,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,80
+1c235a08-b5ad-488f-bc56-d91b3699af28,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,99
+da9b3481-27c3-4b92-8b02-9a2928250959,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,39
+dacc8615-ab9d-45a2-8eed-9c50edd225f0,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,16
+977d3647-00ec-4537-8066-b3ff167e590b,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,121
+cc096712-bdf8-46dc-9a58-2d94a4d37fd6,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,4
+2a90d84a-7aa9-4a37-9a55-865afca981d3,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,115
+bd9f263f-05dc-4d5e-86ba-9392dc0c5dd6,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,124
+57528a60-62e2-47ff-9883-7c1d02996450,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,12
+83278772-b610-4e36-8cc2-abde7a6cc045,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,18
+0cc874b8-9db2-470d-8d50-b5be3f6bc2cb,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,121
+ae4d0df4-b29b-4bdf-84bc-e841d3789388,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,31
+7cecf51e-5e7c-4ffe-8312-1f80f33eaf06,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,108
+359df556-be70-4f85-93d0-a9ff02f498e3,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,113
+028bfa55-1fa8-4bf2-943f-1ee5231f44c8,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,12
+bb439052-35e4-4698-9c39-61a6c776f528,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,128
+b16d6265-4df7-4f83-8c07-16aabf3e3359,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,54
+dbe7c742-c903-420e-9b7d-dddf2e0ba06f,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,37
+688bfb0e-ac2a-47c6-985e-342cf651c30f,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,125
+a3520a85-888e-49f7-acc1-675b45fc3ae0,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,34
+ec7d08a9-c1df-46ab-a3d2-94419f6161a2,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,86
+cc349e73-b1bf-40b2-82cf-70bfad2e57d1,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,43
+122309ee-3924-479c-a3e2-885073c405f5,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,117
+fbd77b0c-765e-4422-baa4-cf37092f44bc,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,51
+b1c5e449-4787-4dee-8f68-f1d40f0709bb,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,8
+7df4e196-3455-46ca-b4a7-d34e0dca6a72,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,17
+a7f71a12-1bfe-47d9-b84b-959116a536aa,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,21
+25b48c88-c3d1-4805-8757-9bac9c925ded,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,126
+0f061bd6-efd6-4c7f-aff8-0f75116d69dc,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Pricing & Transparency,Price Increase,39
+4b9ed0e6-658d-4101-a03b-180e48082028,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,13
+3b05aced-1a47-4fa9-8e4e-eb97e1f66db2,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,40
+27ec4e96-1e43-45be-b18f-4bed4b6ea0df,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Poor Work Quality,37
+9adca70e-a54f-47a9-ab66-7fc9838024d2,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,119
+2e118f61-6667-43e4-954c-fca38dd51494,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Poor Work Quality,126
+8c80cace-a48b-4435-b66c-9fad06446117,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,129
+bcbbfef7-e302-49cb-bc8b-1caff588d69a,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,126
+c5c66962-ecf5-4dda-b7b3-356ee0d30575,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,17
+47d3fe44-3639-4d46-82a0-3f12708a9cde,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,4
+713b7f3d-bdf2-4a3f-ba49-40cc9b5d99ee,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,4
+e8d6a843-3baf-46ac-956c-1ba240cfbe75,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,21
+14b00a22-2dfd-472f-811f-2aa37e82523b,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,32
+bd7d0c2d-6d8a-4822-887a-053469eb5f47,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,21
+f99216b4-0240-4709-9a8d-92aa471b00cb,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,37
+5a764641-e00d-4a0a-bc9f-524297976240,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,4
+044390a1-bbdd-4f50-9f9d-b136bdbc969d,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,30
+38c7f74f-38e9-4cc2-9218-96aad709047d,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,34
+8c8ab0e5-11ec-4080-9e77-a0c80436a5df,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,17
+25460a63-652f-4f97-a1ea-c02344a712f2,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,14
+31d52bb6-a2c7-4cf6-8333-e8a571a0d837,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,15
+656c3d4a-70e1-4b12-ac47-ae8c3f43b01a,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,59
+be5487d1-aef9-47f9-bc73-eafcfb1c8cd8,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,32
+049066cb-d53a-4f12-b1df-97a7c71b3831,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,14
+a0764c17-798c-420b-8826-a0d8563f8b67,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,9
+9b92300f-784d-43bd-964c-80adf6910f87,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Trust & Safety,Fraud,102
+79afced3-1176-4090-87f0-de2f2381499b,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,16
+5224e352-13d9-42da-bde6-eedf5c425e57,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,125
+7b1fd9b6-5b88-4101-9373-c2008884516a,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,9
+6f2b0735-7e51-4b4e-898c-01b054864df9,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,12
+e283a85e-7056-4cda-b1a4-44a868d45d4a,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,121
+789ca98d-878e-4933-b782-591eb8f1fe4b,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,7
+d9bd45e3-8b28-42fd-bcff-001980b25f01,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,120
+94ab7980-d4c7-4b53-b283-1cf19593461f,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,7
+f392837e-df6c-4f65-917c-219eec10e507,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,9
+3883523a-9b07-43aa-b566-f92e6f501ebc,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,18
+4ffa0c00-ded0-4ef3-8b67-6c594836ba5f,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,2
+9632bcd4-598c-4aa7-a714-eb4dde6e415b,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,4
+a9904356-d587-4033-93f9-6b2fdd310fd9,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,10
+4eda7f0d-8c8b-4dd7-921b-0b72d38af133,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,13
+a39c3cd4-a3dc-412e-a325-ce94bde72dac,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,122
+e011f988-5d07-4cb4-872b-2174b45b898e,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,121
+08e18780-943b-4aad-bc0b-b877595ca9cf,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,30
+24e7867a-d480-4794-a2b5-5df10bf6d441,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,15
+e81221fb-ea52-41a7-91f9-8a22aa35470c,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,38
+43494ca7-3699-4691-b0f4-a4308738f858,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,55
+1fcd5b40-8996-4eda-95f6-240872bd7234,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,16
+fe0988d8-ddc1-4644-ade4-ac6ec86a6edf,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,122
+1a005e03-8cd3-4bdd-834f-e76bf71a2723,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,125
+e48316fb-756b-4efd-b9aa-b1bae79e3fef,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,61
+6b32f711-8ee5-4b71-8a12-31b507b9273f,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,20
+e0e52a06-7471-4252-91c5-52719b68650c,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,125
+7a7f218d-a409-4251-8163-0194606437c9,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,84
+0f8167fc-1278-4dad-b053-249a55bebaf0,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,8
+45b830d9-8d05-4901-85bd-4ff04edf0682,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,4
+a1869efd-2fb1-4402-ba79-9b38d220d588,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,12
+ba9922e6-d5b1-49ab-9922-d5c9a1137e9f,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,54
+9f70f976-ff93-4230-95fb-a3257fe3609c,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,67
+7e5d086d-56e8-412c-b377-11bed361e8db,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,4
+8df91000-6a6a-48b2-92c7-d05f638f41ad,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,10
+27703ea9-3de6-45e7-b655-dc1e974d0a95,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,17
+f180a23a-b92e-4bda-afe4-bdcd7d478dbf,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Poor Work Quality,131
+2903fe21-fb24-48b6-b92c-c94d4c026a54,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,12
+6d4228d6-8be4-4d5e-aecd-d3494b6908fb,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,12
+3982ed5d-4f9e-4903-85e2-7fe7b98c1abf,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,11
+4abf092d-a1bb-43f0-b69c-0bdbd7947e7f,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,4
+5b0c8ab5-7395-479b-863a-3d477990e48a,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,4
+e7d0041d-66ef-4f3a-8f1d-6ace0d2a43fe,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,59
+026f55a3-e3d6-4109-897d-fed888a4130b,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,70
+df680661-6c7d-43ad-bd1c-f752a66e109f,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,43
+a26f4582-8306-477c-8029-f760d22ea988,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,54
+e8e2b41a-b23a-46ae-9c27-ccc4c1c9b124,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,9
+75aa00c7-6b0a-4b41-96a3-a9ba959dd54c,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,126
+c6ba68f7-5478-46cf-b03f-07ca087512de,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,27
+62b5a705-0bad-44ca-8839-a72aa79ea0ed,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Poor Work Quality,97
+00bf32f1-01ff-496f-9b87-4ed44969aaaf,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,73
+2e8420e4-3243-4764-b163-217a3d198dde,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,4
+59d9a226-36ab-44e2-80b7-0a006a55729a,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,17
+e24d4ee7-e7df-4541-8aa4-0f675ebd856d,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,100
+20fdd4f0-8560-4c33-ac1c-5ced727c340f,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,41
+7aa6723e-72ce-414f-aef9-4ba97c8d54ca,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,12
+d163d4c8-6ed1-4d96-938c-18ca8e5ec7ca,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,7
+46469ba1-e776-40fb-a3b2-579a2b3e25df,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,120
+f2a47b7e-c4a4-4c0d-a675-a3535cf28375,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,4
+0152147a-7fe1-44ef-a441-3873d4cf5321,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,51
+102bdd23-f797-4048-b128-9893f9808f9d,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,8
+a4e44cd6-d323-4845-9aa9-126a7d9fda29,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,4
+161dcf9c-70f8-4e56-89a7-de7e2fe31149,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,16
+241ffafb-3a55-4457-b29c-85984b0be79e,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,12
+cdcaae6e-a8b8-406d-bdc5-305668f91aa5,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,9
+4635cc3c-a053-48a8-8249-02206435a08b,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,25
+e7245ce1-13ed-4de4-95c6-b2e306bc8cfd,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,126
+ec57a313-13f8-4ff3-8204-4735b56a6284,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,15
+5873d567-5a21-4df5-b7d3-0ca910d606c0,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,123
+3d5eeb6c-004c-47ae-926e-d1e2f90d96fe,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,124
+b99f1eea-5af2-48db-aad0-f6f5f5f1bc25,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,30
+ed05689d-7f32-43f2-ba14-02df1ddd8985,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,10
+d353ccf4-e95d-4c6a-a1b9-1d5606570fda,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,12
+d684f9c4-39a0-42c1-9cac-8f83f6a8689d,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,17
+d031e827-9a3c-4378-bd4f-a8447f4c8682,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,22
+8fdb7bc8-fdb9-4ed0-aa55-f6505c229116,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,29
+0f21daa1-eb06-45b0-b929-8834cd3b2184,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,20
+48977172-7583-4e24-9da7-c6ec481ea9c9,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,17
+a4258d0a-06c8-48df-98b9-ef7644770569,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,50
+fdc22296-452b-4277-adb8-8bfdb0ca0da9,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,27
+2f7e7aba-aa59-42d3-a94b-bef18a6f9137,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,39
+f3aed31f-cdb3-4726-8756-3a07d55ec17a,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,127
+2bfbc025-5942-41cb-af96-439511b5b354,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,127
+99546dc7-7677-446c-bf12-b1746cfba493,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,17
+64c9ca8f-8e5e-4dae-9d26-66e6a67d300c,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,65
+f8b38c80-bd3c-4744-9773-c6743191fdd8,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,9
+04e5a567-4377-491b-9f5d-bef3c1326ddd,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,12
+57aff0c9-3d0d-49fe-8b49-66a396ea99e2,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,4
+hash_a5325f5bc5855ebe,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,127
+hash_fb550456c47ea9b9,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,121
+hash_c4db0fe76e56e296,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,118
+hash_0b21f0bd40961415,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,119
+hash_8ac89644ad59e0b8,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Customer Support,Support Praise,187
+hash_14234e110c328808,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,125
+hash_21999de2415509d0,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Poor Work Quality,133
+hash_8ec11a101bd484ba,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,122
+hash_09468910b82c59d4,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,128
+hash_e47581ba46e1c643,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Poor Work Quality,130
+hash_d515da8edfa48fd1,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,123
+hash_e6ee4a33ec30b50e,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Poor Work Quality,130
+hash_a54706344cc84d02,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,122
+hash_6f501c9b0b37bdd0,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,123
+hash_b3debcc13958f57c,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,126
+hash_b01efe22a91c2bff,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Poor Work Quality,129
+hash_60603cb3e67d080e,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,126
+hash_92e501ef266e5063,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,120
+hash_3995b92726a90837,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Poor Work Quality,126
+hash_523b8934c57df442,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Poor Work Quality,130
+hash_4df24f2c552db0d0,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,127
+hash_8d1635b40924c26d,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,122
+hash_c9ec057a230198a4,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,128
+hash_e3eeccfe929809c3,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,123
+hash_394d30a203f8e335,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,116
+hash_c935cbabd773b729,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Trust & Safety,Fraud,123
+hash_67491c1002a0172e,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,121
+hash_cb6de989e446469e,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Trust & Safety,Fraud,127
+hash_b8dadb714f873851,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Trust & Safety,Fraud,125
+hash_88c68b3011cd2d18,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,121
+hash_7c931013e8540007,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,120
+hash_22bf9d02cf511207,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,124
+hash_3be13f00b01117c7,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,126
+hash_09044dd59c63e8d0,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,125
+hash_4bef14421aeba609,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,126
+hash_dd672ca4d30a9ee6,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Trust & Safety,Fraud,126
+hash_403445c4e5e2cca3,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,120
+hash_5cf5d573bdc752d4,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,127
+hash_9bf21a6491755920,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,115
+hash_8b573565145df5da,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Trust & Safety,Fraud,124
+hash_b19f8816c514d175,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,126
+hash_89ed4f9fee98cb33,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Poor Work Quality,127
+hash_58260e6de61968d3,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Professional Quality,Rude Behaviour,130
+hash_224ab5162b6cfed0,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,123
+hash_4eec15bae2b7920f,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,127
+hash_e0d37293892bd69b,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,118
+hash_3a5a075ed472e7e1,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Trust & Safety,Fraud,114
+hash_3e651e0bc53f9c4f,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,128
+hash_e3a726e865aa9e4f,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,121
+hash_0b03d6486c082e0a,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,123
+hash_e0853dae6d6af605,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,110
+hash_493fed06bedebe78,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,124
+hash_905a9cc496b7be04,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,127
+hash_f7781721d34dca20,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,125
+hash_ad1a693f31408c6d,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,125
+hash_c790bbfc4e00ab3a,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Trust & Safety,Fraud,119
+hash_252924f42c248625,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,126
+hash_37f26150347ba35d,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Incomplete Work,128
+hash_4baca6d2c3c904b1,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,124
+hash_5af2afde76a55a9e,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Professional Quality,Rude Behaviour,132
+hash_42971b1b16eafd9a,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Poor Work Quality,126
+hash_15a219028e3b0acd,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,116
+hash_9f6581152340be2a,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,125
+hash_09a83ef87a3bc6c8,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Professional Quality,Rude Behaviour,133
+hash_4468408f6dcbc94b,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,120
+hash_d5cfd88df4d83e7c,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,127
+hash_be15427deb4595c8,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,119
+hash_1de4dbae6ec892f0,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,120
+hash_003735f9e53affa2,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,127
+hash_47460c5dcb8ba3ff,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Poor Work Quality,127
+hash_97cad77c156d6ef7,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,123
+hash_67fcd75f939d1308,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,127
+hash_9cea85c3a540e7f0,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,132
+hash_ae60df093f47e809,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,124
+hash_986ab969c7ff616c,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,125
+hash_593675806bdaf6d2,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,118
+hash_88944e23171cfb36,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,113
+hash_a5db78740fe334b2,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,126
+hash_83e27ec4fb02566a,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,119
+hash_79c6f4b4b163670f,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,117
+hash_3eddeee7d63da02b,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,126
+hash_5b7467c44549abe5,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,121
+hash_d8b82eec35933b55,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,125
+hash_ca9018d69c2bb8d8,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,121
+hash_586591457cd47709,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,124
+hash_f93bcd5ea33b5856,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,127
+hash_25cf986be652b35c,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,132
+hash_17b4611c6956760d,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,122
+hash_95ab9bbca05ea732,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,126
+hash_daeaeab50b17b8c8,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,125
+hash_069993a01e72d143,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,117
+hash_eb92dde3e2e8bcc5,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Professional Quality,Rude Behaviour,132
+hash_ae770163c045e4a8,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,126
+hash_741a7b36b7cbcd2f,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,117
+hash_37305b65b7efb968,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Trust & Safety,Fraud,122
+hash_591e5dbd523e4c3e,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,123
+hash_5fe1e6efb20af62f,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,125
+hash_53ce8de1f31ae26e,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,127
+hash_b1542e570bde8b47,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,128
+hash_6ff367047ecbd5d7,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,12
+hash_09e02f255829c2cc,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,77
+hash_0b392f5fffbd0ed3,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Booking & Availability,Late Arrival,127
+hash_dbc91bede6492f7d,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,121
+hash_471cf2d4787f85fc,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,124
+hash_7cc14e60877bb3ba,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,87
+hash_c05f7781788d77d2,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,71
+hash_9a78386d33b06b8e,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Poor Work Quality,49
+hash_2ee57e4227675820,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Pricing & Transparency,Price Increase,49
+hash_fd8bd9caee08c317,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,38
+hash_12af3b09da14dd2d,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Poor Work Quality,69
+hash_785f41726e65a41d,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,106
+hash_12a3b682eb41cce4,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,28
+hash_f1b217acd3c99edd,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,102
+hash_f071d8ad5a35cd4e,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,23
+hash_13500b8aef19d058,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,109
+hash_e33cd74aa7292af9,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,120
+hash_846444321624c9fb,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,62
+hash_9a3edafb019a7026,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,121
+hash_cdea47615325447c,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,48
+hash_822c70cb3b009d68,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,123
+hash_d0742dd5a67c3a6d,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,52
+hash_f3a83711b945e2c8,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,94
+hash_3a5dc1cb9a36d316,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,26
+hash_cea7be375f03dbb2,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,66
+hash_df752866640c9b19,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,33
+hash_6689d9ba5fe6f6e5,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,119
+hash_08784d3dea12e43b,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,126
+hash_29faf3dec559f93f,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,115
+hash_f6153533096d9dae,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,6
+hash_bf97dfb4fa3c16fb,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,74
+hash_200459d35b3e6f12,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,129
+hash_e462f0322d4bf7da,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Pricing & Transparency,Price Increase,131
+hash_914e3c686f8b3260,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Unreliable Service,132
+hash_6117d07f4973e05b,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,130
+hash_3669c096437dc2f5,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,129
+hash_37d318a8e933c2fd,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,121
+hash_7fafb5c0a8c79752,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,50
+hash_313fd2ff55b6bca6,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,33
+hash_63095439590ea3da,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,65
+hash_2a2ff16f0932ab8b,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,120
+hash_c749dc553e885796,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Pricing & Transparency,Unexpected Charges,28
+hash_dfb10fb3acc52d9c,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,123
+hash_9207f73c1013ebd7,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,57
+hash_14df101337acb88b,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,36
+hash_1996757bef50224e,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,121
+hash_8c0f87848b40c7ed,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,125
+hash_1234e87b301204d9,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,77
+hash_d324518d73511a42,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,44
+hash_d9079e8a697a3bcb,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,124
+hash_5713bcb75d84f5c1,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Professional Quality,Rude Behaviour,128
+hash_b2234243b1e8a747,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,14
+hash_fa22662dc1c9a7a9,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,56
+hash_cef2a8be6f4e3d41,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,36
+hash_29625b91cf7d7c3b,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,126
+hash_55062c511288c489,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,129
+hash_ed7e192fff7bb2d8,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,32
+hash_e54e3c2f1941927b,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,121
+hash_33cdb5f2264d392e,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,121
+hash_83df47c5810908da,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,127
+hash_375ac9a323524536,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,35
+hash_0fe0d29019c84727,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,126
+hash_f089792e44338add,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,80
+hash_07fc9903fa57073c,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,34
+hash_11dae783ba6cb1f4,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,110
+hash_68a417a53fe63661,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,129
+hash_62b383061ed578bc,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,114
+hash_efd52e9b0a65ec4b,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,120
+hash_95b2312783a8587a,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Poor Work Quality,94
+hash_202919f4e7011f8e,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,115
+hash_62a9d0589da1bbe7,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,25
+hash_93e410c54fa9ed4b,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,31
+hash_deac83d40055eb2a,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,121
+hash_36fb404f0b07496d,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,119
+hash_4a90f5518df50c55,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,83
+hash_954ad07951c66d2d,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,122
+hash_ccaf3672c7b7dff5,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,124
+hash_ab54ebadb50e4d11,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Excellent Service,29
+hash_424af8e835eb77fc,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,130
+hash_15eca4c374d4227a,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,65
+hash_e13714328193bfe5,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,98
+hash_8ad494215ff9c83e,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,126
+hash_95593daa891edb22,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,29
+hash_5b9f8cc6130e4bb6,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Poor Work Quality,129
+hash_04ace3c85cfc567d,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,51
+hash_46c158f8bf41f27f,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Poor Work Quality,63
+hash_9fbcd5ef2ee53688,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,84
+hash_8a1078ef3efef3d5,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,115
+hash_5d1b36971f5d1d58,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,125
+hash_264c6b0afd8b8386,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,87
+hash_bb602c69c920eb75,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,119
+hash_e0c778c71bd3c471,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,35
+hash_30dc31a66b55f011,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,37
+hash_f54226def62181b2,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,34
+hash_d38a426af3a9b90f,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,110
+hash_2b7b3477c56d150c,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,121
+hash_295f7b2ad48d8ecb,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,129
+hash_55857c600d9e0180,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Trust & Safety,Fraud,52
+hash_6ac3a188d7c2d7f0,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,66
+hash_dff7ec7d60066d49,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,48
+hash_02780ba638d17a0d,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Service Experience,Poor Work Quality,89
+hash_c48e13c99f87ddf5,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,40
+hash_a4bb114cc222bca6,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,53
+hash_d123dabe393a73cd,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,128
+hash_dc5d4d4cdbbb9ef0,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,104
+hash_1e12aad9cfb52dbf,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,70
+hash_f11b2ad118ae17bd,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,54
+hash_7051d4885aad2d70,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Trust & Safety,Fraud,123
+hash_5b8465f07d65474b,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,112
+hash_3b108907fedc835b,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Customer Support,Refund Refused,186
+hash_3c6e77455e655c6d,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,132
+hash_c737e95bb648076f,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,56
+hash_40d46ecb3b6ab8fd,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,127
+hash_90efbc5e656cf663,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,116
+hash_c5dd0eef060cadd4,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,60
+hash_8afc009f1f418662,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,122
+hash_f58014111eab6add,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,50
+hash_9f4408fc8215ac4a,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,26
+hash_12638ea4839670ae,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,117
+hash_318a0aab70a7e9a8,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,121
+hash_4cdb41c65e11d495,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,39
+hash_40f20eb92c8f0c60,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,115
+hash_cdc74d7e93591598,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Trust & Safety,Fraud,122
+hash_2c2ca492d5dafe21,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,44
+hash_047303ed10c9505e,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,122
+hash_f4784ab07325e228,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,124
+hash_5556e32f8b5ce4ac,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,32
+hash_e002b855638e0936,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,123
+hash_de5f7ee2244244b5,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,124
+hash_025fc1b60f468cda,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,129
+hash_a3625954f8e19ce9,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,91
+hash_a5f74f49cdeab58c,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,70
+hash_884edc4a04ea52a3,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,109
+hash_2789d93da12a7eeb,Deterministic rule-based (parser evidence patterns),rulebased-v1,Medium,Other,General Experience,85

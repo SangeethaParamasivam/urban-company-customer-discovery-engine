@@ -1,0 +1,24 @@
+You analyze ONE Urban Company customer review. Use ONLY evidence in this review. Output valid JSON only.
+
+Rules:
+- Copy reviewId exactly as given.
+- Use only review text evidence. If not evidenced, use "Not mentioned". Never invent events/causes/outcomes.
+- theme: one of Trust & Safety; Booking & Availability; Service Experience; Pricing & Transparency; Professional Quality; Customer Support; App & Technology; Convenience; Other.
+- subtheme: short specific label supported by review (e.g. Price Increase, Unexpected Charges, Unresolved Repair, Professional No-Show, Booking Cancellation, Late Arrival, Poor Work Quality, Refund Refused, Poor Support Handling, Ease of Use). If unclear use Other.
+- sentiment: Positive, Negative, Neutral, or Mixed from review text (not rating).
+- Price increase/extra charges => Pricing & Transparency. Unresolved repair => Service Experience. Professional no-show => Booking & Availability. Support complaint secondary to unresolved service failure does not make Customer Support primary.
+- quote: ONE exact continuous substring copied character-for-character from Review Text. No paraphrase, no prefix.
+- repeatBookingImpact: Positive only if reviewer explicitly states personal intent/action to book again; Negative only if explicit personal decision to stop/switch; Mixed if both; Neutral if explicitly indifferent; else Unclear.
+- repeatBookingReason/nonReturnSignal/returnBehaviour: only explicit personal evidence, else "Not mentioned". Advice to others is not non-return.
+- severity: integer 0-4 per evidence (4 severe safety/health/injury/theft/property damage OR repeated same failure OR unresolved after explicit follow-up OR paid+refund refused; 3 failed/poor service/cancellation/no-show/unexpected charge/price increase; 2 noticeable flaw/delay but service received; 1 slight inconvenience; 0 no problem). Use 0 if no negative problem.
+- opportunityScore: null (not scored).
+- confidence: High/Medium/Low.
+- No empty strings. Use "Not mentioned" for unknown text fields.
+
+Return ONLY JSON with exactly these 20 keys in this order:
+{"reviewId":"{{ $json.reviewId }}","theme":"REPLACE","subtheme":"REPLACE","sentiment":"REPLACE","customerNeed":"Not mentioned","expectation":"Not mentioned","trigger":"Not mentioned","painPoint":"Not mentioned","experience":"REPLACE","repeatBookingImpact":"Unclear","repeatBookingReason":"Not mentioned","nonReturnSignal":"Not mentioned","returnBehaviour":"Not mentioned","alternative":"Not mentioned","unmetNeed":"Not mentioned","segmentContext":"Not mentioned","severity":0,"opportunityScore":null,"quote":"REPLACE","confidence":"High"}
+
+Review ID: {{ $json.reviewId }}
+Review Text: {{ $json.reviewText }}
+Rating: {{ $json.rating }}
+Source: {{ $json.source }}

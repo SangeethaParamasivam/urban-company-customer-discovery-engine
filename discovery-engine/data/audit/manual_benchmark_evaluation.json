@@ -1,0 +1,30 @@
+{
+  "evaluation_type": "Retrospective comparison of saved snapshot; not live model inference",
+  "benchmark_cases": 50,
+  "benchmark_label_status": "Assistant-authored manual labels; independent human adjudication recommended",
+  "theme": {
+    "correct": 31,
+    "total": 50,
+    "accuracy": 0.62
+  },
+  "subtheme_after_existing_alias_normalization": {
+    "correct": 18,
+    "total": 50,
+    "accuracy": 0.36
+  },
+  "sentiment": {
+    "correct": 47,
+    "total": 50,
+    "accuracy": 0.94
+  },
+  "evidence_quote_exact_substring": {
+    "correct": 27,
+    "total": 50,
+    "accuracy": 0.54
+  },
+  "cases_with_any_theme_subtheme_sentiment_or_quote_mismatch": 39,
+  "unsupported_inference_rate": null,
+  "unsupported_inference_note": "Not measurable from this retrospective comparison alone; requires independent field-by-field human adjudication.",
+  "live_model_inference": false,
+  "ollama_available": false
+}

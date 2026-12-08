@@ -1,0 +1,44 @@
+# Python virtual environments
+.venv/
+.venv_preview/
+venv/
+
+# Python caches and compiled files
+__pycache__/
+*.pyc
+*.pyo
+
+# Streamlit local secrets
+.streamlit/secrets.toml
+/discovery-engine/dashboard/.streamlit/secrets.toml
+/discovery-engine/dashboard/.streamlit/secrets.toml.*
+
+# Dashboard Google service-account credentials
+/discovery-engine/dashboard/*service-account*.json
+/discovery-engine/dashboard/*service_account*.json
+/discovery-engine/dashboard/credentials.json
+
+# Generated dashboard export
+filtered_evidence.csv
+
+# Node dependencies and test caches
+node_modules/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Build archives
+*.zip
+
+# Original unredacted dashboard datasets (never publish)
+/discovery-engine/dashboard/data/evidence_log.csv
+/discovery-engine/dashboard/data/analysis_results.csv
+
+# Analysis run scratch: per-batch prompts/raw/error dumps and trial renders are
+# regenerable and noisy. The master checkpoint and provenance summaries are kept.
+/discovery-engine/data/audit/opencode_full/opencode_batches/
+/discovery-engine/data/audit/opencode_full/render*/
+/discovery-engine/data/audit/opencode_full/probe_render/
+/discovery-engine/data/audit/_*
+discovery-engine/data/audit/**/*.log
+discovery-engine/data/audit/**/*.err

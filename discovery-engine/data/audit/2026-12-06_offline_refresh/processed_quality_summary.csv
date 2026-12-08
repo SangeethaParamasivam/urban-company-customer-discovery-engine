@@ -1,0 +1,39 @@
+﻿scope,category,metric,records,share_of_scope_pct,notes
+processed,quality_status,Valid,57,51.82,
+processed,quality_status,Incomplete,39,35.45,
+processed,quality_status,Excluded,14,12.73,
+eligible,quality_status,Valid,57,59.38,
+eligible,quality_status,Incomplete,39,40.62,
+processed,quote_status,verified,65,59.09,
+processed,quote_status,unverified,43,39.09,
+processed,quote_status,missing,2,1.82,
+eligible,quote_status,verified,57,59.38,
+eligible,quote_status,unverified,38,39.58,
+eligible,quote_status,missing,1,1.04,
+processed,confidence,High,110,100.0,
+processed,confidence,Medium,0,0.0,
+processed,confidence,Low,0,0.0,
+processed,human_review_flag,flagged,0,0.0,Any non-empty HumanReviewFlag.
+eligible,repeat_impact,Positive,0,0.0,Deterministic personal repeat signals plus explicit negative future-reliance warning detection; LLM fields are ignored.
+valid,repeat_impact,Positive,0,0.0,Deterministic personal repeat signals plus explicit negative future-reliance warning detection; LLM fields are ignored.
+eligible,repeat_impact,Negative,2,2.08,Deterministic personal repeat signals plus explicit negative future-reliance warning detection; LLM fields are ignored.
+valid,repeat_impact,Negative,1,1.75,Deterministic personal repeat signals plus explicit negative future-reliance warning detection; LLM fields are ignored.
+eligible,repeat_impact,Mixed,0,0.0,Deterministic personal repeat signals plus explicit negative future-reliance warning detection; LLM fields are ignored.
+valid,repeat_impact,Mixed,0,0.0,Deterministic personal repeat signals plus explicit negative future-reliance warning detection; LLM fields are ignored.
+eligible,repeat_impact,Unclear,94,97.92,Deterministic personal repeat signals plus explicit negative future-reliance warning detection; LLM fields are ignored.
+valid,repeat_impact,Unclear,56,98.25,Deterministic personal repeat signals plus explicit negative future-reliance warning detection; LLM fields are ignored.
+eligible,severity,0,26,27.08,Deterministic severity; LLM severity is ignored.
+valid,severity,0,16,28.07,Deterministic severity; LLM severity is ignored.
+eligible,severity,1,2,2.08,Deterministic severity; LLM severity is ignored.
+valid,severity,1,2,3.51,Deterministic severity; LLM severity is ignored.
+eligible,severity,2,13,13.54,Deterministic severity; LLM severity is ignored.
+valid,severity,2,7,12.28,Deterministic severity; LLM severity is ignored.
+eligible,severity,3,40,41.67,Deterministic severity; LLM severity is ignored.
+valid,severity,3,23,40.35,Deterministic severity; LLM severity is ignored.
+eligible,severity,4,15,15.62,Deterministic severity; LLM severity is ignored.
+valid,severity,4,9,15.79,Deterministic severity; LLM severity is ignored.
+valid,theme,Pricing & Transparency,24,42.11,
+valid,theme,Booking & Availability,13,22.81,
+valid,theme,Customer Support,12,21.05,
+valid,theme,Service Experience,7,12.28,
+valid,theme,App & Technology,1,1.75,

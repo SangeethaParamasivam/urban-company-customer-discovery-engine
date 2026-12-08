@@ -1,0 +1,14 @@
+{
+  "inputRows": 1480,
+  "cleaned": 1480,
+  "deduped": 1480,
+  "filtered": 1480,
+  "rendered": 3,
+  "valid": 2,
+  "incomplete": 1,
+  "parseFailed": 0,
+  "aggregateGroups": 2,
+  "checkpointPath": "C:\\Users\\Welcome\\AppData\\Local\\Temp\\opencode\\test_checkpoint.jsonl",
+  "onlyCompleted": true,
+  "timestamp": "2026-12-07T17:01:40.147Z"
+}
