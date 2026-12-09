@@ -3,7 +3,11 @@
 The OpenCode LLM runner analysed 370 reviews before its free-model quota was
 exhausted. The remaining 1,110 reviews were classified by the documented
 deterministic rule-based pass (discovery-engine/scripts/rule_based_analysis.mjs),
-which reuses the parser's own taxonomy evidence patterns.
+which reuses the parser's own taxonomy evidence patterns. A later AI-assisted
+secondary evidence review re-examined the 265 LLM records that the parser had
+flagged Incomplete; those records are labelled 'Secondary evidence review
+(AI-assisted)' and are not new LLM analyses. Pass --checkpoint to read the
+integrated checkpoint (default: checkpoint_final.jsonl).
 
 This script reads the master checkpoint and writes:
 
@@ -19,13 +23,15 @@ Nothing is inferred: the model label is copied verbatim from the checkpoint.
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 
 import pandas as pd
 
 BASE = Path(__file__).resolve().parents[1]
 ROOT = BASE.parent
-CHECKPOINT = BASE / "data" / "audit" / "opencode_full" / "checkpoint.jsonl"
+DEFAULT_CHECKPOINT = BASE / "data" / "audit" / "opencode_full" / "checkpoint_final.jsonl"
+CHECKPOINT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else DEFAULT_CHECKPOINT
 OUT = BASE / "dashboard" / "data" / "public" / "dashboard_provenance.csv"
 
 
@@ -33,6 +39,8 @@ def method_for(model: str) -> str:
     label = (model or "").strip().lower()
     if label.startswith("rulebased"):
         return "Deterministic rule-based"
+    if label.startswith("human-review"):
+        return "Secondary evidence review (AI-assisted)"
     if not label:
         return "Unknown (model not recorded)"
     return "LLM (OpenCode)"

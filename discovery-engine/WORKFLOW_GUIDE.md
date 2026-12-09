@@ -60,8 +60,14 @@ The actual configured input tab is `N8n-testdata`. Earlier notes referred to `Te
 Spreadsheet ID:
 
 ```text
-1azR57gJ_zqfgTLjOerVBDwvM_DdFanvltB5T-uFpgbM
+<YOUR_SPREADSHEET_ID>
 ```
+
+The live spreadsheet identifier used during development is intentionally not
+published. The working workflow export keeps it; the public copy at
+`workflows/public/UrbanCompany_Discovery_Engine_workflow_PUBLIC_SANITISED.json`
+replaces it (and the credential IDs) with placeholders. Tab names, GIDs and
+column mappings below are unchanged and are what the mappings depend on.
 
 | Purpose | Tab | GID | Columns |
 |---|---|---|---|
@@ -126,7 +132,7 @@ The LLM may propose repeat-booking, severity, and opportunity fields, but `Parse
 
 ### Analysis_Results
 
-16 columns, one row per Valid Theme/Subtheme group after alias normalisation. The current local aggregate (rendered on 8 December 2026 from the recovered analysis checkpoint) has 20 groups under the bounded taxonomy rules across 1,215 Valid records. It was produced outside n8n — 370 reviews by the OpenCode LLM runner, 1,110 by the deterministic rule-based pass — not by a live n8n execution. See `AUDIT_RECONCILIATION_2026-12-08.md` and `DATA_DICTIONARY.md`.
+16 columns, one row per Valid Theme/Subtheme group after alias normalisation. The current local aggregate (rendered on 9 December 2026 from the final integrated checkpoint `checkpoint_final.jsonl`) has 27 groups under the bounded taxonomy rules across 1,309 Valid records. It was produced outside n8n — 370 reviews by the OpenCode LLM runner, 1,110 by the deterministic rule-based pass — not by a live n8n execution. See `AUDIT_RECONCILIATION_2026-12-08.md` and `DATA_DICTIONARY.md`.
 
 ### Bias_Analysis
 
@@ -136,9 +142,9 @@ The LLM may propose repeat-booking, severity, and opportunity fields, but `Parse
 
 - Output tabs append, and there are no run identifiers. Live deduplication by `ReviewID` / Theme+Subtheme is a best-effort latest view.
 - The raw workbook audit found 0 duplicate review IDs; 63 exact-text/source/date repeats are distinct IDs/users and are not auto-collapsed.
-- The current dataset has 1,215 Valid, 265 Incomplete, and 0 Excluded records. Valid/Incomplete statuses are the unchanged `Parse Analysis` output; `processed_*` metrics are derived by the dashboard for the 25-column export, which does not carry `analysisStatus` as a column.
-- The legacy Bias_Analysis sheet reports 109 valid analyses; the corrected Valid-only view is 38.
-- Some subtheme labels remain fragmented even after aliases; 20 Valid-only groups remain, and 945 Valid records fall in `Other / General Experience` because their text carries no specific subtheme evidence. Free-form/unknown subthemes can still require human review.
+- The current dataset has 1,309 Valid, 171 Incomplete, and 0 Excluded records (final integrated snapshot, 9 December 2026). Valid/Incomplete statuses are the unchanged `Parse Analysis` output; `processed_*` metrics are derived by the dashboard for the 25-column export, which does not carry `analysisStatus` as a column.
+- The legacy Bias_Analysis sheet reports 109 valid analyses; the corrected Valid-only view is 1,309.
+- Some subtheme labels remain fragmented even after aliases; 27 Valid-only groups remain, and 947 Valid records fall in `Other / General Experience` because their text carries no specific subtheme evidence. Free-form/unknown subthemes can still require human review.
 - 1,347 of 1,480 `EvidenceQuote` values are exact substrings, 0 are non-exact, and 133 are missing (all Incomplete LLM records whose quote failed validation). The conservative dashboard quality proxy also requires canonical theme/sentiment, a non-empty subtheme, High/Medium confidence and a blank HumanReviewFlag. Only records passing these checks feed the corrected aggregate.
 - Language coverage is effectively English: 0 non-ASCII letters, 0 Devanagari, 0 other non-Latin script, 176 rows with non-ASCII punctuation/emoji, and 8 Hinglish-heuristic rows.
 - Live Google Sheets read access was not verified in this environment.

@@ -90,7 +90,7 @@ Use a service account rather than the n8n OAuth credential. Do not copy or reuse
 Create `discovery-engine/dashboard/.streamlit/secrets.toml`:
 
 ```toml
-GOOGLE_SHEETS_SPREADSHEET_ID = "1azR57gJ_zqfgTLjOerVBDwvM_DdFanvltB5T-uFpgbM"
+GOOGLE_SHEETS_SPREADSHEET_ID = "REDACTED_SPREADSHEET_ID"
 
 [gcp_service_account]
 type = "service_account"
@@ -114,7 +114,7 @@ Set one of these environment variables before starting Streamlit:
 
 ```powershell
 $env:GOOGLE_APPLICATION_CREDENTIALS = "C:\path\to\service-account.json"
-$env:GOOGLE_SHEETS_SPREADSHEET_ID = "1azR57gJ_zqfgTLjOerVBDwvM_DdFanvltB5T-uFpgbM"
+$env:GOOGLE_SHEETS_SPREADSHEET_ID = "REDACTED_SPREADSHEET_ID"
 ```
 
 Or supply the JSON contents directly:

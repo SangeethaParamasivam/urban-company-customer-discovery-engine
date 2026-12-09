@@ -74,6 +74,41 @@ To rebuild the derived dashboard CSVs after changing `dashboard/data/public/evid
 `python discovery-engine/scripts/build_dashboard_data.py`, then restart or rerun the app. Set `UC_DATA_DIR` to point the app at another data folder.
 The dashboard does **not** auto-refresh: local data reloads when the app reruns; Google Sheets data reloads only via the sidebar **Refresh from Google Sheets** button.
 
+### 2b. Publish the dashboard (Streamlit Community Cloud)
+
+The dashboard is deployment-ready: it reads only bundled CSVs under
+`discovery-engine/dashboard/data/public/`, resolves every path relative to `app.py`, and needs no credentials or secrets.
+`discovery-engine/dashboard/requirements.txt` is picked up automatically by Streamlit Cloud because it sits next to the entrypoint file.
+
+**This has not been deployed or published from this workspace** (there is no configured GitHub remote or Streamlit Cloud account here), so no public URL is claimed.
+
+Prerequisites: a GitHub repository containing this project, and a Streamlit Community Cloud account.
+
+1. Publish the current files to GitHub (requires your approval; nothing is committed or pushed by this workspace):
+   ```bash
+   git add -A
+   git commit -m "Final dashboard and verified 1,480-record dataset"
+   git remote add origin https://github.com/<your-user>/<your-repo>.git   # if not already set
+   git push -u origin main
+   ```
+2. Open <https://share.streamlit.io/> → **Create app** → **Yup, I have an app**.
+3. Select the repository and branch (for example `main`).
+4. Set **Main file path** to exactly:
+   ```text
+   discovery-engine/dashboard/app.py
+   ```
+5. Open **Advanced settings**:
+   - **Python version**: `3.12` (Streamlit Cloud's default). The app and pinned requirements were verified locally with Python 3.14 and Streamlit's `AppTest` harness, so 3.12 is a conservative choice.
+   - **Secrets**: leave empty. Live Google Sheets refresh is optional; without secrets the app uses the bundled CSVs and the refresh button stays disabled with a clear status message.
+6. Click **Deploy**. The first build installs `requirements.txt` and usually finishes in a few minutes.
+7. Copy the public URL shown by Streamlit Cloud. It looks like:
+   ```text
+   https://<repo-owner>-<repo-name>-<app-path>-<hash>.streamlit.app
+   ```
+   You can set a custom subdomain under **App settings**.
+
+If the build fails, open the deployment logs and confirm the main file path and Python version. Common alternatives: use a fork/branch that contains `discovery-engine/dashboard/data/public/*.csv` (the data files must be committed; `.gitignore` does not exclude them), and keep `requirements.txt` in the app's directory or the repository root (the app-directory copy takes precedence).
+
 ### 3. Run the workflow in n8n
 See [`EVALUATOR_GUIDE.md`](EVALUATOR_GUIDE.md) for the complete, safe procedure. In short:
 1. Import `discovery-engine/workflows/Urban Company Customer Discovery Engine FINAL - PART 1 COMPLETE.json` (n8n -> Workflows -> Import from file).
@@ -109,7 +144,8 @@ Input tab `N8n-testdata`; columns read by `Clean Reviews`: `Title`, `Review`, `R
 ## Part 1 completion status (8 December 2026)
 
 The 110-row legacy snapshot has been replaced by a full reconciliation of all
-1,480 eligible reviews. Analysis ran in two stages outside n8n:
+1,480 eligible reviews. Analysis ran in two stages outside n8n, followed by a
+targeted secondary evidence review:
 
 1. **OpenCode LLM runner** (`workflows/scripts/run_opencode_analysis.py`) — the
    original analysis path, checkpointed batch by batch. Its free-model quota was
@@ -125,25 +161,88 @@ The resumed/rule-based records were rendered through the existing
 rule (exact quotes, canonical taxonomy, subtheme evidence, sentiment
 contradiction checks, derived severity/repeat/confidence) is unchanged.
 
+**Processing provenance (final, 9 December 2026)** — 1,480 reviews were processed
+by the AI-powered Discovery Engine, but they did **not** each receive an
+individual LLM analysis:
+
+| Processing stage | Records |
+|---|---:|
+| Total eligible reviews processed by Discovery Engine | **1,480** |
+| Original individual LLM analyses | 370 |
+| Initially Valid | 105 |
+| Initially Incomplete | 265 |
+| Secondary evidence review of the 265 flagged records | 265 |
+| Corrected to Valid after secondary review | 94 |
+| Still Incomplete | 171 |
+| Final Valid records | **1,309** |
+| Rule-based records awaiting individual LLM analysis | **1,110** |
+
+* The 265 secondary-reviewed records are a **subset of the original 370
+  LLM-analysed records**. They are not 265 additional individual LLM analyses.
+* That secondary review was **AI-assisted against deterministic evidence
+  patterns** (exact-review-substring quotes inside the unchanged taxonomy), not
+  independent human adjudication and not a new LLM pass.
+* **1,110 records remain rule-based-only** and are pending individual LLM
+  analysis; their confidence is capped at Medium and they must not be described
+  as LLM analyses.
+* The total **1,480 represents reviews processed by the AI-powered Discovery
+  Engine**, not 1,480 individual LLM calls. The evaluator-facing headline
+  *"AI-Powered Discovery Engine"* describes the
+  processed corpus, not 1,480 LLM inferences.
+
 | Item | Value |
 |---|---|
 | Raw workbook rows (offline audit, 6 Dec 2026; source workbook not bundled) | 1,611 |
 | Eligible customer-feedback reviews | **1,480** |
-| Individually analysed | **1,480** — 370 LLM (OpenCode) + 1,110 deterministic rule-based |
-| Pending / not individually analysed | 0 |
 | Evidence_Log rows | **1,480** (no duplicates, no dropped records) |
-| Valid (unchanged Parse Analysis rules) | **1,215** |
-| Incomplete (retained for audit, excluded from aggregates) | **265** |
+| Valid (unchanged Parse Analysis rules) | **1,309** — 105 untouched LLM + 94 secondary-reviewed + 1,110 rule-based |
+| Incomplete (retained for audit, excluded from aggregates) | **171** — all secondary-reviewed, each with a recorded reason |
 | Excluded (earnings-call / quick-service) | 0 |
-| Quote integrity | 1,347 exact substrings, 0 non-exact, 133 empty (all Incomplete) |
-| Aggregate | **20 subtheme groups across 9 themes, 1,215 mentions** |
-| Valid sentiment | 807 Positive, 562 Negative, 108 Mixed, 3 Neutral |
+| Quote integrity | 1,406 exact substrings, 0 non-exact, 74 empty (all Incomplete) |
+| Aggregate | **27 subtheme groups across 9 themes, 1,309 mentions** |
+| Valid sentiment (1,309 Valid records only) | 797 Positive, 419 Negative, 93 Mixed |
 
-`Other / General Experience` accounts for 945 of the 1,215 valid records: those
+`Other / General Experience` accounts for 947 of the 1,309 valid records: those
 reviews contain no specific evidence for any canonical subtheme (most are very
 short generic comments). Treat that bucket as "no specific theme found", not as
 a discovered theme, and as the priority queue for a future LLM re-analysis with
 the unchanged prompt.
+
+### LLM completion attempt later on 8 December — blocked
+
+A follow-up attempt to replace all 1,110 rule-based records with genuine LLM
+analyses did **not** complete: OpenCode's free-model daily allowance for this
+network is exhausted (provider error `AI_APICallError: Free usage limit
+reached`), every free model hangs identically in non-interactive mode, no other
+hosted provider is configured, and the only local model (`qwen2.5:3b`, CPU) needs
+~9 minutes per review with the protected prompt. **0 new LLM records** were
+created and the counts above are unchanged. The 370 existing LLM records were
+re-verified: 105 Valid, 265 Incomplete, 0 parse failures, 0 duplicate IDs. The
+remaining 1,110 records still hold rule-based classifications and must not be
+reported as LLM analyses. A second single-record probe (2026-12-08T19:24Z)
+failed with the same `Free usage limit reached` error and 0 credentials, so no
+further models were tried and no large batch was launched.
+
+Evidence, measured timings, the resumable runner and the exact resume commands:
+[`discovery-engine/LLM_COMPLETION_BLOCKER_2026-12-08.md`](discovery-engine/LLM_COMPLETION_BLOCKER_2026-12-08.md).
+
+### 265-record secondary evidence review (9 December 2026) — COMPLETE
+
+The 265 LLM-origin records flagged Incomplete were each re-examined against the
+original review text in 11 batches of 25 (the last held 15). **94 were resolved**
+by correcting the subtheme and/or supplying an exact, subtheme-relevant quote;
+**171 remain Incomplete** with a specific recorded reason (no evidence pattern
+matches, only generic wording matches, or a false negation blocks the label).
+This is an **AI-assisted secondary evidence review**, not independent human
+research and not a new LLM analysis. The integrated output is
+`data/audit/opencode_full/checkpoint_final.jsonl`; the original checkpoint is
+preserved byte-for-byte and backed up under `data/audit/backup_2026-12-09_human_review/`.
+The dashboard now reconciles to 1,309 Valid / 171 Incomplete and labels the 265
+records as `Secondary evidence review (AI-assisted)`. The overall 1,480-record
+individual LLM objective is **not** complete: 1,110 records remain rule-based.
+
+Full method, decisions and per-record reasons:
+[`discovery-engine/data/audit/opencode_full/HUMAN_REVIEW_265_COMPLETION_REPORT.md`](discovery-engine/data/audit/opencode_full/HUMAN_REVIEW_265_COMPLETION_REPORT.md).
 
 Full numbers, per-item checks and limitations:
 [`discovery-engine/AUDIT_RECONCILIATION_2026-12-08.md`](discovery-engine/AUDIT_RECONCILIATION_2026-12-08.md).

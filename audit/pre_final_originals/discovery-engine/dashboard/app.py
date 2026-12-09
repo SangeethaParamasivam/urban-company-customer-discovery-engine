@@ -23,7 +23,7 @@ import discovery_rules as rules  # noqa: E402
 import enrichment  # noqa: E402
 
 DATA = Path(os.getenv("UC_DATA_DIR", str(ROOT / "data" / "public"))).resolve()
-DEFAULT_SPREADSHEET_ID = "1azR57gJ_zqfgTLjOerVBDwvM_DdFanvltB5T-uFpgbM"
+DEFAULT_SPREADSHEET_ID = "REDACTED_SPREADSHEET_ID"
 SHEETS_SCOPE = ["https://www.googleapis.com/auth/spreadsheets.readonly"]
 
 EVIDENCE_COLUMNS = [

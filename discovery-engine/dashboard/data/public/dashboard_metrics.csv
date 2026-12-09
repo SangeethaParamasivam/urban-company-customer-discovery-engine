@@ -1,5 +1,5 @@
 ﻿metric,value,category,notes
-generated_utc,2026-12-08T09:35:04Z,meta,
+generated_utc,2026-12-08T22:18:14Z,meta,
 raw_total_records,1611,funnel,Raw workbook rows collected.
 raw_earnings_call_records,2,funnel,Excluded investor/earnings-call records.
 raw_quick_service_records,129,funnel,Excluded Insta Help / Insta Maid / Insta Active records.
@@ -9,25 +9,25 @@ raw_exact_text_date_source_repeat_extra,38,funnel,Exact-text repeats retained be
 processed_snapshot_rows,1480,funnel,"Evidence Log snapshot rows, including excluded records."
 processed_eligible_rows,1480,funnel,Eligible customer-feedback rows in the snapshot.
 processed_excluded_rows,0,funnel,Earnings-call or quick-service rows retained in the snapshot.
-processed_valid_rows,1215,quality,"Eligible rows passing quote, taxonomy, sentiment, confidence, subtheme, and human-review checks."
-processed_incomplete_rows,265,quality,Eligible rows whose evidence quote is not an exact substring or is missing.
-processed_quote_verified_rows,1347,quality,
+processed_valid_rows,1309,quality,"Eligible rows passing quote, taxonomy, sentiment, confidence, subtheme, and human-review checks."
+processed_incomplete_rows,171,quality,Eligible rows whose evidence quote is not an exact substring or is missing.
+processed_quote_verified_rows,1406,quality,
 processed_quote_unverified_rows,0,quality,
-processed_quote_missing_rows,133,quality,
-processed_human_review_flagged_rows,265,quality,
-processed_negative_rows,352,quality,Valid records only.
-processed_positive_rows,778,quality,Valid records only.
+processed_quote_missing_rows,74,quality,
+processed_human_review_flagged_rows,171,quality,
+processed_negative_rows,419,quality,Valid records only.
+processed_positive_rows,797,quality,Valid records only.
 processed_neutral_rows,0,quality,Valid records only.
-repeat_positive_valid_rows,4,repeat,Deterministic personal-behaviour rule plus explicit negative future-reliance warning detection; LLM fields ignored.
+repeat_positive_valid_rows,5,repeat,Deterministic personal-behaviour rule plus explicit negative future-reliance warning detection; LLM fields ignored.
 repeat_negative_valid_rows,3,repeat,Deterministic personal-behaviour rule plus explicit negative future-reliance warning detection; LLM fields ignored.
 repeat_mixed_valid_rows,0,repeat,Deterministic personal-behaviour rule plus explicit negative future-reliance warning detection; LLM fields ignored.
-repeat_unclear_valid_rows,1208,repeat,Deterministic personal-behaviour rule plus explicit negative future-reliance warning detection; LLM fields ignored.
-severity_0_valid_rows,916,severity,Deterministic severity; LLM severity is ignored.
+repeat_unclear_valid_rows,1301,repeat,Deterministic personal-behaviour rule plus explicit negative future-reliance warning detection; LLM fields ignored.
+severity_0_valid_rows,951,severity,Deterministic severity; LLM severity is ignored.
 severity_1_valid_rows,3,severity,Deterministic severity; LLM severity is ignored.
-severity_2_valid_rows,46,severity,Deterministic severity; LLM severity is ignored.
-severity_3_valid_rows,203,severity,Deterministic severity; LLM severity is ignored.
-severity_4_valid_rows,47,severity,Deterministic severity; LLM severity is ignored.
-subtheme_groups,20,coverage,Valid-only aggregate groups after alias normalisation.
+severity_2_valid_rows,51,severity,Deterministic severity; LLM severity is ignored.
+severity_3_valid_rows,247,severity,Deterministic severity; LLM severity is ignored.
+severity_4_valid_rows,57,severity,Deterministic severity; LLM severity is ignored.
+subtheme_groups,27,coverage,Valid-only aggregate groups after alias normalisation.
 theme_groups,9,coverage,
 source_count,3,coverage,
 language_hinglish_marker_reviews,8,coverage,Heuristic: at least two distinct Hinglish markers in Latin text.
@@ -42,4 +42,4 @@ limit_configured,600,workflow,n8n Limit node value in the corrected Part 1 workf
 workflow_run_status,"Part 1 workflow built and node-tested offline; full 1,480-record run pending.",workflow,
 live_execution_status,Not executed in this environment.,workflow,
 target_processed,"500+ raw collected; 1,480 eligible; full run pending.",workflow,
-claim_processed,1480 eligible processed / 1215 valid in this 1480-row snapshot.,workflow,
+claim_processed,1480 eligible processed / 1309 valid in this 1480-row snapshot.,workflow,

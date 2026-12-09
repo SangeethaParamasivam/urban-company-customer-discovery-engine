@@ -314,8 +314,8 @@ class DerivedDashboardTests(unittest.TestCase):
         self.assertTrue(path.exists(), path)
         evidence = pd.read_csv(path, dtype=str, keep_default_na=False)
         self.assertEqual(len(evidence), 1480)
-        self.assertEqual(int((evidence["QualityStatus"] == "Valid").sum()), 1215)
-        self.assertEqual(int((evidence["QualityStatus"] == "Incomplete").sum()), 265)
+        self.assertEqual(int((evidence["QualityStatus"] == "Valid").sum()), 1309)
+        self.assertEqual(int((evidence["QualityStatus"] == "Incomplete").sum()), 171)
         self.assertEqual(int((evidence["QualityStatus"] == "Excluded").sum()), 0)
         for column in [
             "Segment",
@@ -331,7 +331,7 @@ class DerivedDashboardTests(unittest.TestCase):
 
     def test_aggregate_and_metrics_artifacts(self) -> None:
         aggregate = pd.read_csv(PUBLIC / "dashboard_analysis.csv", dtype=str, keep_default_na=False)
-        self.assertEqual(len(aggregate), 20)
+        self.assertEqual(len(aggregate), 27)
         self.assertNotIn("REPLACE", " ".join(aggregate["SampleQuotes"].tolist()))
         self.assertNotIn("REPEAT:", " ".join(aggregate["SampleQuotes"].tolist()))
 
@@ -341,11 +341,11 @@ class DerivedDashboardTests(unittest.TestCase):
         self.assertEqual(values["raw_eligible_customer_feedback_records"], "1480")
         self.assertEqual(values["raw_quick_service_records"], "129")
         self.assertEqual(values["processed_snapshot_rows"], "1480")
-        self.assertEqual(values["processed_valid_rows"], "1215")
-        self.assertEqual(values["processed_incomplete_rows"], "265")
+        self.assertEqual(values["processed_valid_rows"], "1309")
+        self.assertEqual(values["processed_incomplete_rows"], "171")
         self.assertEqual(values["processed_excluded_rows"], "0")
-        self.assertEqual(values["subtheme_groups"], "20")
-        self.assertEqual(values["repeat_unclear_valid_rows"], "1208")
+        self.assertEqual(values["subtheme_groups"], "27")
+        self.assertEqual(values["repeat_unclear_valid_rows"], "1301")
         self.assertEqual(values["repeat_negative_valid_rows"], "3")
         severity_total = sum(int(values[f"severity_{level}_valid_rows"]) for level in range(5))
         self.assertEqual(severity_total, int(values["processed_valid_rows"]))

@@ -49,9 +49,9 @@ By default the dashboard prefers the derived files:
 
 If the derived evidence file is absent, it falls back to `evidence_log.csv` and enriches it in memory. If the derived aggregate/bias/metrics/sources files are absent, it derives them with the shared `enrichment.py` functions.
 
-The **local dataset** now covers all 1,480 eligible reviews: 1,215 Valid, 265 Incomplete, 0 Excluded. It was rendered on 8 December 2026 from the recovered analysis checkpoint — 370 reviews analysed by the OpenCode LLM runner (before its free-model quota was exhausted) and 1,110 by the documented deterministic rule-based pass (`scripts/rule_based_analysis.mjs`). The per-review method is in `dashboard/data/public/dashboard_provenance.csv` and is shown on each review card and in the KPI cards.
+The **local dataset** covers all 1,480 eligible reviews: **1,309 Valid, 171 Incomplete, 0 Excluded** (final state, 9 December 2026). It was rendered from the final checkpoint (`data/audit/opencode_full/checkpoint_final.jsonl`) — 370 original individual LLM analyses by the OpenCode runner (before its free-model quota was exhausted), of which 265 were re-examined in an AI-assisted secondary evidence review (94 corrected to Valid, 171 still Incomplete), plus 1,110 records classified by the documented deterministic rule-based pass (`scripts/rule_based_analysis.mjs`) and still awaiting individual LLM analysis. The per-review method is in `dashboard/data/public/dashboard_provenance.csv` and is shown on each review card and in the KPI cards.
 
-The 1,611 raw / 1,480 eligible counts come from the offline workbook audit and are not live Google Sheets fields. The n8n workflow itself was not re-executed. 945 of the 1,215 Valid records are `Other / General Experience` — reviews with no specific evidence for any canonical subtheme — so do not present that bucket as a discovered theme.
+The 1,611 raw / 1,480 eligible counts come from the offline workbook audit and are not live Google Sheets fields. The n8n workflow itself was not re-executed. 947 of the 1,309 Valid records are `Other / General Experience` — reviews with no specific evidence for any canonical subtheme — so do not present that bucket as a discovered theme.
 
 The legacy `analysis_results.csv` and the legacy Bias_Analysis figures remain available for comparison. The dashboard does not overwrite them.
 
@@ -92,7 +92,7 @@ Use a service account rather than the n8n OAuth credential. Do not copy or reuse
 Create `discovery-engine/dashboard/.streamlit/secrets.toml`:
 
 ```toml
-GOOGLE_SHEETS_SPREADSHEET_ID = "1azR57gJ_zqfgTLjOerVBDwvM_DdFanvltB5T-uFpgbM"
+GOOGLE_SHEETS_SPREADSHEET_ID = "<YOUR_SPREADSHEET_ID>"
 
 [gcp_service_account]
 type = "service_account"
@@ -108,7 +108,7 @@ client_x509_cert_url = "https://www.googleapis.com/robot/v1/metadata/x509/dashbo
 universe_domain = "googleapis.com"
 ```
 
-The dashboard also reads the spreadsheet ID from the `GOOGLE_SHEETS_SPREADSHEET_ID` environment variable or the lower-case secret key `google_sheets_spreadsheet_id`. If neither is set, it uses the project spreadsheet ID already referenced by the workflow.
+The dashboard also reads the spreadsheet ID from the `GOOGLE_SHEETS_SPREADSHEET_ID` environment variable or the lower-case secret key `google_sheets_spreadsheet_id`. There is no hardcoded fallback: the development spreadsheet ID is not published, so live refresh requires you to set one of these keys. The bundled CSV snapshot needs no configuration.
 
 ### Option B: Service-account JSON file
 
@@ -116,7 +116,7 @@ Set one of these environment variables before starting Streamlit:
 
 ```powershell
 $env:GOOGLE_APPLICATION_CREDENTIALS = "C:\path\to\service-account.json"
-$env:GOOGLE_SHEETS_SPREADSHEET_ID = "1azR57gJ_zqfgTLjOerVBDwvM_DdFanvltB5T-uFpgbM"
+$env:GOOGLE_SHEETS_SPREADSHEET_ID = "<YOUR_SPREADSHEET_ID>"
 ```
 
 Or supply the JSON contents directly:
@@ -151,7 +151,7 @@ The **Evidence quality** filter defaults to `Valid` only. Options are `Valid`, `
 
 ### Overview
 
-- Evidence funnel: raw 1,611 → eligible 1,480 → processed 1,480 → eligible processed 1,480 → Valid 1,215. The caption separates offline-audit raw/eligible counts from the rendered analysis counts.
+- Evidence funnel: raw 1,611 → eligible 1,480 → processed 1,480 → eligible processed 1,480 → Valid 1,309. The caption separates offline-audit raw/eligible counts from the rendered analysis counts.
 - KPI cards: raw collected, eligible input reviews, individually analysed (with the LLM / rule-based / pending split), Valid, Incomplete, Excluded, subtheme groups, and current view.
 - Review-level theme distribution after sidebar filters.
 - Source mix.
@@ -163,7 +163,7 @@ The **Evidence quality** filter defaults to `Valid` only. Options are `Valid`, `
 - Corrected Valid-only aggregate subtheme counts.
 - Deterministic 0–4 severity. Opportunity is not scored unless frequency, 90-day metric impact and customer-side addressability are independently supported.
 - Review-level records for the selected theme in the current filter view.
-- Alias-normalised labels; 20 Valid-only subtheme groups remain across 9 themes.
+- Alias-normalised labels; 27 Valid-only subtheme groups remain across 9 themes (current final integrated snapshot).
 
 ### Repeat-booking signals
 
@@ -191,7 +191,7 @@ The **Evidence quality** filter defaults to `Valid` only. Options are `Valid`, `
 - Validation approach.
 - Scope statement.
 
-The quote-integrity scan compares each `EvidenceQuote` with `ReviewText`. The current dataset has 1,347 exact quotes, 0 non-exact quotes, and 133 `Not mentioned` values (all Incomplete LLM records). Only the 1,215 Valid records feed the corrected aggregate. Quote-relevance failures and free-form subtheme uncertainty are carried in `HumanReviewFlag`, which the dashboard quality proxy uses to mark records Incomplete.
+The quote-integrity scan compares each `EvidenceQuote` with `ReviewText`. The current dataset has 1,406 exact quotes, 0 non-exact quotes, and 74 `Not mentioned` values (all Incomplete records, left unresolved by the secondary review). Only the 1,309 Valid records feed the corrected aggregate. Quote-relevance failures and free-form subtheme uncertainty are carried in `HumanReviewFlag`, which the dashboard quality proxy uses to mark records Incomplete.
 
 ## Troubleshooting
 
@@ -256,7 +256,7 @@ Streamlit Community Cloud deployment was not performed or verified in this audit
 
 
 ## Final-pass note
-Valid/Incomplete counts and confidence shown in the dashboard follow the offline evidence rules (see `METHOD_AND_LIMITATIONS.md`): exact quote, canonical taxonomy, supported analytic fields, and a blank `HumanReviewFlag`. New n8n output places recognised-subtheme quote relevance failures and free-form subtheme uncertainty into that flag. The dashboard's local historical CSV snapshot cannot recreate the current JavaScript parser's full semantic quote check; live Google Sheets refresh reads the fixed sheet fields and uses the flag as the handoff. Current figures: 1,215 Valid, 265 Incomplete, 0 Excluded, 20 aggregate groups (all 1,480 eligible reviews). The app was verified with `streamlit.testing.v1.AppTest` (no exceptions) and served HTTP 200 on a local port on 8 December 2026; see `TEST_REPORT.md` and `AUDIT_RECONCILIATION_2026-12-08.md`.
+Valid/Incomplete counts and confidence shown in the dashboard follow the offline evidence rules (see `METHOD_AND_LIMITATIONS.md`): exact quote, canonical taxonomy, supported analytic fields, and a blank `HumanReviewFlag`. New n8n output places recognised-subtheme quote relevance failures and free-form subtheme uncertainty into that flag. The dashboard's local historical CSV snapshot cannot recreate the current JavaScript parser's full semantic quote check; live Google Sheets refresh reads the fixed sheet fields and uses the flag as the handoff. Current figures: 1,309 Valid, 171 Incomplete, 0 Excluded, 27 subtheme groups across 9 themes (all 1,480 eligible reviews). The app was verified with `streamlit.testing.v1.AppTest` (no exceptions) and served HTTP 200 on a local port on 8 December 2026; see `TEST_REPORT.md` and `AUDIT_RECONCILIATION_2026-12-08.md`.
 
 
 ## AI-quality interpretation note (2026-12-04)

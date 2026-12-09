@@ -111,7 +111,8 @@ def main() -> int:
     method = provenance["AnalysisMethod"].value_counts().to_dict()
     llm = int(method.get("LLM (OpenCode)", 0))
     rule = int(method.get("Deterministic rule-based", 0))
-    analysed = llm + rule
+    secondary = int(method.get("Secondary evidence review (AI-assisted)", 0))
+    analysed = llm + rule + secondary
     pending = total_input - analysed
     complete = int(pd.to_numeric(bias["TotalAnalyzedReviews"], errors="coerce").iloc[0]) if len(bias) else 0
     if complete != valid_rows:
@@ -130,7 +131,14 @@ def main() -> int:
         lines = [json.loads(l) for l in CHECKPOINT.read_text(encoding="utf-8").splitlines() if l.strip()]
         checkpoint_dupes = len(lines) - len({str(r.get("reviewId", "")) for r in lines})
 
-    sentiment = derived["Sentiment"].value_counts().to_dict()
+    # Sentiment must be reported for the 1,309 Valid records only; an all-record
+    # breakdown is kept separately under an explicit label.
+    valid_sentiment = derived.loc[status == "Valid", "Sentiment"].value_counts().to_dict()
+    all_record_sentiment = derived["Sentiment"].value_counts().to_dict()
+    if sum(valid_sentiment.values()) != valid_rows:
+        failures.append(
+            f"Valid sentiment total ({sum(valid_sentiment.values())}) != Valid rows ({valid_rows})"
+        )
     theme_counts = derived.loc[status == "Valid", "Theme"].value_counts().to_dict()
     subtheme_counts = (
         derived.loc[status == "Valid"].groupby(["Theme", "Subtheme"]).size().reset_index(name="Mentions")
@@ -148,6 +156,7 @@ def main() -> int:
         "analysed_reviews": analysed,
         "llm_analysed": llm,
         "rule_based_analysed": rule,
+        "secondary_reviewed": secondary,
         "pending": pending,
         "checkpoint_records": len(checkpoint_ids),
         "checkpoint_duplicate_ids": checkpoint_dupes,
@@ -162,7 +171,10 @@ def main() -> int:
         "aggregate_mentions": mentions,
         "themes": len(theme_counts),
         "subthemes": len(subtheme_counts),
-        "valid_sentiment": sentiment,
+        "valid_sentiment": valid_sentiment,
+        "valid_sentiment_total": int(sum(valid_sentiment.values())),
+        "all_record_sentiment": all_record_sentiment,
+        "all_record_sentiment_total": int(sum(all_record_sentiment.values())),
         "valid_theme_counts": theme_counts,
         "valid_source_counts": sources,
         "bias_total": complete,

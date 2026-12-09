@@ -1,5 +1,16 @@
 # Part 1 Audit and Reconciliation — 8 December 2026
 
+> **Follow-up (9 December 2026):** the 265 LLM records flagged Incomplete were
+> re-examined in an **AI-assisted secondary evidence review**. All 265 were
+> reviewed; **94 were resolved** with corrected, exact quotes inside the existing
+> taxonomy, and **171 remain Incomplete** with a per-record reason. The
+> integrated checkpoint now reconciles to **1,309 Valid / 171 Incomplete** over
+> 1,480 records, with **27 subtheme groups across 9 themes**. This secondary
+> review is not a new LLM analysis. The remaining 1,110 rule-based records are
+> unchanged and still await individual LLM analysis. See
+> `HUMAN_REVIEW_265_COMPLETION_REPORT.md` and the dated follow-up in
+> `LLM_COMPLETION_BLOCKER_2026-12-08.md`.
+
 This report is generated from the actual files in this repository
 (`discovery-engine/dashboard/data/public/*.csv`,
 `discovery-engine/data/audit/opencode_full/checkpoint.jsonl`,
@@ -26,20 +37,32 @@ below passes, and writes
 | Excluded: InstaHelp / Insta Maid / Insta Active (quick service) | 129 |
 | **Eligible customer-feedback reviews (input to analysis)** | **1,480** |
 | Duplicate Review IDs after ID extraction | 0 |
-| **Individually analysed review records** | **1,480** |
-| — analysed by the OpenCode LLM runner (before quota exhaustion) | 370 |
-| — analysed by the documented deterministic rule-based pass | 1,110 |
-| Pending / not individually analysed | 0 |
+| **Reviews processed by the Discovery Engine** | **1,480** |
+| — original individual LLM analyses (OpenCode runner, before quota exhaustion) | 370 |
+| — of those, secondary evidence review of the 265 flagged Incomplete records | 265 |
+| — corrected to Valid by that secondary review | 94 |
+| — still Incomplete after the secondary review | 171 |
+| — documented deterministic rule-based pass (no individual LLM analysis) | 1,110 |
 | Evidence_Log rows written | 1,480 |
-| Valid (passed the unchanged Parse Analysis rules) | 1,215 |
-| Incomplete (retained for audit, excluded from aggregates) | 265 |
+| Valid (passed the unchanged Parse Analysis rules) | 1,309 |
+| Incomplete (retained for audit, excluded from aggregates) | 171 |
 | Excluded (earnings-call / quick-service records in Evidence_Log) | 0 |
-| Records carrying a HumanReviewFlag | 265 |
+| Records carrying a HumanReviewFlag | 171 |
 | Records that failed to parse | 0 |
 
-All 265 Incomplete records come from the OpenCode LLM batch; every rule-based
-record passed the unchanged validation rules. Validation rules were **not**
-modified, relaxed or bypassed for this run.
+The 265 secondary-reviewed records are a **subset of the 370 original LLM
+analyses**, not 265 additional LLM analyses. That review was **AI-assisted
+against deterministic evidence patterns** (exact review substrings inside the
+unchanged taxonomy), not independent human adjudication. All 171 remaining
+Incomplete records are LLM-origin records re-examined in that 265-record
+review; every rule-based record passed the unchanged validation rules.
+Validation rules were **not** modified, relaxed or bypassed for this run. Of the
+265 reviewed records, 94 became Valid and 171 stayed Incomplete with a
+documented evidence reason.
+
+The 1,110 rule-based-only records have **not** received an individual LLM
+analysis and are pending one: the 1,480 figure counts reviews processed by the
+engine, not 1,480 individual LLM calls.
 
 ## 2. Analysis provenance
 
@@ -48,9 +71,29 @@ The OpenCode free-model quota was exhausted after 370 records. The remaining
 `discovery-engine/scripts/rule_based_analysis.mjs`, which reads the evidence
 patterns and taxonomy **verbatim out of the unchanged parser**
 (`workflows/src/parse_analysis.js`) and applies them to the review text.
+Provenance totals in the final checkpoint
+(`data/audit/opencode_full/checkpoint_final.jsonl`, 1,480 unique Review IDs):
+
+| Provenance (`AnalysisModel`) | Records |
+|---|---:|
+| `opencode/deepseek-v4.1-flash-free` | 72 |
+| `opencode/iceman-free` | 30 |
+| `opencode/hy4-flash-free` | 2 |
+| `opencode/big-pickle` | 1 |
+| `human-review-ai-assisted` | 265 |
+| `rulebased-v1` | 1,110 |
+| **Total** | **1,480** |
+
+The four OpenCode models sum to the 370 original individual LLM analyses; the
+265 secondary reviews are counted separately and are never represented as new
+LLM analyses. Reproduce this table with `node scripts/verify_checkpoint_records.mjs`
+(no arguments; it now defaults to `checkpoint_final.jsonl`).
+
 Per-review provenance is in `dashboard/data/public/dashboard_provenance.csv`
 (`ReviewID, AnalysisModel, AnalysisMethod`); the dashboard reads that file and
-labels every record as *LLM (OpenCode)* or *Deterministic rule-based*.
+labels every record as *LLM (OpenCode)*, *Secondary evidence review
+(AI-assisted)*, or *Deterministic rule-based*. The 265 reviewed records are
+never represented as new LLM analyses.
 
 What the rule-based pass does and does not do:
 
@@ -70,7 +113,7 @@ What the rule-based pass does and does not do:
   most are very short generic comments (median review length is 87 characters).
 
 Consequence: the `Other / General Experience` bucket dominates the valid
-aggregate (945 of 1,215). It should be read as "no specific, evidence-supported
+aggregate (947 of 1,309). It should be read as "no specific, evidence-supported
 theme" rather than as a discovered theme. Re-analysing those records with an LLM
 (prompt and contract unchanged) is the obvious next step.
 
@@ -102,8 +145,8 @@ header mappings were not modified.
 | EvidenceQuote values that are not exact substrings of ReviewText | 0 |
 | EvidenceQuote empty / `Not mentioned` | 133 (all Incomplete LLM records) |
 | Checkpoint records / duplicate reviewIds | 1,480 / 0 (10 duplicates resolved — see §4a) |
-| `Analysis_Results` Mentions total vs Valid rows | 1,215 = 1,215 |
-| `Bias_Analysis` TotalAnalyzedReviews vs Valid rows | 1,215 = 1,215 |
+| `Analysis_Results` Mentions total vs Valid rows | 1,309 = 1,309 |
+| `Bias_Analysis` TotalAnalyzedReviews vs Valid rows | 1,309 = 1,309 |
 
 ## 4a. Duplicate Review ID resolution
 
@@ -126,47 +169,55 @@ every decision is recorded in
 `data/audit/opencode_full/duplicate_resolution_log.csv`
 (`ReviewID, KeptModel, KeptStatus, ArchivedModel, ArchivedStatus`).
 
-Final checkpoint: 1,480 lines, 1,480 unique Review IDs — 1,110 rule-based and
-370 LLM records (250 `deepseek-v4.1-flash-free`, 110 `iceman-free`,
-5 `hy4-flash-free`, 5 `big-pickle`). Re-rendering after the resolution did not
-change the Valid/Incomplete totals (1,215 / 265), only the per-record method for
-the 10 affected reviews.
+Original checkpoint: 1,480 lines, 1,480 unique Review IDs — 1,110 rule-based and
+370 LLM records. It is preserved byte-for-byte at
+`data/audit/opencode_full/checkpoint.jsonl` and in
+`data/audit/backup_2026-12-09_human_review/`. The integrated output is
+`checkpoint_final.jsonl` (1,480 unique IDs): 1,110 rule-based, 105 untouched LLM
+records, and 265 secondary-reviewed records.
 
 ## 5. Theme and subtheme totals (Valid only)
 
-9 themes, 20 subtheme groups, 1,215 mentions.
+9 themes, 27 subtheme groups, 1,309 mentions.
 
 | Theme | Subtheme | Mentions | Negative | Positive | Avg severity |
 |---|---|---:|---:|---:|---:|
-| Other | General Experience | 945 | 218 | 663 | 0.51 |
-| Service Experience | Excellent Service | 99 | 0 | 98 | 0.02 |
-| Booking & Availability | Booking Cancellation | 54 | 49 | 0 | 2.85 |
-| Service Experience | Poor Work Quality | 29 | 23 | 1 | 2.97 |
-| Booking & Availability | Professional No-Show | 16 | 16 | 0 | 2.56 |
+| Other | General Experience | 947 | 219 | 664 | 0.52 |
+| Service Experience | Excellent Service | 112 | 0 | 110 | 0.02 |
+| Booking & Availability | Booking Cancellation | 71 | 66 | 0 | 2.80 |
+| Service Experience | Poor Work Quality | 34 | 27 | 1 | 2.88 |
+| Pricing & Transparency | Unexpected Charges | 19 | 14 | 0 | 2.00 |
+| Booking & Availability | Professional No-Show | 17 | 17 | 0 | 2.59 |
+| Convenience | Ease of Use | 15 | 0 | 15 | 0.00 |
 | Trust & Safety | Fraud | 13 | 11 | 0 | 1.92 |
-| Convenience | Ease of Use | 10 | 0 | 10 | 0.00 |
-| Pricing & Transparency | Price Increase | 7 | 4 | 2 | 1.14 |
-| Pricing & Transparency | Unexpected Charges | 6 | 3 | 0 | 1.50 |
-| Professional Quality | Rude Behaviour | 6 | 5 | 0 | 3.33 |
+| Pricing & Transparency | Price Increase | 9 | 6 | 2 | 0.89 |
+| Booking & Availability | Service Unavailability | 8 | 7 | 0 | 2.12 |
+| Professional Quality | Rude Behaviour | 7 | 6 | 0 | 3.29 |
+| Trust & Safety | Property Damage | 7 | 6 | 0 | 3.00 |
+| Service Experience | Unreliable Service | 6 | 5 | 0 | 2.33 |
 | Service Experience | Unresolved Repair | 6 | 6 | 0 | 3.83 |
-| Trust & Safety | Property Damage | 6 | 5 | 0 | 3.00 |
-| Booking & Availability | Service Unavailability | 4 | 3 | 0 | 1.25 |
-| Service Experience | Average Service | 4 | 0 | 4 | 0.00 |
-| Booking & Availability | Late Arrival | 2 | 2 | 0 | 1.50 |
-| Customer Support | Refund Refused | 2 | 2 | 0 | 1.00 |
+| Customer Support | Refund Refused | 5 | 4 | 0 | 2.80 |
+| Professional Quality | Unprofessional Behaviour | 5 | 4 | 0 | 1.80 |
+| Service Experience | Average Service | 5 | 1 | 4 | 0.40 |
+| Booking & Availability | Late Arrival | 4 | 4 | 0 | 2.00 |
+| Customer Support | Poor Support Handling | 4 | 4 | 0 | 2.75 |
+| Customer Support | Support Praise | 3 | 0 | 1 | 0.67 |
+| App & Technology | App Malfunction | 2 | 2 | 0 | 0.00 |
+| Service Experience | Incomplete Service | 2 | 2 | 0 | 3.00 |
 | Service Experience | Incomplete Work | 2 | 2 | 0 | 2.50 |
-| Service Experience | Unreliable Service | 2 | 2 | 0 | 2.00 |
-| App & Technology | App Malfunction | 1 | 1 | 0 | 0.00 |
-| Customer Support | Support Praise | 1 | 0 | 0 | 2.00 |
-| **Total** | | **1,215** | **352** | **778** | |
+| Service Experience | Repeated Failure | 2 | 2 | 0 | 3.50 |
+| Service Experience | Unresolved Service | 2 | 2 | 0 | 1.50 |
+| Booking & Availability | Booking Confirmation Failure | 1 | 1 | 0 | 3.00 |
+| Trust & Safety | Injury | 1 | 1 | 0 | 4.00 |
+| **Total** | | **1,309** | **419** | **797** | |
 
-Valid sentiment mix: 807 Positive, 562 Negative, 108 Mixed, 3 Neutral.
+Valid sentiment mix: 797 Positive, 419 Negative, 93 Mixed/neutral.
 
 ## 6. Source distribution (Valid only)
 
 | Source | Valid records |
 |---|---:|
-| Google Play Store | 982 |
+| Google Play Store | 1,076 |
 | Apple App Store | 230 |
 | Trustpilot | 3 |
 
@@ -180,12 +231,13 @@ is not representative of Urban Company customers.
   cannot support cross-source comparison.
 * **No behavioural outcome data.** Reviews cannot establish actual 90-day
   repurchase, completed bookings, or causality. `RepeatBookingImpact` is a
-  deterministic reading of explicit customer statements only; 1,208 of 1,215
+  deterministic reading of explicit customer statements only; 1,301 of 1,309
   valid records are `Unclear` because most reviews state no return decision.
-* **Mixed analysis methods.** 370 records are LLM analyses; 1,110 are
-  deterministic rule-based classifications. They are not equivalent in
-  richness. The rule-based layer supplies no analytic fields beyond
-  theme/subtheme/sentiment/quote, so its confidence is capped at Medium.
+* **Mixed analysis methods.** 370 records began as LLM analyses; 265 were then
+  re-examined by an AI-assisted secondary review (94 resolved, 171 still
+  Incomplete), and 1,110 are deterministic rule-based classifications. They are
+  not equivalent in richness. The rule-based layer supplies no analytic fields
+  beyond theme/subtheme/sentiment/quote, so its confidence is capped at Medium.
 * **Taxonomy coverage.** 945 rule-based records had no specific evidence for any
   canonical subtheme and are `Other / General Experience`.
 * **Sentiment.** LLM sentiment was not overridden by keyword rules (the parser

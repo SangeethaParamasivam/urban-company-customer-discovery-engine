@@ -148,15 +148,15 @@
     "documentId": {
      "__rl": true,
      "cachedResultName": "Urban Company Reviews",
-     "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1azR57gJ_zqfgTLjOerVBDwvM_DdFanvltB5T-uFpgbM/edit?usp=drivesdk",
+     "cachedResultUrl": "https://docs.google.com/spreadsheets/d/REDACTED_SPREADSHEET_ID/edit?usp=drivesdk",
      "mode": "list",
-     "value": "1azR57gJ_zqfgTLjOerVBDwvM_DdFanvltB5T-uFpgbM"
+     "value": "REDACTED_SPREADSHEET_ID"
     },
     "options": {},
     "sheetName": {
      "__rl": true,
      "cachedResultName": "N8n-testdata",
-     "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1azR57gJ_zqfgTLjOerVBDwvM_DdFanvltB5T-uFpgbM/edit#gid=1698001478",
+     "cachedResultUrl": "https://docs.google.com/spreadsheets/d/REDACTED_SPREADSHEET_ID/edit#gid=1698001478",
      "mode": "list",
      "value": 1698001478
     }
@@ -260,9 +260,9 @@
     "documentId": {
      "__rl": true,
      "cachedResultName": "Urban Company Reviews",
-     "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1azR57gJ_zqfgTLjOerVBDwvM_DdFanvltB5T-uFpgbM/edit?usp=drivesdk",
+     "cachedResultUrl": "https://docs.google.com/spreadsheets/d/REDACTED_SPREADSHEET_ID/edit?usp=drivesdk",
      "mode": "list",
-     "value": "1azR57gJ_zqfgTLjOerVBDwvM_DdFanvltB5T-uFpgbM"
+     "value": "REDACTED_SPREADSHEET_ID"
     },
     "operation": "append",
     "options": {
@@ -274,7 +274,7 @@
     "sheetName": {
      "__rl": true,
      "cachedResultName": "Bias_Analysis",
-     "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1azR57gJ_zqfgTLjOerVBDwvM_DdFanvltB5T-uFpgbM/edit#gid=323234519",
+     "cachedResultUrl": "https://docs.google.com/spreadsheets/d/REDACTED_SPREADSHEET_ID/edit#gid=323234519",
      "mode": "list",
      "value": 323234519
     }
@@ -468,9 +468,9 @@
     "documentId": {
      "__rl": true,
      "cachedResultName": "Urban Company Reviews",
-     "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1azR57gJ_zqfgTLjOerVBDwvM_DdFanvltB5T-uFpgbM/edit?usp=drivesdk",
+     "cachedResultUrl": "https://docs.google.com/spreadsheets/d/REDACTED_SPREADSHEET_ID/edit?usp=drivesdk",
      "mode": "list",
-     "value": "1azR57gJ_zqfgTLjOerVBDwvM_DdFanvltB5T-uFpgbM"
+     "value": "REDACTED_SPREADSHEET_ID"
     },
     "operation": "append",
     "options": {
@@ -482,7 +482,7 @@
     "sheetName": {
      "__rl": true,
      "cachedResultName": "Analysis_Results",
-     "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1azR57gJ_zqfgTLjOerVBDwvM_DdFanvltB5T-uFpgbM/edit#gid=1337009349",
+     "cachedResultUrl": "https://docs.google.com/spreadsheets/d/REDACTED_SPREADSHEET_ID/edit#gid=1337009349",
      "mode": "list",
      "value": 1337009349
     }
@@ -859,9 +859,9 @@
     "documentId": {
      "__rl": true,
      "cachedResultName": "Urban Company Reviews",
-     "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1azR57gJ_zqfgTLjOerVBDwvM_DdFanvltB5T-uFpgbM/edit?usp=drivesdk",
+     "cachedResultUrl": "https://docs.google.com/spreadsheets/d/REDACTED_SPREADSHEET_ID/edit?usp=drivesdk",
      "mode": "list",
-     "value": "1azR57gJ_zqfgTLjOerVBDwvM_DdFanvltB5T-uFpgbM"
+     "value": "REDACTED_SPREADSHEET_ID"
     },
     "operation": "append",
     "options": {
@@ -873,7 +873,7 @@
     "sheetName": {
      "__rl": true,
      "cachedResultName": "Evidence_Log",
-     "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1azR57gJ_zqfgTLjOerVBDwvM_DdFanvltB5T-uFpgbM/edit#gid=1976176057",
+     "cachedResultUrl": "https://docs.google.com/spreadsheets/d/REDACTED_SPREADSHEET_ID/edit#gid=1976176057",
      "mode": "list",
      "value": 1976176057
     }

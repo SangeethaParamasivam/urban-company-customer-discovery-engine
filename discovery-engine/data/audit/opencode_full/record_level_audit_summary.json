@@ -1,0 +1,30 @@
+{
+  "checkpoint": "discovery-engine/data/audit/opencode_full/checkpoint_final.jsonl",
+  "eligibleInputRows": 1480,
+  "totalRecords": 1480,
+  "checkpointRecords": 1480,
+  "uniqueIds": 1480,
+  "duplicateCheckpointIds": [],
+  "missingRecords": 0,
+  "extraRecords": 0,
+  "originalLlmAnalyses": 370,
+  "llmRecords": 105,
+  "rulebasedRecords": 1110,
+  "secondaryReviewRecords": 265,
+  "notAttemptedRecords": 0,
+  "llmValid": 105,
+  "llmIncomplete": 0,
+  "llmParseFailed": 0,
+  "llmQuoteExact": 105,
+  "rulebasedOnlyPendingLlm": 1110,
+  "humanReviewFlagged": 171,
+  "modelBreakdown": {
+    "opencode/deepseek-v4.1-flash-free": 72,
+    "human-review-ai-assisted": 265,
+    "opencode/iceman-free": 30,
+    "opencode/hy4-flash-free": 2,
+    "opencode/big-pickle": 1,
+    "rulebased-v1": 1110
+  },
+  "timestamp": "2026-12-09T05:02:40.717Z"
+}

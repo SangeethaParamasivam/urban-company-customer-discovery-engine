@@ -10,15 +10,15 @@ The project is a discovery exercise. It organises public review evidence and gen
 
 ### Sources
 
-The raw workbook contains 1,611 rows. After excluding earnings-call and quick-service records, 1,480 are eligible customer feedback. All 1,480 eligible reviews were individually analysed on 8 December 2026 and written to the Evidence Log; the earlier 110-row snapshot is historical.
+The raw workbook contains 1,611 rows. After excluding earnings-call and quick-service records, 1,480 are eligible customer feedback. All 1,480 eligible reviews were processed by the Discovery Engine and written to the Evidence Log (final state, 9 December 2026); the earlier 110-row snapshot is historical. Only 370 of the 1,480 received an **original individual LLM analysis**; the other 1,110 are deterministic rule-based classifications that still await individual LLM analysis. "1,480 reviews analysed" therefore describes the processed corpus, not 1,480 LLM calls.
 
 | Source | Raw rows | Analysed (Evidence_Log) | Valid records |
 |---|---:|---:|---:|
-| Google Play Store | 1,361 | 1,166 | 982 |
-| Apple App Store | 245 | 311 | 230 |
+| Google Play Store | 1,361 | 1,247 | 1,076 |
+| Apple App Store | 245 | 230 | 230 |
 | Trustpilot | 3 | 3 | 3 |
 | Earnings Call | 2 | 0 (excluded at input) | 0 |
-| **Total** | **1,611** | **1,480** | **1,215** |
+| **Total** | **1,611** | **1,480** | **1,309** |
 
 Raw date range: 2018-06-06 to 2026-11-26.
 
@@ -46,9 +46,40 @@ processes that write into the existing checkpoint → render → validation path
 
 Both stages are rendered through `render_from_checkpoint.mjs` and validated by
 the unchanged `parse_analysis.js`, so no validation rule was relaxed for this
-run. The result is 1,215 Valid and 265 Incomplete records. The 265 Incomplete
-records are all LLM attempts whose free-form subtheme or quote failed
-validation; they remain in the Evidence Log with `HumanReviewFlag` set.
+run. At the end of 8 December (pre-secondary-review, historical state) the result
+was 1,215 Valid and 265 Incomplete records. The 265 Incomplete records are all LLM attempts whose free-form
+subtheme or quote failed validation; they remained in the Evidence Log with
+`HumanReviewFlag` set.
+
+### Secondary evidence review (9 December 2026)
+
+Those 265 flagged records were then re-examined in an **AI-assisted secondary
+evidence review**: each one was checked against its original review text in 11
+batches of 25 (the last held 15). **94 were corrected to Valid** by fixing the
+subtheme and/or supplying an exact, subtheme-relevant quote; **171 remain
+Incomplete** with a per-record reason. The integrated output is
+`data/audit/opencode_full/checkpoint_final.jsonl` (1,480 unique IDs); the
+original checkpoint is preserved byte-for-byte.
+
+Final verified position: **1,309 Valid / 171 Incomplete** over 1,480 processed
+reviews, **27 subtheme groups across 9 themes**.
+
+| Processing stage | Records |
+|---|---:|
+| Total eligible reviews processed by the Discovery Engine | 1,480 |
+| Original individual LLM analyses | 370 |
+| — initially Valid | 105 |
+| — initially Incomplete | 265 |
+| Secondary evidence review of the 265 flagged records | 265 |
+| — corrected to Valid | 94 |
+| — still Incomplete | 171 |
+| Final Valid records | 1,309 |
+| Rule-based records awaiting individual LLM analysis | 1,110 |
+
+The 265 secondary-reviewed records are a **subset of the original 370 LLM
+analyses** — not 265 additional individual LLM analyses — and the review was
+AI-assisted pattern checking, **not independent human adjudication**. The 1,110
+rule-based records still await an individual LLM analysis.
 
 Method-level caveat: the LLM and rule-based records are not equivalent. The
 rule-based layer carries no analytic fields beyond theme, subtheme, sentiment
@@ -135,7 +166,13 @@ The `Aggregate Results` node:
 - Deduplicates exact quote strings.
 - Never adds an unverified quote to SampleQuotes.
 
-## Current local findings
+## Historical local findings (110-row snapshot era)
+
+**Historical.** The block below was computed on the earlier 110-row snapshot under
+the conservative dashboard proxy and is kept for traceability only. The current
+position is the 1,480-record reconciliation (1,309 Valid / 171 Incomplete,
+27 subtheme groups across 9 themes) described above and in
+`AUDIT_RECONCILIATION_2026-12-08.md`.
 
 These findings use the 38 Valid records only under the conservative dashboard proxy (eligible + exact quote + canonical theme/sentiment + non-empty subtheme + High/Medium confidence + blank HumanReviewFlag). They are not population estimates.
 
@@ -176,26 +213,28 @@ These findings use the 38 Valid records only under the conservative dashboard pr
 
 ### Theme-group and category distinction
 
-The current valid aggregate (`dashboard_analysis.csv`, regenerated on
-8 December 2026) contains **20 subtheme groups across all 9 taxonomy themes**:
+The current valid aggregate (`dashboard_analysis.csv`, final 9 December 2026
+state) contains **27 subtheme groups across all 9 taxonomy themes**:
 
-- Other (945 mentions — `General Experience`, i.e. no specific evidence)
-- Service Experience (142)
-- Booking & Availability (76)
-- Trust & Safety (19)
-- Pricing & Transparency (13)
-- Convenience (10)
-- Professional Quality (6)
-- Customer Support (3)
-- App & Technology (1)
+- Other (947 mentions — `General Experience`, i.e. no specific evidence)
+- Service Experience (171)
+- Booking & Availability (101)
+- Pricing & Transparency (28)
+- Trust & Safety (21)
+- Convenience (15)
+- Customer Support (12)
+- Professional Quality (12)
+- App & Technology (2)
 
 Theme and subtheme counts reconcile exactly with the Valid rows in the Evidence
-Log (1,215 mentions = 1,215 Valid records); this is asserted by
+Log (1,309 mentions = 1,309 Valid records); this is asserted by
 `scripts/verify_final_outputs.py`.
 
-The corrected Valid view reports 1,215 valid analyses (807 positive, 562
-negative, 108 mixed, 3 neutral). The legacy Bias_Analysis sheet reports 109
+The corrected Valid view reports 1,309 valid analyses (797 positive, 419
+negative, 93 mixed). The legacy Bias_Analysis sheet reports 109
 valid analyses from an earlier run; the two are not directly comparable.
+Deterministic severity across the 1,309 Valid records: 951 at 0, 3 at 1, 51 at
+2, 247 at 3 and 57 at 4.
 
 ## What the evidence supports
 
@@ -203,13 +242,13 @@ The evidence supports exploratory statements such as:
 
 - Pricing transparency and price increases are a recurring subject in this sample.
 - Unresolved repairs and booking cancellations appear repeatedly.
-- In the 1,215-record Valid set, 1,208 reviews have no explicit return signal; 4 state an explicit positive and 3 an explicit negative personal return decision. Those warnings are not evidence of actual churn, provider switching or a completed 90-day non-return.
+- In the 1,309-record Valid set, 1,301 reviews have no explicit return signal; 5 state an explicit positive and 3 an explicit negative personal return decision. Those warnings are not evidence of actual churn, provider switching or a completed 90-day non-return.
 - Customer-support complaints often co-occur with an underlying service failure.
 - Some reviewers describe unmet needs or suggest improvements.
 
 ## What the evidence does not support
 
-The corrected repeat-signal rule returned 1,208 Unclear, 4 Positive and 3 Negative across the 1,215-record Valid set. None of these are verified churn or actual 90-day non-return. This is a limitation of review text, not proof of customer behaviour.
+The corrected repeat-signal rule returned 1,301 Unclear, 5 Positive and 3 Negative across the 1,309-record Valid set. None of these are verified churn or actual 90-day non-return. This is a limitation of review text, not proof of customer behaviour.
 
 The evidence does not support:
 
@@ -225,7 +264,7 @@ The evidence does not support:
 
 ### Sample limitations
 
-- Raw workbook: 1,611 rows, 1,480 eligible. The processed snapshot is 110 rows. The full 1,480-record n8n run is pending; do not describe the project as having processed 500+ records.
+- Raw workbook: 1,611 rows, 1,480 eligible. All 1,480 eligible reviews are in the Evidence Log (final state 9 December 2026), but only 370 received an original individual LLM analysis; 1,110 are deterministic rule-based classifications pending individual LLM analysis. Do not describe the 1,480 figure as 1,480 individual LLM analyses.
 - Self-selected public reviews.
 - Heavy concentration in Google Play Store (1,361 of 1,611 raw rows).
 - Limited representation of Apple App Store and Trustpilot; only 2 earnings-call records.

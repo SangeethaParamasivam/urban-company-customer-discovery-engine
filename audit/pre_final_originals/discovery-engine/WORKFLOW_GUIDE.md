@@ -62,7 +62,7 @@ The actual configured input tab is `N8n-testdata`. Earlier notes referred to `Te
 Spreadsheet ID:
 
 ```text
-1azR57gJ_zqfgTLjOerVBDwvM_DdFanvltB5T-uFpgbM
+REDACTED_SPREADSHEET_ID
 ```
 
 | Purpose | Tab | GID | Columns |

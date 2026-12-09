@@ -68,7 +68,7 @@ Final workflow: `Urban Company Customer Discovery Engine FINAL`
 
 ## Google Sheets configuration
 
-Spreadsheet ID: `1azR57gJ_zqfgTLjOerVBDwvM_DdFanvltB5T-uFpgbM`
+Spreadsheet ID: `<YOUR_SPREADSHEET_ID>` (the development identifier is not published; see `workflows/public/README.md`)
 Credential reference: `googleSheetsOAuth2Api`
 
 | Purpose | Tab | GID | Columns |

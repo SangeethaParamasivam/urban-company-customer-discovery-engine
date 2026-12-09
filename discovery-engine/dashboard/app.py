@@ -23,7 +23,10 @@ import discovery_rules as rules  # noqa: E402
 import enrichment  # noqa: E402
 
 DATA = Path(os.getenv("UC_DATA_DIR", str(ROOT / "data" / "public"))).resolve()
-DEFAULT_SPREADSHEET_ID = "1azR57gJ_zqfgTLjOerVBDwvM_DdFanvltB5T-uFpgbM"
+# The development spreadsheet ID is intentionally not published. Live Google Sheets
+# mode is configured per deployment via GOOGLE_SHEETS_SPREADSHEET_ID (env or
+# Streamlit secret); the bundled CSV snapshot is the default data source.
+DEFAULT_SPREADSHEET_ID = ""
 SHEETS_SCOPE = ["https://www.googleapis.com/auth/spreadsheets.readonly"]
 
 EVIDENCE_COLUMNS = [
@@ -495,6 +498,95 @@ def artifact_scan(frame: pd.DataFrame, exclude: tuple[str, ...] = ()) -> tuple[i
     return exact_replace, repeat_prefix, len(affected_rows)
 
 
+# Light editorial analytics palette: muted blue, teal, soft coral, warm neutrals.
+CHART_COLORS = {
+    "blue": "#2F6690",
+    "teal": "#3E8E86",
+    "coral": "#D97757",
+    "sand": "#C2A15B",
+    "slate": "#9BA9B4",
+    "mauve": "#9C6B8E",
+}
+CHART_SEQUENCE = [
+    "#2F6690", "#3E8E86", "#D97757", "#C2A15B",
+    "#9C6B8E", "#7A9E7E", "#9BA9B4", "#8B7B6B",
+]
+CHART_TEXT = "#33475B"
+CHART_GRID = "#EAE7DF"
+CHART_AXIS_LINE = "#D9D5CB"
+
+
+def style_chart(
+    fig: Any,
+    height: int = 420,
+    *,
+    show_legend: bool = False,
+    legend_orientation: str = "v",
+) -> Any:
+    """Apply the dashboard's light editorial chart theme to any Plotly figure."""
+    fig.update_layout(
+        template="plotly_white",
+        height=height,
+        paper_bgcolor="#FFFFFF",
+        plot_bgcolor="#FFFFFF",
+        colorway=CHART_SEQUENCE,
+        font=dict(family="Inter, 'Segoe UI', Arial, sans-serif", size=13, color=CHART_TEXT),
+        title=dict(font=dict(size=15, color="#172a3a"), x=0, xanchor="left", pad=dict(b=8)),
+        margin=dict(l=8, r=24, t=56, b=12),
+        showlegend=show_legend,
+        legend=dict(
+            orientation=legend_orientation,
+            bgcolor="rgba(0,0,0,0)",
+            borderwidth=0,
+            font=dict(size=12, color=CHART_TEXT),
+            title=dict(font=dict(size=12, color="#647482")),
+        ),
+        hoverlabel=dict(
+            bgcolor="#FFFFFF",
+            bordercolor="#DCD8CE",
+            font=dict(size=12, color="#172a3a"),
+        ),
+    )
+    fig.update_xaxes(
+        showgrid=True,
+        gridcolor=CHART_GRID,
+        gridwidth=1,
+        zeroline=False,
+        showline=True,
+        linecolor=CHART_AXIS_LINE,
+        ticks="outside",
+        ticklen=4,
+        tickcolor=CHART_AXIS_LINE,
+        tickfont=dict(size=12, color="#54687A"),
+        title_font=dict(size=12, color="#647482"),
+        automargin=True,
+    )
+    fig.update_yaxes(
+        showgrid=False,
+        zeroline=False,
+        showline=True,
+        linecolor=CHART_AXIS_LINE,
+        ticks="outside",
+        ticklen=4,
+        tickcolor=CHART_AXIS_LINE,
+        tickfont=dict(size=12, color="#3B5063"),
+        title_font=dict(size=12, color="#647482"),
+        automargin=True,
+    )
+    return fig
+
+
+def show_chart(fig: Any, **kwargs: Any) -> None:
+    """Render a chart with the explicit light template, ignoring Streamlit theming."""
+    st.plotly_chart(
+        fig,
+        use_container_width=True,
+        theme=None,
+        config={"displaylogo": False, "responsive": True},
+        **kwargs,
+    )
+
+
 def quote_status(quote: Any, review_text: Any) -> str:
     q = str(quote).replace("\r\n", "\n")
     text = str(review_text).replace("\r\n", "\n")
@@ -575,11 +667,11 @@ st.markdown("""
 [data-testid="stSidebar"] * { color: #f5f3ed !important; }
 .block-container { max-width: 1450px; padding-top: 1.6rem; }
 .hero { background: #12283b; padding: 1.7rem 2rem; border-radius: 18px; color: #f6f2e9; margin-bottom: 1rem; }
-.hero h1 { color: #f6f2e9; font-size: 2.15rem; margin: 0; letter-spacing: -0.04em; }
-.hero p { color: #c9d4dd; margin: .5rem 0 0 0; font-size: 1rem; }
-.kpi { background: #fff; border: 1px solid #e3e0d8; border-radius: 14px; padding: 1rem 1.2rem; min-height: 115px; }
-.kpi .label { color: #647482; font-size: .83rem; text-transform: uppercase; letter-spacing: .07em; }
-.kpi .value { color: #12283b; font-size: 1.9rem; font-weight: 700; margin-top: .3rem; }
+.hero h1, .hero h1 * { color: #f6f2e9 !important; font-size: 2.15rem; margin: 0; letter-spacing: -0.04em; }
+.hero p, .hero p * { color: #c9d4dd !important; margin: .5rem 0 0 0; font-size: 1rem; }
+.kpi { background: #fff; border: 1px solid #e3e0d8; border-radius: 14px; padding: .95rem 1.1rem; min-height: 104px; }
+.kpi .label { color: #647482; font-size: .8rem; text-transform: uppercase; letter-spacing: .07em; }
+.kpi .value { color: #12283b; font-size: 1.7rem; font-weight: 700; margin-top: .3rem; line-height: 1.1; }
 .kpi .sub { color: #667684; font-size: .8rem; margin-top: .2rem; }
 .section-head { font-size: 1.3rem; font-weight: 700; color: #12283b; margin: .6rem 0 .2rem 0; }
 .small-note { color: #6b7882; font-size: .83rem; }
@@ -610,7 +702,31 @@ st.markdown("""
 [data-testid="stMetricLabel"] p, [data-testid="stMetricValue"] { color: #172a3a !important; }
 *:focus-visible { outline: 2px solid #d97742 !important; outline-offset: 2px !important; }
 .stMarkdown, .stMarkdown p, .stMarkdown li, [data-testid="stCaptionContainer"] { color: #263b4c; }
-.js-plotly-plot .plotly .main-svg text { fill: #263b4c !important; }
+/* Streamlit tab labels: dark slate when idle, coral accent when selected. */
+.stTabs [data-baseweb="tab-list"] { gap: .3rem; border-bottom: 1px solid #e3e0d8; }
+.stTabs [data-baseweb="tab"] { color: #33475b !important; padding: .55rem .85rem; }
+.stTabs [data-baseweb="tab"] p { color: inherit !important; font-weight: 600; }
+.stTabs [data-baseweb="tab"]:hover p { color: #8c3f2c !important; }
+.stTabs [data-baseweb="tab"][aria-selected="true"] p { color: #b75235 !important; }
+.stTabs [data-baseweb="tab-highlight"] { background-color: #b75235 !important; }
+.stTabs [data-baseweb="tab-border"] { background-color: #e3e0d8 !important; }
+/* Clean white chart surfaces on the cream page. */
+[data-testid="stPlotlyChart"] { background: #ffffff; border: 1px solid #e8e4da; border-radius: 14px; padding: .35rem .5rem .1rem .5rem; }
+[data-testid="stPlotlyChart"] .js-plotly-plot, [data-testid="stPlotlyChart"] .plot-container { background: #ffffff; border-radius: 12px; }
+.js-plotly-plot .plotly .modebar { background: transparent !important; }
+.js-plotly-plot .plotly .modebar-btn path { fill: #7b8b98 !important; }
+.js-plotly-plot .plotly .gridlayer path { stroke: #eae7df !important; }
+@media (max-width: 900px) {
+  .block-container { padding-left: .8rem; padding-right: .8rem; }
+  .hero { padding: 1.2rem 1.1rem; }
+  .hero h1 { font-size: 1.55rem; }
+  .kpi { min-height: 92px; padding: .8rem .85rem; }
+  .kpi .value { font-size: 1.4rem; }
+  .stTabs [data-baseweb="tab-list"] { flex-wrap: wrap !important; gap: .15rem; }
+  .stTabs [data-baseweb="tab"] { flex: 0 0 auto; padding: .45rem .55rem; }
+  .stTabs [data-baseweb="tab"] p { font-size: .82rem; }
+  [data-testid="stPlotlyChart"] { padding: .2rem .2rem 0 .2rem; }
+}
 </style>
 """, unsafe_allow_html=True)
 
@@ -754,45 +870,7 @@ if search_text.strip():
         filtered["ReviewText"].str.contains(search_text.strip(), case=False, na=False, regex=False)
     ]
 
-st.markdown(
-    "<div class='hero'><h1>Customer Discovery Intelligence</h1>"
-    "<p>Urban Company · AI-assisted discovery from real customer feedback · Evidence-led exploration</p></div>",
-    unsafe_allow_html=True,
-)
-st.markdown(
-    f"<div class='source-line'><span class='source-pill {source_class}'>{source_label}</span>"
-    f"<span class='small-note'>{source_note}</span></div>",
-    unsafe_allow_html=True,
-)
 st.info("Public feedback is self-selected. Theme and repeat-booking fields are exploratory AI signals—not representative retention metrics or proof of causality.")
-
-# Summary of the last offline render from the analysis checkpoint (see
-# workflows/scripts/render_from_checkpoint.mjs). It describes the same rows that
-# are loaded below, so it is shown as render provenance, not as a live run.
-latest_test_path = DATA / "latest_test_run_summary.json"
-if latest_test_path.is_file():
-    try:
-        latest_test = json.loads(latest_test_path.read_text(encoding="utf-8"))
-        st.markdown("<div class='section-head'>Latest checkpoint render</div>", unsafe_allow_html=True)
-        test_cols = st.columns(5)
-        test_metrics = [
-            ("Eligible input", "filtered"),
-            ("Rendered (analysed)", "rendered"),
-            ("Valid", "valid"),
-            ("Incomplete", "incomplete"),
-            ("Aggregate groups", "aggregateGroups"),
-        ]
-        for column, (label, key) in zip(test_cols, test_metrics):
-            column.metric(label, f"{int(latest_test.get(key, 0)):,}")
-        st.caption(
-            f"Rendered {latest_test.get('timestamp', 'date not recorded')} from the recovered analysis checkpoint "
-            f"({latest_test.get('checkpointPath', 'checkpoint path not recorded')}). "
-            f"{int(latest_test.get('parseFailed', 0)):,} records failed to parse. "
-            "Every rendered row is an individually analysed review; the analysis-method split is shown in the KPI cards."
-        )
-        st.caption("These are static local CSVs regenerated from the checkpoint. The dashboard reads no live Google Sheets data unless Sheets credentials are configured.")
-    except (OSError, ValueError, TypeError):
-        st.warning("The saved render summary could not be read. The dashboard's source data remains unchanged.")
 
 valid_analyses = bias_number(bias, "TotalAnalyzedReviews")
 bias_negative = bias_number(bias, "NegativeReviews")
@@ -815,87 +893,135 @@ excluded_count = metric_display(
 subtheme_groups = metric_display(metrics, "subtheme_groups", f"{len(aggregate):,}")
 legacy_total = metric_text(metrics, "legacy_bias_total_analyzed_reviews", "not available")
 
+# Processing-stage counts, derived per review from AnalysisMethod + QualityStatus.
 method_series = evidence.get("AnalysisMethod", pd.Series("", index=evidence.index)).astype(str)
-llm_count = int(method_series.str.startswith("LLM").sum())
-rule_count = int(method_series.str.startswith("Deterministic").sum())
-pending_count = int((~method_series.isin(["LLM (OpenCode)", "Deterministic rule-based"])).sum())
-analysed_count = llm_count + rule_count
+llm_mask = method_series.str.startswith("LLM")
+secondary_mask = method_series.str.startswith("Secondary")
+rule_mask = method_series.str.startswith("Deterministic")
+valid_mask = evidence["QualityStatus"].eq("Valid")
+llm_count = int(llm_mask.sum())
+secondary_count = int(secondary_mask.sum())
+rule_count = int(rule_mask.sum())
+pending_count = int((~llm_mask & ~secondary_mask & ~rule_mask).sum())
+initial_llm_total = llm_count + secondary_count
+initial_llm_valid = int((llm_mask & valid_mask).sum())
+initial_llm_incomplete = initial_llm_total - initial_llm_valid
+secondary_valid = int((secondary_mask & valid_mask).sum())
+secondary_incomplete = secondary_count - secondary_valid
+rule_valid = int((rule_mask & valid_mask).sum())
+
+eligible_total = len(evidence)
+valid_total = int(valid_mask.sum())
+theme_total = int(aggregate["Theme"].nunique()) if not aggregate.empty else 0
+subtheme_total = int(len(aggregate))
+
+st.markdown(
+    "<div class='hero'><h1>AI-Powered Discovery Engine</h1>"
+    "<p>Complete eligible review dataset processed through AI-assisted semantic analysis, structured "
+    "classification, evidence validation and rule-based processing.</p></div>",
+    unsafe_allow_html=True,
+)
+st.markdown(
+    f"<div class='source-line'><span class='source-pill {source_class}'>{source_label}</span>"
+    f"<span class='small-note'>{source_note}</span></div>",
+    unsafe_allow_html=True,
+)
 
 cols = st.columns(4)
-with cols[0]:
-    st.markdown(f"<div class='kpi'><div class='label'>Raw collected</div><div class='value'>{raw_collected}</div><div class='sub'>{'Not included in live output tabs' if is_live_data else 'Raw workbook audit count'}</div></div>", unsafe_allow_html=True)
-with cols[1]:
-    st.markdown(f"<div class='kpi'><div class='label'>Eligible input reviews</div><div class='value'>{eligible_raw}</div><div class='sub'>{'Not included in live output tabs' if is_live_data else 'After earnings + quick-service exclusion'}</div></div>", unsafe_allow_html=True)
-with cols[2]:
-    st.markdown(f"<div class='kpi'><div class='label'>Individually analysed</div><div class='value'>{analysed_count:,}</div><div class='sub'>{llm_count:,} LLM (OpenCode) · {rule_count:,} deterministic rule-based · {pending_count:,} pending</div></div>", unsafe_allow_html=True)
-with cols[3]:
-    st.markdown(f"<div class='kpi'><div class='label'>Valid evidence</div><div class='value'>{valid_count}</div><div class='sub'>Eligible + verified quote, evidence-grounded fields and no review flag</div></div>", unsafe_allow_html=True)
-
-cols2 = st.columns(4)
-with cols2[0]:
-    st.markdown(f"<div class='kpi'><div class='label'>Incomplete</div><div class='value'>{incomplete_count}</div><div class='sub'>Eligible · quote unverified/missing or unsupported fields</div></div>", unsafe_allow_html=True)
-with cols2[1]:
-    st.markdown(f"<div class='kpi'><div class='label'>Excluded</div><div class='value'>{excluded_count}</div><div class='sub'>Earnings call + quick-service</div></div>", unsafe_allow_html=True)
-with cols2[2]:
-    st.markdown(f"<div class='kpi'><div class='label'>Subtheme groups</div><div class='value'>{subtheme_groups}</div><div class='sub'>Valid-only corrected aggregate</div></div>", unsafe_allow_html=True)
-with cols2[3]:
-    st.markdown(f"<div class='kpi'><div class='label'>Reviews in current view</div><div class='value'>{len(filtered):,}</div><div class='sub'>After quality + sidebar filters</div></div>", unsafe_allow_html=True)
+kpis = [
+    ("Reviews analysed", f"{eligible_total:,}", "Eligible customer feedback in the final dataset"),
+    ("Valid records", f"{valid_total:,}", "Passed evidence and taxonomy validation"),
+    ("Customer themes", f"{theme_total:,}", "Valid-only theme taxonomy"),
+    ("Subtheme groups", f"{subtheme_total:,}", "Valid-only corrected aggregate"),
+]
+for column, (label, value, sub) in zip(cols, kpis):
+    column.markdown(
+        f"<div class='kpi'><div class='label'>{label}</div><div class='value'>{value}</div>"
+        f"<div class='sub'>{sub}</div></div>",
+        unsafe_allow_html=True,
+    )
 
 st.caption(
-    f"Corrected valid evidence: {valid_count} records passing the conservative quality proxy. "
-    + ("Live view uses the currently loaded Evidence_Log rows; raw workbook and eligible-source totals are not available in these output tabs. "
-       if is_live_data else
-       f"Raw collected {raw_collected}; eligible input {eligible_raw}; individually analysed {analysed_count:,} "
-       f"({llm_count:,} LLM, {rule_count:,} deterministic rule-based); pending {pending_count:,}; "
-       f"processed snapshot {processed_snapshot}. "
-       "These are static CSVs rendered from the recovered analysis checkpoint, not a live n8n or Sheets run.")
+    f"Processing mix: {initial_llm_total:,} reviews received individual LLM analysis "
+    f"({initial_llm_valid:,} initially Valid, {initial_llm_incomplete:,} initially Incomplete). "
+    f"All {secondary_count:,} flagged records then went through an AI-assisted secondary evidence review "
+    f"({secondary_valid:,} corrected to Valid, {secondary_incomplete:,} still Incomplete). "
+    f"The remaining {rule_count:,} reviews were classified by the deterministic rule-based pass and have not "
+    f"received individual LLM analysis. Secondary review is not a new LLM analysis."
+)
+st.caption(
+    "All figures are derived from the final integrated checkpoint (1,480 records, 0 parse failures, "
+    "0 duplicates). The dashboard reads static local CSVs by default; live Google Sheets refresh is optional "
+    "and only appears when read-only credentials are configured."
 )
 
 tab_overview, tab_themes, tab_repeat, tab_evidence, tab_quality = st.tabs(
-    ["Overview", "Problem landscape", "Repeat-booking signals", "Voice of customer", "Method & limitations"]
+    ["Overview", "Problem landscape", "Repeat-booking signals", "Voice of customer", "Method & evidence quality"]
 )
 
 with tab_overview:
-    st.markdown("<div class='section-head'>Evidence funnel</div>", unsafe_allow_html=True)
-    funnel = build_funnel(metrics, evidence)
-    if not funnel.empty:
-        fig = px.funnel(funnel, x="Records", y="Stage", title="Raw → eligible → processed → valid")
-        fig.update_traces(marker_color="#365c78")
-        fig.update_layout(height=390, margin=dict(l=10, r=20, t=45, b=10))
-        st.plotly_chart(fig, use_container_width=True, key="overview_funnel")
+    st.markdown("<div class='section-head'>Where the feedback concentrates</div>", unsafe_allow_html=True)
     st.caption(
-        ("Live processed and valid counts are calculated from the currently loaded Evidence_Log rows. Raw source totals are not available in the live output tabs." if is_live_data else
-         "This is not a single-pass n8n run. Raw and eligible counts come from the offline workbook audit. "
-         f"Processed and valid counts come from the {analysed_count:,}-record analysis reconciliation "
-         f"({llm_count:,} reviews analysed by the OpenCode LLM runner before its quota was exhausted, "
-         f"{rule_count:,} by the documented deterministic rule-based pass).")
+        f"Theme counts below follow the sidebar filters and currently cover {len(filtered):,} reviews. "
+        "The corrected aggregate in Problem landscape is always Valid-only and does not respond to filters."
     )
     st.markdown("<div class='section-head'>What is showing up in the feedback?</div>", unsafe_allow_html=True)
     left, right = st.columns([1.15, 1])
     with left:
         theme_counts = filtered["Theme"].value_counts().rename_axis("Theme").reset_index(name="Reviews")
         if not theme_counts.empty:
-            fig = px.bar(theme_counts, x="Reviews", y="Theme", orientation="h", text="Reviews", title="Review-level theme distribution")
-            fig.update_layout(height=430, margin=dict(l=10, r=10, t=45, b=10), yaxis={"categoryorder": "total ascending"}, plot_bgcolor="rgba(0,0,0,0)")
-            fig.update_traces(marker_color="#d97742", textposition="outside")
-            st.plotly_chart(fig, use_container_width=True)
+            fig = px.bar(
+                theme_counts, x="Reviews", y="Theme", orientation="h", text="Reviews",
+                title="Review-level theme distribution",
+            )
+            fig.update_traces(
+                marker_color=CHART_COLORS["blue"], marker_line_width=0,
+                textposition="outside", textfont=dict(size=12, color="#3B5063"), cliponaxis=False,
+            )
+            fig.update_layout(yaxis={"categoryorder": "total ascending"}, bargap=0.32)
+            fig.update_yaxes(title_text="")
+            show_chart(style_chart(fig, height=430))
         else:
             st.write("No reviews match the selected filters.")
     with right:
         src = filtered["Source"].value_counts().rename_axis("Source").reset_index(name="Reviews")
         if not src.empty:
-            fig = px.pie(src, names="Source", values="Reviews", hole=.58, title="Source mix in current view")
-            fig.update_layout(height=430, margin=dict(l=10, r=10, t=45, b=10))
-            st.plotly_chart(fig, use_container_width=True)
+            fig = px.pie(src, names="Source", values="Reviews", hole=.6, title="Source mix in current view")
+            fig.update_traces(
+                marker=dict(colors=CHART_SEQUENCE, line=dict(color="#FFFFFF", width=2)),
+                textinfo="percent", textposition="inside",
+                textfont=dict(size=12, color="#FFFFFF"),
+                sort=True,
+            )
+            fig = style_chart(fig, height=430, show_legend=True)
+            fig.update_xaxes(visible=False)
+            fig.update_yaxes(visible=False)
+            fig.update_layout(margin=dict(l=8, r=8, t=56, b=8))
+            show_chart(fig)
         else:
             st.write("No reviews match the selected filters.")
     st.markdown("<div class='section-head'>Sentiment in the Evidence Log</div>", unsafe_allow_html=True)
     sent = filtered["Sentiment"].replace("", "Not specified").value_counts().rename_axis("Sentiment").reset_index(name="Reviews")
     if not sent.empty:
-        fig = px.bar(sent, x="Sentiment", y="Reviews", text="Reviews", title="Sentiment labels · filtered review rows")
-        fig.update_traces(marker_color="#365c78", textposition="outside")
-        fig.update_layout(height=320, margin=dict(l=10, r=10, t=45, b=10))
-        st.plotly_chart(fig, use_container_width=True)
+        sentiment_colors = {
+            "Positive": CHART_COLORS["teal"],
+            "Negative": CHART_COLORS["coral"],
+            "Mixed": CHART_COLORS["sand"],
+            "Neutral": CHART_COLORS["sand"],
+            "Not specified": CHART_COLORS["slate"],
+        }
+        fig = px.bar(
+            sent, x="Sentiment", y="Reviews", text="Reviews",
+            title="Sentiment labels · filtered review rows",
+            color="Sentiment", color_discrete_map=sentiment_colors,
+        )
+        fig.update_traces(
+            marker_line_width=0, textposition="outside",
+            textfont=dict(size=12, color="#3B5063"), cliponaxis=False,
+        )
+        fig.update_layout(bargap=0.42)
+        fig.update_xaxes(title_text="")
+        show_chart(style_chart(fig, height=330, show_legend=False))
     st.caption(
         f"Valid evidence sentiment: {evidence_negative} negative, {evidence_positive} positive and "
         f"{evidence_neutral} neutral across {len(valid_evidence)} valid records. "
@@ -920,10 +1046,19 @@ with tab_themes:
         chosen_theme = st.selectbox("Select a theme", available_themes)
         agg_view = aggregate[aggregate["Theme"] == chosen_theme].sort_values("Mentions", ascending=False)
         if not agg_view.empty:
-            fig = px.bar(agg_view, x="Mentions", y="Subtheme", orientation="h", text="Mentions", title=f"Subthemes · {chosen_theme}")
-            fig.update_traces(marker_color="#d97742", textposition="outside")
-            fig.update_layout(height=max(300, 38 * len(agg_view)), margin=dict(l=10, r=20, t=45, b=10), yaxis={"categoryorder": "total ascending"})
-            st.plotly_chart(fig, use_container_width=True)
+            fig = px.bar(
+                agg_view, x="Mentions", y="Subtheme", orientation="h", text="Mentions",
+                title=f"Subthemes · {chosen_theme}",
+            )
+            fig.update_traces(
+                marker_color=CHART_COLORS["blue"], marker_line_width=0,
+                textposition="outside", textfont=dict(size=12, color="#3B5063"), cliponaxis=False,
+            )
+            fig.update_layout(yaxis={"categoryorder": "total ascending"}, bargap=0.32)
+            fig.update_yaxes(title_text="")
+            if int(agg_view["Mentions"].max()) <= 10:
+                fig.update_xaxes(dtick=1, tickformat="d")
+            show_chart(style_chart(fig, height=max(300, 40 * len(agg_view))))
             st.dataframe(agg_view[DISPLAY_AGGREGATE_COLUMNS], use_container_width=True, hide_index=True)
         theme_reviews = filtered[filtered["Theme"] == chosen_theme]
         st.markdown(f"**Evidence Log records for this theme in current view: {len(theme_reviews)}**")
@@ -948,10 +1083,25 @@ with tab_repeat:
     )
     impacts = filtered["RepeatBookingImpact"].replace("", "Not specified").value_counts().rename_axis("Signal").reset_index(name="Reviews")
     if not impacts.empty:
-        fig = px.bar(impacts, x="Reviews", y="Signal", orientation="h", text="Reviews", title="Deterministic repeat-booking signals · current view")
-        fig.update_traces(marker_color="#365c78", textposition="outside")
-        fig.update_layout(height=340, margin=dict(l=10, r=10, t=45, b=10), yaxis={"categoryorder": "total ascending"})
-        st.plotly_chart(fig, use_container_width=True)
+        repeat_colors = {
+            "Positive": CHART_COLORS["teal"],
+            "Negative": CHART_COLORS["coral"],
+            "Mixed": CHART_COLORS["sand"],
+            "Unclear": CHART_COLORS["slate"],
+            "Not specified": CHART_COLORS["slate"],
+        }
+        fig = px.bar(
+            impacts, x="Reviews", y="Signal", orientation="h", text="Reviews",
+            title="Deterministic repeat-booking signals · current view",
+            color="Signal", color_discrete_map=repeat_colors,
+        )
+        fig.update_traces(
+            marker_line_width=0, textposition="outside",
+            textfont=dict(size=12, color="#3B5063"), cliponaxis=False,
+        )
+        fig.update_layout(yaxis={"categoryorder": "total ascending"}, bargap=0.36)
+        fig.update_yaxes(title_text="")
+        show_chart(style_chart(fig, height=350))
     st.caption(
         f"Valid evidence: {metric_display(metrics, 'repeat_positive_valid_rows', '0')} Positive, "
         f"{metric_display(metrics, 'repeat_negative_valid_rows', '0')} Negative, "
@@ -1081,33 +1231,90 @@ with tab_evidence:
     )
 
 with tab_quality:
-    st.markdown("<div class='section-head'>Method, coverage & limitations</div>", unsafe_allow_html=True)
-    st.markdown("### Dataset snapshot")
-    q1, q2, q3, q4 = st.columns(4)
-    q1.metric("Raw collected", raw_collected)
-    q2.metric("Eligible input reviews", eligible_raw)
-    q3.metric("Individually analysed", f"{analysed_count:,}")
-    q4.metric("Valid evidence", valid_count)
+    st.markdown("<div class='section-head'>Method & evidence quality</div>", unsafe_allow_html=True)
+    st.write(
+        f"The Discovery Engine processed {eligible_total:,} eligible reviews with two analysis methods. "
+        f"{initial_llm_total:,} records received individual LLM analysis. {initial_llm_incomplete:,} of those were "
+        "initially Incomplete and were re-examined in an AI-assisted secondary evidence review against "
+        "deterministic evidence patterns. The remaining "
+        f"{rule_count:,} records were classified by the documented deterministic rule-based pass and have not "
+        "received individual LLM analysis. The dashboard presents one dataset with an explicit, per-record method label."
+    )
 
-    q5, q6, q7, q8 = st.columns(4)
-    q5.metric("Incomplete", incomplete_count)
-    q6.metric("Excluded", excluded_count)
-    q7.metric("Subtheme groups", subtheme_groups)
-    q8.metric("Reviews in current view", f"{len(filtered):,}")
+    st.markdown("### Processing stages")
+    stage_rows = [
+        ("Original individual LLM analyses", initial_llm_total),
+        ("Initially Valid", initial_llm_valid),
+        ("Initially Incomplete", initial_llm_incomplete),
+        ("Secondary evidence review of the flagged records", secondary_count),
+        ("Corrected to Valid after secondary review", secondary_valid),
+        ("Still Incomplete", secondary_incomplete),
+        ("Final Valid records", valid_total),
+        ("Rule-based records awaiting individual LLM analysis", rule_count),
+        ("Total eligible reviews", eligible_total),
+    ]
+    st.dataframe(
+        pd.DataFrame(stage_rows, columns=["Processing stage", "Records"]),
+        use_container_width=True,
+        hide_index=True,
+    )
 
-    st.markdown("### Evidence funnel")
+    st.markdown("### Analysis provenance")
+    provenance_view = evidence.copy()
+    provenance_view["AnalysisModel"] = (
+        provenance_view["AnalysisModel"].fillna("").astype(str).replace("", "Not recorded")
+    )
+    provenance_view["AnalysisMethod"] = (
+        provenance_view["AnalysisMethod"].fillna("").astype(str).replace("", "Not recorded")
+    )
+    provenance_counts = (
+        provenance_view.groupby(["AnalysisMethod", "AnalysisModel"], dropna=False)
+        .size()
+        .reset_index(name="Records")
+        .sort_values(["AnalysisMethod", "Records"], ascending=[True, False])
+    )
+    provenance_counts["Share"] = (
+        provenance_counts["Records"] / max(len(provenance_view), 1) * 100
+    ).round(1).astype(str) + "%"
+    st.dataframe(
+        provenance_counts[["AnalysisMethod", "AnalysisModel", "Records", "Share"]],
+        use_container_width=True,
+        hide_index=True,
+    )
+
+    st.info(
+        f"The {secondary_count:,} secondary-reviewed records are a subset of the {initial_llm_total:,} originally "
+        f"LLM-analysed records; they are not an additional {secondary_count:,} LLM analyses. "
+        f"{secondary_valid:,} were corrected to Valid and {secondary_incomplete:,} remain Incomplete. "
+        f"The {rule_count:,} rule-based records have not received individual LLM analysis. "
+        "Secondary review was AI-assisted against deterministic evidence patterns, not independent human adjudication. "
+        "No record is described as an individual LLM analysis unless it actually received one."
+    )
+    st.caption(
+        f"The {secondary_incomplete:,} unresolved records were not force-labelled: the available taxonomy did not support a "
+        "sufficiently evidence-backed classification. Some contain serious allegations or unusual incidents, so their "
+        "original evidence and uncertainty are preserved. They stay in the dataset and are excluded from Valid-only aggregates."
+    )
+
+    st.markdown("### Processing funnel")
     funnel_chart = build_funnel(metrics, evidence)
     if not funnel_chart.empty:
-        fig = px.funnel(funnel_chart, x="Records", y="Stage", title="Raw → eligible → processed → valid")
-        fig.update_traces(marker_color="#365c78")
-        fig.update_layout(height=390, margin=dict(l=10, r=20, t=45, b=10))
-        st.plotly_chart(fig, use_container_width=True, key="quality_funnel")
+        fig = px.funnel(funnel_chart, x="Records", y="Stage", title="Raw collected → eligible → valid")
+        fig.update_traces(
+            marker=dict(color=[
+                "#2F6690", "#357C8C", "#3E8E86", "#4F7F79", "#5E7466",
+            ][: len(funnel_chart)]),
+            texttemplate="%{x:,}",
+            textfont=dict(size=12, color="#FFFFFF"),
+            connector=dict(line=dict(color="#D9D5CB", width=1)),
+        )
+        fig.update_yaxes(title_text="")
+        show_chart(style_chart(fig, height=360), key="quality_funnel")
     st.caption(
         (f"Live Evidence_Log contains {processed_snapshot} loaded rows. Raw workbook and eligible totals are not available from the live output tabs." if is_live_data else
-         "Raw/eligible counts come from the offline workbook audit. Processed/valid counts come from the "
-         f"{processed_snapshot}-row analysis reconciliation rendered from the recovered checkpoint "
-         f"({llm_count:,} LLM-analysed reviews and {rule_count:,} deterministic rule-based reviews; "
-         f"{pending_count:,} pending). This is not a live n8n execution.")
+         "Raw and eligible counts come from the offline workbook audit. Processed and valid counts come from the "
+         f"final integrated checkpoint ({processed_snapshot} rows, {pending_count:,} without any analysis method label). "
+         "This is not a live n8n execution.")
     )
 
     st.markdown("### Source coverage")
@@ -1209,10 +1416,15 @@ with tab_quality:
         "unsupported values are replaced with 'Not mentioned'. Confidence is derived from validated evidence, not taken from the model. "
         "Return-behaviour entries are customer-reported statements, never transaction-verified bookings.",
         (f"Live Evidence_Log view: {processed_snapshot} rows; valid {valid_count}. Raw workbook and eligible totals are not included in the live output tabs." if is_live_data else
-         f"Raw workbook: {raw_collected} rows; eligible input {eligible_raw}; individually analysed {analysed_count:,} "
-         f"({llm_count:,} LLM, {rule_count:,} deterministic rule-based); pending {pending_count:,}; "
-         f"valid {valid_count}. The 1,110 rule-based records are coarse classifications, not LLM analyses; "
-         "they are labelled per review in dashboard_provenance.csv."),
+         f"Raw workbook: {raw_collected} rows; eligible input {eligible_raw}; {initial_llm_total:,} individual LLM analyses "
+         f"({initial_llm_valid:,} initially Valid, {initial_llm_incomplete:,} Incomplete); "
+         f"{secondary_count:,} AI-assisted secondary evidence reviews ({secondary_valid:,} corrected to Valid, "
+         f"{secondary_incomplete:,} still Incomplete); {rule_count:,} deterministic rule-based records; final valid {valid_count}. "
+         f"The {rule_count:,} rule-based records are coarse classifications, not LLM analyses; every record is labelled "
+         "per review in dashboard_provenance.csv."),
+        f"Analysis coverage: {initial_llm_total:,} of {eligible_total:,} reviews received individual LLM analysis. "
+        f"The {secondary_count:,} secondary reviews are a subset of those {initial_llm_total:,} and are not new LLM analyses. "
+        f"All {eligible_total:,} reviews were processed, but only {rule_count:,} rely on the rule-based pass alone.",
         f"Incomplete = {incomplete_count} eligible records with unverified/missing quotes or analytic fields not supported by the review text; "
         f"Excluded = {excluded_count} earnings-call/quick-service records. Both are retained for audit but "
         "excluded from the corrected aggregate.",
@@ -1224,7 +1436,7 @@ with tab_quality:
         "(title+review); Hinglish heuristic 8. Do not claim broad Hinglish or Indian-language coverage.",
         "The quick-service exclusion (Insta Help / Insta Maid / Insta Active) is regex-based on Title + Review "
         "and removes 129 raw records; review-only matching removes 125.",
-        "Subtheme fragmentation is reduced by aliases but not eliminated; the corrected aggregate has 20 groups after bounded taxonomy reconciliation.",
+        f"Subtheme fragmentation is reduced by aliases but not eliminated; the corrected aggregate has {subtheme_total} subtheme groups across {theme_total} themes after bounded taxonomy reconciliation.",
         "Deterministic repeat/severity/opportunity rules are conservative triage signals, not validated "
         "prioritization. LLM repeat/severity fields are ignored.",
         "Public review data overrepresents people motivated to post; silent churn and non-reviewers are missing.",

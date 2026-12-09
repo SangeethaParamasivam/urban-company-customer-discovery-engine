@@ -4,11 +4,11 @@
   "deduped": 1480,
   "filtered": 1480,
   "rendered": 1480,
-  "valid": 1215,
-  "incomplete": 265,
+  "valid": 1309,
+  "incomplete": 171,
   "parseFailed": 0,
-  "aggregateGroups": 20,
-  "checkpointPath": "C:\\Users\\Welcome\\Downloads\\UrbanCompany_Discovery_Engine_Project_PLUS_1480_Reviews_OpenCode\\UrbanCompany_Customer_Discovery_Engine\\discovery-engine\\data\\audit\\opencode_full\\checkpoint.jsonl",
+  "aggregateGroups": 27,
+  "checkpointPath": "discovery-engine/data/audit/opencode_full/checkpoint_final.jsonl",
   "onlyCompleted": true,
-  "timestamp": "2026-12-08T09:25:03.928Z"
+  "timestamp": "2026-12-08T22:17:53.932Z"
 }

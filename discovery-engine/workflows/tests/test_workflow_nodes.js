@@ -1340,7 +1340,7 @@ test("Protected structure: three Google Sheets schemas, mappings, IDs and non-Pa
   assert.strictEqual(cols("Evidence-Log").length, 25);
   assert.strictEqual(cols("Analysis_Results").length, 16);
   assert.strictEqual(cols("Bias_Analysis").length, 7);
-  assert.strictEqual(nodes["Evidence-Log"].parameters.documentId.value, "1azR57gJ_zqfgTLjOerVBDwvM_DdFanvltB5T-uFpgbM");
+  assert.strictEqual(nodes["Evidence-Log"].parameters.documentId.value, "REDACTED_SPREADSHEET_ID");
   assert.strictEqual(nodes["Evidence-Log"].parameters.sheetName.value, 1976176057);
   assert.strictEqual(nodes["Analysis_Results"].parameters.sheetName.value, 1337009349);
   assert.strictEqual(nodes["Bias_Analysis"].parameters.sheetName.value, 323234519);

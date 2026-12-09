@@ -87,13 +87,15 @@ The audit and build scripts are deterministic and do not call n8n, Google Sheets
 | `scripts/enrichment.py` | Enrich evidence; build Valid-only aggregate, bias, metrics, and sources |
 | `scripts/build_dashboard_data.py` | Write derived dashboard CSVs |
 
-Derived files in `dashboard/data/public/`:
+Derived files in `dashboard/data/public/` (current final snapshot, 9 December 2026):
 
-- `dashboard_evidence.csv` (110 rows, 58 columns)
-- `dashboard_analysis.csv` (9 Valid-only groups)
-- `dashboard_bias.csv` (38 Valid, 37 negative, 1 positive)
-- `dashboard_metrics.csv` (45 metrics)
-- `dashboard_sources.csv` (4 sources)
+- `dashboard_evidence.csv` (1,480 rows, enriched evidence)
+- `dashboard_analysis.csv` (27 Valid-only groups)
+- `dashboard_bias.csv` (1,309 Valid; 419 negative, 797 positive, 93 mixed)
+- `dashboard_metrics.csv` (funnel/quality/coverage metrics)
+- `dashboard_sources.csv` (3 sources: Google Play Store, Apple App Store, Trustpilot)
+
+Historical 110-row snapshot figures appear only in the dated addenda below and in the 8 December recovery notes; they are not the current dataset.
 
 ## Dashboard implementation
 
@@ -290,3 +292,27 @@ Offline checks: 33 Python tests; 45 JavaScript workflow tests; 880 JS/Python fie
   records are archived in `checkpoint_superseded_duplicates_2026-12-08.jsonl` and
   the decisions in `duplicate_resolution_log.csv`. The final checkpoint holds 1,480
   unique records (370 LLM + 1,110 rule-based).
+
+## Addendum — 9 December 2026 (secondary evidence review of the 265 flagged records)
+
+- The 265 LLM-origin records that failed validation on 8 December were re-examined
+  against their original review text in 11 batches of 25 (the last held 15).
+  **94 were corrected to Valid** (subtheme corrected and/or an exact,
+  subtheme-relevant quote supplied); **171 remain Incomplete** with a per-record
+  reason. The 8 December figures above (1,215 Valid / 265 Incomplete) are the
+  pre-review state and are kept for traceability.
+- This was an **AI-assisted secondary evidence review against deterministic
+  evidence patterns**. It is **not** a new LLM analysis and **not** independent
+  human adjudication. The 265 records are a subset of the 370 original LLM
+  analyses, not 265 additional analyses.
+- Final verified position: **1,480 processed, 1,309 Valid, 171 Incomplete,
+  27 subtheme groups across 9 themes, 1,309 mentions**.
+- Valid sentiment (1,309 Valid records): **797 Positive, 419 Negative, 93 Mixed**.
+  Quote integrity: 1,406 exact substrings, 0 non-exact, 74 empty (all Incomplete).
+- Provenance in `checkpoint_final.jsonl`: `deepseek-v4.1-flash-free` 72,
+  `iceman-free` 30, `hy4-flash-free` 2, `big-pickle` 1, `human-review-ai-assisted`
+  265, `rulebased-v1` 1,110 — total 1,480 unique Review IDs.
+- The original checkpoint and backup are unchanged; the integrated output is
+  `data/audit/opencode_full/checkpoint_final.jsonl`.
+- Still outstanding: individual LLM analysis of the 1,110 rule-based-only records,
+  live n8n execution and live Google Sheets writes.

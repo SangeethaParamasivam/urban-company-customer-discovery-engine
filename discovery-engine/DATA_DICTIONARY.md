@@ -7,12 +7,12 @@ This dictionary covers the original evidence and aggregate snapshots, the correc
 | File | Grain | Rows | Columns |
 |---|---|---:|---:|
 | `dashboard/data/public/evidence_log.csv` | Evidence_Log: one row per analysed review | 1480 | 25 |
-| `dashboard/data/public/analysis_results.csv` | Analysis_Results: Valid-only aggregate | 20 | 16 |
+| `dashboard/data/public/analysis_results.csv` | Analysis_Results: legacy local copy of the Valid-only aggregate (kept for traceability; same rows as `dashboard_analysis.csv`) | 27 | 16 |
 | `dashboard/data/public/bias_analysis.csv` | Bias_Analysis tab, import-ready copy (identical to `dashboard_bias.csv`) | 1 | 12 |
 | `dashboard/data/public/dashboard_bias.csv` | Bias_Analysis: Valid-only bias summary | 1 | 12 |
 | `dashboard/data/public/dashboard_provenance.csv` | Analysis method per ReviewID (dashboard-only) | 1480 | 3 |
 | `dashboard/data/public/dashboard_evidence.csv` | Enriched review-level view (dashboard-only) | 1480 | 59 |
-| `dashboard/data/public/dashboard_analysis.csv` | Corrected Valid-only aggregate (same content as `analysis_results.csv`) | 20 | 16 |
+| `dashboard/data/public/dashboard_analysis.csv` | Corrected Valid-only aggregate (the file the dashboard reads) | 27 | 16 |
 | `dashboard/data/public/dashboard_metrics.csv` | Funnel/quality/repeat metrics | 44 | 4 |
 | `dashboard/data/public/dashboard_sources.csv` | Source coverage | 4 | 9 |
 
@@ -112,40 +112,41 @@ The 63 exact-text repeats have distinct review IDs/users and are not automatical
 | Processed rows | 1,480 |
 | Eligible processed rows | 1,480 |
 | Excluded processed rows | 0 |
-| Valid rows | 1,215 |
-| Incomplete rows | 265 |
-| Quote verified / unverified / missing | 1,347 / 0 / 133 |
-| Valid negative / positive / neutral / mixed | 562 / 807 / 3 / 108 |
-| Valid repeat Unclear / Negative / Positive / Mixed | 1,208 / 3 / 4 / 0 |
-| Analysis method: LLM / rule-based | 370 / 1,110 |
+| Valid rows | 1,309 |
+| Incomplete rows | 171 |
+| Quote verified / unverified / missing | 1,406 / 0 / 74 |
+| Valid negative / positive / mixed | 419 / 797 / 93 |
+| Valid repeat Unclear / Negative / Positive | 1,301 / 3 / 5 |
+| Analysis method: LLM / secondary review / rule-based | 105 / 265 / 1,110 |
+| Original individual LLM analyses (LLM + secondary review) | 370 |
 
 ### Valid theme count
 
 | Theme | Valid rows |
 |---|---:|
-| Other (General Experience) | 945 |
-| Service Experience | 142 |
-| Booking & Availability | 76 |
-| Trust & Safety | 19 |
-| Pricing & Transparency | 13 |
-| Convenience | 10 |
-| Professional Quality | 6 |
-| Customer Support | 3 |
-| App & Technology | 1 |
+| Other (General Experience) | 947 |
+| Service Experience | 171 |
+| Booking & Availability | 101 |
+| Trust & Safety | 21 |
+| Pricing & Transparency | 28 |
+| Convenience | 15 |
+| Professional Quality | 12 |
+| Customer Support | 12 |
+| App & Technology | 2 |
 
 ### Source coverage
 
 | Source | Raw rows | Processed | Valid |
 |---|---:|---:|---:|
-| Google Play Store | 1,361 | 1,166 | 982 |
-| Apple App Store | 245 | 311 | 230 |
+| Google Play Store | 1,361 | 1,247 | 1,076 |
+| Apple App Store | 245 | 230 | 230 |
 | Trustpilot | 3 | 3 | 3 |
 | Earnings Call | 2 | 0 | 0 |
-| **Total** | **1,611** | **110** | **38** |
+| **Total** | **1,611** | **1,480** | **1,309** |
 
 ## Analysis Results
 
-Legacy tab: `Analysis_Results`. Legacy local file: `analysis_results.csv` (33 rows, 9 columns). Corrected derived file: `dashboard_analysis.csv` (9 rows, 16 columns).
+Legacy vs corrected naming note: the Google Sheets tab `Analysis_Results` and the audit metadata in `data/audit/dataset_audit.csv` (`analysis_results_rows=33`, `analysis_results_mentions_sum=110`) describe the *legacy LLM aggregate* from the original workbook, which is **not** stored as a local file. The local `analysis_results.csv` is a retained copy of the *corrected* aggregate (`dashboard_analysis.csv`, 27 rows / 1,309 mentions). The dashboard reads `dashboard_analysis.csv`. See also `data/audit/opencode_full/render_full/` (historical render artifacts, superseded).
 
 The corrected aggregate includes only `Valid` records, normalises Theme/Subtheme aliases, grounds narrative fields, and replaces `REPLACE`/`REPEAT:` artifacts with `Not mentioned`.
 
