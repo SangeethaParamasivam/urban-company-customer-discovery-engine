@@ -125,19 +125,42 @@ def load_local_data() -> DataBundle:
         source = "Local CSV fallback"
 
     # Per-review analysis provenance (LLM vs deterministic rule-based pass).
-    # The method label is copied straight from the analysis checkpoint.
+    # The method label is copied straight from the analysis checkpoint. This file
+    # is dashboard-only and is not part of the Google Sheets schema, so its
+    # columns may be absent; handle that gracefully instead of crashing.
     provenance = read_local_csv("dashboard_provenance.csv")
-    if provenance is not None and {"ReviewID", "AnalysisMethod"}.issubset(provenance.columns):
+    if provenance is not None and "ReviewID" in provenance.columns and "AnalysisMethod" in provenance.columns:
+        provenance_columns = ["ReviewID", "AnalysisMethod"]
+        if "AnalysisModel" in provenance.columns:
+            provenance_columns.insert(1, "AnalysisModel")
+        provenance = provenance[provenance_columns].copy()
+        if "AnalysisModel" not in provenance.columns:
+            provenance["AnalysisModel"] = ""
         evidence = evidence.merge(
             provenance[["ReviewID", "AnalysisModel", "AnalysisMethod"]],
             on="ReviewID",
             how="left",
+            suffixes=("", "_provenance"),
         )
+        # Prefer any provenance values already present on the evidence frame.
+        for column in ("AnalysisModel", "AnalysisMethod"):
+            provenance_column = f"{column}_provenance"
+            if provenance_column in evidence.columns:
+                if column not in evidence.columns:
+                    evidence[column] = evidence[provenance_column]
+                else:
+                    evidence[column] = evidence[column].fillna(evidence[provenance_column])
+                evidence = evidence.drop(columns=[provenance_column])
         evidence["AnalysisMethod"] = evidence["AnalysisMethod"].fillna("Not individually analysed")
         evidence["AnalysisModel"] = evidence["AnalysisModel"].fillna("")
     else:
-        evidence["AnalysisModel"] = ""
-        evidence["AnalysisMethod"] = "Method not recorded"
+        if "AnalysisModel" not in evidence.columns:
+            evidence["AnalysisModel"] = ""
+        if "AnalysisMethod" not in evidence.columns:
+            evidence["AnalysisMethod"] = "Method not recorded"
+        else:
+            evidence["AnalysisMethod"] = evidence["AnalysisMethod"].fillna("Method not recorded")
+        evidence["AnalysisModel"] = evidence["AnalysisModel"].fillna("")
 
     # Recompute all derived views from this same enriched evidence frame so
     # validity, aggregate counts, and bias figures cannot drift apart.
@@ -167,19 +190,26 @@ def load_local_data() -> DataBundle:
     )
 
 
-def _secrets_file_available() -> bool:
+def _secrets_available() -> bool:
     candidates = [
         Path.cwd() / ".streamlit" / "secrets.toml",
         ROOT / ".streamlit" / "secrets.toml",
         Path.home() / ".streamlit" / "secrets.toml",
     ]
-    return any(path.is_file() for path in candidates)
+    if any(path.is_file() for path in candidates):
+        return True
+    # Streamlit Community Cloud (and some local setups) inject secrets without a
+    # detectable file; try the secrets accessor directly and treat any failure as
+    # "not available" so callers fall back to environment variables.
+    try:
+        _ = st.secrets
+        return True
+    except Exception:
+        return False
 
 
 def _secret_value(*keys: str) -> Optional[str]:
-    # Avoid touching st.secrets when no secrets file exists; Streamlit raises
-    # a noisy StreamlitSecretNotFoundError in that situation.
-    if _secrets_file_available():
+    if _secrets_available():
         for key in keys:
             try:
                 value = st.secrets[key]
@@ -195,15 +225,14 @@ def _secret_value(*keys: str) -> Optional[str]:
 
 
 def _secret_section(*keys: str) -> Optional[dict[str, Any]]:
-    if not _secrets_file_available():
-        return None
-    for key in keys:
-        try:
-            section = st.secrets[key]
-            if isinstance(section, Mapping):
-                return {str(name): section[name] for name in section}
-        except Exception:
-            pass
+    if _secrets_available():
+        for key in keys:
+            try:
+                section = st.secrets[key]
+                if isinstance(section, Mapping):
+                    return {str(name): section[name] for name in section}
+            except Exception:
+                pass
     return None
 
 
@@ -211,6 +240,10 @@ def get_google_config() -> Optional[tuple[str, str, Any]]:
     spreadsheet_id = _secret_value(
         "GOOGLE_SHEETS_SPREADSHEET_ID", "google_sheets_spreadsheet_id"
     ) or DEFAULT_SPREADSHEET_ID
+    if not spreadsheet_id:
+        # Live refresh needs an explicit spreadsheet ID; there is no bundled
+        # default so that no project spreadsheet is ever hardcoded.
+        return None
 
     info = _secret_section("gcp_service_account", "google_service_account")
     if info:
@@ -245,7 +278,7 @@ def google_configuration_status() -> tuple[bool, str]:
     try:
         config = get_google_config()
         if config is None:
-            return False, "Not configured. Add a read-only service account to enable live refresh."
+            return False, "Not configured. Add a read-only service account and spreadsheet ID to enable live refresh."
         if not google_packages_available():
             return False, "Google client packages are not installed. Run pip install -r requirements.txt."
         return True, "Read-only service account configured."
@@ -308,13 +341,27 @@ def load_google_data() -> DataBundle:
         credentials = Credentials.from_service_account_file(payload, scopes=SHEETS_SCOPE)
 
     client = gspread.authorize(credentials)
-    sheet = client.open_by_key(spreadsheet_id)
+    try:
+        sheet = client.open_by_key(spreadsheet_id)
+    except Exception as exc:
+        raise RuntimeError(
+            "Spreadsheet could not be opened. Check the spreadsheet ID and sharing."
+        ) from exc
 
     tables = {}
     for tab, expected in GOOGLE_TABS.items():
-        worksheet = sheet.worksheet(tab)
+        try:
+            worksheet = sheet.worksheet(tab)
+        except Exception as exc:
+            raise RuntimeError(
+                f"Tab '{tab}' was not found in the spreadsheet."
+            ) from exc
+        try:
+            values = worksheet.get_all_values()
+        except Exception as exc:
+            raise RuntimeError(f"Could not read tab '{tab}' from Google Sheets.") from exc
         tables[tab] = _frame_from_sheet_values(
-            tab, worksheet.get_all_values(), expected, allow_empty=(tab != "Evidence_Log")
+            tab, values, expected, allow_empty=(tab != "Evidence_Log")
         )
 
     evidence = normalise_evidence(tables["Evidence_Log"])
@@ -347,14 +394,18 @@ def friendly_google_error(exc: Exception) -> str:
         return str(exc)
     text = str(exc)
     lower = text.lower()
+    if "could not deserialize" in lower or "private key" in lower or "invalid_grant" in lower:
+        return "Google service-account credentials are invalid. Check the private key and client email in Streamlit Secrets."
     if "403" in text or "permission" in lower or "forbidden" in lower:
         return "Google Sheets permission denied. Share the spreadsheet with the service-account email as Viewer."
-    if "404" in text or "not found" in lower:
+    if "404" in text or "not found" in lower or "worksheet" in lower:
         return "Spreadsheet or tab not found. Check the spreadsheet ID, tab names, and sharing."
     if "quota" in lower:
         return "Google Sheets API quota exceeded. Try again later."
     if "api" in lower and "disabled" in lower:
         return "Google Sheets API is not enabled for the service-account project."
+    if "credentials" in lower or "unauthorized" in lower:
+        return "Google authentication failed. Check the service-account JSON in Streamlit Secrets."
     return f"Live refresh failed ({type(exc).__name__}). Using local CSV."
 
 
@@ -652,6 +703,10 @@ if "live_error_detail" not in st.session_state:
     st.session_state.live_error_detail = ""
 if "last_success" not in st.session_state:
     st.session_state.last_success = None
+if "live_just_refreshed" not in st.session_state:
+    st.session_state.live_just_refreshed = False
+if "live_success_message" not in st.session_state:
+    st.session_state.live_success_message = ""
 
 try:
     local_bundle = load_local_data()
@@ -743,6 +798,7 @@ if st.sidebar.button(
     st.session_state.use_live = True
     st.session_state.live_error = ""
     st.session_state.live_error_detail = ""
+    st.session_state.live_just_refreshed = True
 
 if st.session_state.use_live and st.sidebar.button(
     "Use local CSV fallback",
@@ -751,6 +807,8 @@ if st.session_state.use_live and st.sidebar.button(
     st.session_state.use_live = False
     st.session_state.live_error = ""
     st.session_state.live_error_detail = ""
+    st.session_state.live_just_refreshed = False
+    st.session_state.live_success_message = ""
 
 st.sidebar.caption(config_message)
 st.sidebar.caption("Read-only access. The spreadsheet must be shared with the service-account email as Viewer.")
@@ -762,11 +820,21 @@ if st.session_state.use_live:
         st.session_state.last_success = data_bundle.fetched_at
         st.session_state.live_error = ""
         st.session_state.live_error_detail = ""
+        if st.session_state.live_just_refreshed:
+            st.session_state.live_success_message = (
+                f"Live refresh successful: {format_time(data_bundle.fetched_at)}"
+            )
+            st.session_state.live_just_refreshed = False
     except Exception as exc:
         st.session_state.use_live = False
         st.session_state.live_error = friendly_google_error(exc)
         st.session_state.live_error_detail = f"{type(exc).__name__}: {str(exc)[:700]}"
+        st.session_state.live_just_refreshed = False
+        st.session_state.live_success_message = ""
         data_bundle = local_bundle
+
+if st.session_state.live_success_message:
+    st.sidebar.success(st.session_state.live_success_message)
 
 if st.session_state.live_error:
     st.sidebar.error(st.session_state.live_error)
@@ -1261,6 +1329,13 @@ with tab_quality:
 
     st.markdown("### Analysis provenance")
     provenance_view = evidence.copy()
+    # Provenance is a dashboard-only field that may be absent (for example in
+    # live Google Sheets data, where it is not part of the sheet schema). Handle
+    # its absence gracefully instead of raising KeyError.
+    if "AnalysisModel" not in provenance_view.columns:
+        provenance_view["AnalysisModel"] = ""
+    if "AnalysisMethod" not in provenance_view.columns:
+        provenance_view["AnalysisMethod"] = ""
     provenance_view["AnalysisModel"] = (
         provenance_view["AnalysisModel"].fillna("").astype(str).replace("", "Not recorded")
     )

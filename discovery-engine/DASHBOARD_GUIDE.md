@@ -1,5 +1,13 @@
 # Dashboard Guide
 
+## Live dashboard access
+
+- **Public Streamlit dashboard (V1):** https://urban-company-customer-discovery-engine-mavjowaezgksqqz4huc2yr.streamlit.app/
+- **GitHub repository:** https://github.com/SangeethaParamasivam/urban-company-customer-discovery-engine
+- **Development branch:** `sheets-live-refresh` (published V1 on `v1-final` is untouched)
+
+The dashboard is an exploratory discovery aid for the Urban Company review dataset, not a retention measurement system. It contains five sections: Overview, Problem landscape, Repeat-booking signals, Voice of customer, and Method & evidence quality.
+
 ## Purpose
 
 The Streamlit dashboard in `discovery-engine/dashboard/` is an exploratory interface for the Urban Company review dataset. It shows review-level evidence, aggregate theme and subtheme counts, repeat-booking signals, and method limitations.
@@ -129,6 +137,19 @@ The dashboard also accepts a path in `GOOGLE_SERVICE_ACCOUNT_JSON`.
 
 Service-account JSON files and local Streamlit secrets are ignored by `.gitignore`. Never commit them.
 
+## Updated dashboard refresh procedure (manual, not automatic polling)
+
+Follow these steps in order. Refresh is **manual**; the dashboard never polls Google Sheets on its own.
+
+1. Run the n8n workflow to process reviews and **append** results to the existing Google Sheets workbook (tabs `Evidence_Log`, `Analysis_Results`, `Bias_Analysis`). Clear or back up output tabs first if re-running, because the nodes append.
+2. Confirm that all three worksheet tabs contain the expected updated data and that headers/order match the schema (25 / 16 / 7 columns).
+3. Open the deployed Streamlit dashboard (or run it locally).
+4. In the sidebar, click **Refresh from Google Sheets** (enabled only when read-only credentials are configured).
+5. Verify the source indicator confirms Google Sheets data is being used: the source pill reads "Google Sheets (read-only)", the sidebar shows "Live refresh successful: ...", and the row-count caption lists `Evidence_Log`, `Analysis_Results`, `Bias_Analysis`.
+6. Check all five sections — Overview, Problem landscape, Repeat-booking signals, Voice of customer, and Method & evidence quality.
+7. Confirm that KPIs, charts, tables, theme summaries, evidence views, and processing/provenance displays reflect the refreshed data. Note that raw/eligible funnel counts show as "—" in live mode because those fields are not present in the three output tabs.
+8. If refresh fails, the sidebar shows a red error plus a **Technical error** expander; the dashboard keeps the local CSV data. Click **Use local CSV fallback** or restart the app to return to local CSV mode.
+
 ## Refresh behaviour
 
 - The dashboard starts with the local public CSV files.
@@ -245,6 +266,46 @@ discovery-engine/dashboard/data/public/dashboard_metrics.csv
 discovery-engine/dashboard/data/public/dashboard_sources.csv
 ```
 
+## Live refresh verification
+
+### Test without Google credentials
+
+1. Make sure no `.streamlit/secrets.toml` exists and no `GOOGLE_*` environment variables are set.
+2. Start the dashboard: `streamlit run app.py`.
+3. The sidebar shows "Not configured. Add a read-only service account and spreadsheet ID to enable live refresh."
+4. The **Refresh from Google Sheets** button is disabled.
+5. The dashboard loads the local CSV snapshot and shows "Local CSV snapshot. Live refresh has not been used in this session."
+
+### Test with valid credentials
+
+1. Create `discovery-engine/dashboard/.streamlit/secrets.toml` using the exact structure in Option A above, or set the environment variables in Option B.
+2. Share the spreadsheet with the service account `client_email` as **Viewer**.
+3. Start the dashboard. The sidebar shows "Read-only service account configured." and the button is enabled.
+4. Click **Refresh from Google Sheets**.
+5. On success the sidebar shows a green success message (`Live refresh successful: ...`) and the source pill changes to "Google Sheets (read-only)" with a row-count caption.
+6. On failure the sidebar shows a red error and a **Technical error** expander with details; the dashboard keeps the local CSV data.
+
+### Confirming live spreadsheet data
+
+- The sidebar status card shows "Google Sheets (read-only)" and the last successful refresh time.
+- The sidebar caption shows `Rows loaded — Evidence_Log: ..., Analysis_Results: ..., Bias_Analysis: ...`.
+- The hero/source line at the top of the page shows the live source pill.
+- Raw/eligible funnel counts show as "—" in live mode because those fields are not present in the three output tabs.
+
+### Returning to the local CSV fallback
+
+- Click **Use local CSV fallback** in the sidebar (only visible after a live attempt), or restart the app without credentials.
+- The source pill returns to "Local derived CSV" or "Local CSV fallback".
+- No data is written to Google Sheets at any point; the scope is `https://www.googleapis.com/auth/spreadsheets.readonly`.
+
+### Security precautions
+
+- Never commit `.streamlit/secrets.toml`, service-account JSON files, or private keys. They are listed in `.gitignore`.
+- Never paste a private key into chat, issues, or pull requests.
+- Use a dedicated read-only service account; do not reuse the n8n OAuth credential.
+- Share the spreadsheet with the service account as **Viewer** only.
+- Rotate the key if it is ever exposed; delete the old key in Google Cloud Console.
+
 ## Deployment note
 
 Streamlit Community Cloud deployment was not performed or verified in this audit. If deployment is requested later:
@@ -254,6 +315,15 @@ Streamlit Community Cloud deployment was not performed or verified in this audit
 - Set the main file path to `discovery-engine/dashboard/app.py`.
 - Keep the service account read-only.
 
+
+## Data limitations and evidence transparency
+
+- Do not claim that every review was individually analysed by an LLM. Of the 1,480 eligible reviews, 370 received individual LLM analysis (105 initially Valid, 265 flagged Incomplete), 265 of those were re-examined in an AI-assisted secondary evidence review (94 corrected to Valid, 171 still Incomplete), and 1,110 were classified by the deterministic rule-based pass and have not received individual LLM analysis. The per-review method is recorded in `dashboard/data/public/dashboard_provenance.csv` and shown in the dashboard.
+- Distinguish semantic analysis (LLM proposals) from rule-based screening (deterministic validation, severity, repeat signals, field grounding, confidence). The LLM proposes; code validates. Unsupported fields become `Not mentioned` and records become Incomplete rather than being silently accepted.
+- Public reviews reveal experience signals but do not verify actual 90-day repeat-booking behaviour. A review saying "I booked again" is a customer-reported statement, never a transaction-verified booking. A warning such as "Don't rely on Urban Company if you need a service urgently" is a stated risk, not verified churn.
+- Avoid causal claims unsupported by the data: severity and repeat signals are conservative triage signals, not validated prioritisation; opportunity is not numerically scored.
+- The dashboard shows corrected-vs-legacy discrepancies (e.g. 1,309 Valid vs the legacy Bias_Analysis total) rather than silently reconciling them.
+- 947 of the 1,309 Valid records are `Other / General Experience` (no specific evidence for any canonical subtheme). Treat that bucket as "no specific theme found", not as a discovered theme.
 
 ## Final-pass note
 Valid/Incomplete counts and confidence shown in the dashboard follow the offline evidence rules (see `METHOD_AND_LIMITATIONS.md`): exact quote, canonical taxonomy, supported analytic fields, and a blank `HumanReviewFlag`. New n8n output places recognised-subtheme quote relevance failures and free-form subtheme uncertainty into that flag. The dashboard's local historical CSV snapshot cannot recreate the current JavaScript parser's full semantic quote check; live Google Sheets refresh reads the fixed sheet fields and uses the flag as the handoff. Current figures: 1,309 Valid, 171 Incomplete, 0 Excluded, 27 subtheme groups across 9 themes (all 1,480 eligible reviews). The app was verified with `streamlit.testing.v1.AppTest` (no exceptions) and served HTTP 200 on a local port on 8 December 2026; see `TEST_REPORT.md` and `AUDIT_RECONCILIATION_2026-12-08.md`.
