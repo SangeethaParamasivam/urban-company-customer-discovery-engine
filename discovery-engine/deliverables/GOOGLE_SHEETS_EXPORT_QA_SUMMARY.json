@@ -1,0 +1,22 @@
+{
+  "file": "deliverables/UrbanCompany_1480_GoogleSheets_FINAL_VERIFIED.xlsx",
+  "sheets": [
+    "Evidence_Log",
+    "Analysis_Results",
+    "Bias_Analysis"
+  ],
+  "evidence_rows": 1480,
+  "evidence_cols": 25,
+  "unique_review_ids": 1480,
+  "duplicate_review_ids": 0,
+  "aggregate_rows": 27,
+  "aggregate_mentions": 1309,
+  "aggregate_themes": 9,
+  "aggregate_subthemes": 27,
+  "bias_total": 1309,
+  "bias_neg": 419,
+  "bias_pos": 797,
+  "bias_neu": 93,
+  "review_text_mismatches": 0,
+  "quote_bad": 0
+}

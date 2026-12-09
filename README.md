@@ -2,6 +2,21 @@
 
 AI-assisted analysis of public Urban Company customer feedback, built for a NextLeap Product Management graduation assignment.
 
+## Live access
+
+- **Published dashboard (V1):** https://urban-company-customer-discovery-engine-mavjowaezgksqqz4huc2yr.streamlit.app/
+- **GitHub repository:** https://github.com/SangeethaParamasivam/urban-company-customer-discovery-engine
+- **Development branch:** `sheets-live-refresh` (isolated; published V1 on `v1-final` remains untouched)
+
+The dashboard is an exploratory discovery aid, not a retention measurement system. It contains five sections:
+1. **Overview** — KPIs, theme distribution, source mix, sentiment and corrected-vs-legacy bias.
+2. **Problem landscape** — corrected Valid-only subtheme counts, severity, and review-level evidence.
+3. **Repeat-booking signals** — deterministic personal repeat/non-return signals (not verified churn).
+4. **Voice of customer** — original review text, grounded context, legacy comparison, CSV export.
+5. **Method & evidence quality** — funnel, provenance, quote integrity, completeness, caveats.
+
+Published V1 must remain untouched. All development work happens on the isolated `sheets-live-refresh` branch.
+
 **Strategic objective:** increase the percentage of customers who book another service within 90 days of a completed booking
 (first completed booking in a month, core categories only; InstaHelp quick-service excluded; redos, warranty claims and refunded bookings do not count).
 
