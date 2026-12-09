@@ -488,12 +488,16 @@ def build_funnel(metrics: Optional[pd.DataFrame], evidence: pd.DataFrame) -> pd.
             },
             {
                 "Stage": "Eligible processed",
-                "Records": metric_number(metrics, "processed_eligible_rows", int(evidence["Eligible"].sum())),
+                "Records": metric_number(
+                    metrics, "processed_eligible_rows",
+                    int(evidence["Eligible"].sum()) if "Eligible" in evidence.columns else 0,
+                ),
             },
             {
                 "Stage": "Valid evidence",
                 "Records": metric_number(
-                    metrics, "processed_valid_rows", int((evidence["QualityStatus"] == "Valid").sum())
+                    metrics, "processed_valid_rows",
+                    int((evidence["QualityStatus"] == "Valid").sum()) if "QualityStatus" in evidence.columns else 0,
                 ),
             },
         ]
@@ -540,6 +544,8 @@ def bias_text(bias: Optional[pd.DataFrame], column: str) -> str:
 
 
 def sentiment_counts(frame: pd.DataFrame) -> tuple[int, int, int]:
+    if "Sentiment" not in frame.columns:
+        return 0, 0, 0
     values = frame["Sentiment"].fillna("").astype(str).str.lower()
     negative = int(values.eq("negative").sum())
     positive = int(values.eq("positive").sum())
@@ -664,6 +670,8 @@ def quote_verification_scan(frame: pd.DataFrame) -> tuple[int, int, int]:
     verified = 0
     unverified = 0
     missing = 0
+    if "EvidenceQuote" not in frame.columns or "ReviewText" not in frame.columns:
+        return 0, 0, len(frame)
     for quote, review_text in zip(frame["EvidenceQuote"], frame["ReviewText"]):
         status = quote_status(quote, review_text)
         if status == "verified":
@@ -693,15 +701,18 @@ def completeness_scan(evidence: pd.DataFrame, aggregate: pd.DataFrame) -> dict[s
                 aggregate[column].fillna("").astype(str).str.strip().eq("").sum()
             )
 
-    urls = evidence["ReviewURL"].fillna("").astype(str).str.strip()
-    report["Evidence missing ReviewURL"] = int(urls.eq("").sum())
-    report["Evidence invalid populated ReviewURL"] = int(
-        (urls.ne("") & ~urls.str.match(r"^https?://", case=False, na=False)).sum()
-    )
-    report["Evidence empty HumanReviewFlag"] = int(
-        evidence["HumanReviewFlag"].fillna("").astype(str).str.strip().eq("").sum()
-    )
-    report["Duplicate ReviewID rows in current view"] = int(evidence["ReviewID"].duplicated().sum())
+    if "ReviewURL" in evidence.columns:
+        urls = evidence["ReviewURL"].fillna("").astype(str).str.strip()
+        report["Evidence missing ReviewURL"] = int(urls.eq("").sum())
+        report["Evidence invalid populated ReviewURL"] = int(
+            (urls.ne("") & ~urls.str.match(r"^https?://", case=False, na=False)).sum()
+        )
+    if "HumanReviewFlag" in evidence.columns:
+        report["Evidence empty HumanReviewFlag"] = int(
+            evidence["HumanReviewFlag"].fillna("").astype(str).str.strip().eq("").sum()
+        )
+    if "ReviewID" in evidence.columns:
+        report["Duplicate ReviewID rows in current view"] = int(evidence["ReviewID"].duplicated().sum())
     if {"Theme", "Subtheme"}.issubset(aggregate.columns):
         report["Duplicate Theme/Subtheme rows in current view"] = int(
             aggregate.duplicated(subset=["Theme", "Subtheme"]).sum()
@@ -1144,17 +1155,21 @@ with tab_themes:
             if int(agg_view["Mentions"].max()) <= 10:
                 fig.update_xaxes(dtick=1, tickformat="d")
             show_chart(style_chart(fig, height=max(300, 40 * len(agg_view))))
-            st.dataframe(agg_view[DISPLAY_AGGREGATE_COLUMNS], use_container_width=True, hide_index=True)
-        theme_reviews = filtered[filtered["Theme"] == chosen_theme]
+            display_cols = [c for c in DISPLAY_AGGREGATE_COLUMNS if c in agg_view.columns]
+            if display_cols:
+                st.dataframe(agg_view[display_cols], use_container_width=True, hide_index=True)
+        theme_reviews = filtered[filtered["Theme"] == chosen_theme] if "Theme" in filtered.columns else filtered.iloc[0:0]
         st.markdown(f"**Evidence Log records for this theme in current view: {len(theme_reviews)}**")
         if not theme_reviews.empty:
-            st.dataframe(
-                theme_reviews[["Subtheme", "QualityStatus", "Sentiment", "Rating", "Source", "Date", "RepeatBookingImpact"]]
-                .value_counts()
-                .reset_index(name="Records"),
-                use_container_width=True,
-                hide_index=True,
-            )
+            theme_cols = [c for c in ["Subtheme", "QualityStatus", "Sentiment", "Rating", "Source", "Date", "RepeatBookingImpact"] if c in theme_reviews.columns]
+            if theme_cols:
+                st.dataframe(
+                    theme_reviews[theme_cols]
+                    .value_counts()
+                    .reset_index(name="Records"),
+                    use_container_width=True,
+                    hide_index=True,
+                )
     else:
         st.warning("No aggregate rows are available. Try a live refresh or check the local fallback CSV.")
 
@@ -1205,14 +1220,19 @@ with tab_repeat:
     m2.metric("Non-return signal mentioned", mentioned_count("NonReturnSignal"))
     m3.metric("Alternative mentioned", mentioned_count("Alternative"))
     st.warning("The records do not contain verified booking histories or a reliable returner/non-returner cohort. These are deterministic signals extracted from customer-stated review text, not actual 90-day behaviour.")
-    candidates = filtered[filtered["RepeatBookingImpact"].isin(["Negative", "Mixed", "Positive"])].copy()
+    if "RepeatBookingImpact" in filtered.columns:
+        candidates = filtered[filtered["RepeatBookingImpact"].isin(["Negative", "Mixed", "Positive"])].copy()
+    else:
+        candidates = filtered.iloc[0:0].copy()
     if not candidates.empty:
         st.markdown("**Reviews with a non-neutral/unclear booking-impact label**")
-        st.dataframe(
-            candidates[["Theme", "Subtheme", "QualityStatus", "RepeatBookingImpact", "RepeatBookingReason", "NonReturnSignal", "Alternative", "ReviewText"]],
-            use_container_width=True,
-            hide_index=True,
-        )
+        candidate_cols = [c for c in ["Theme", "Subtheme", "QualityStatus", "RepeatBookingImpact", "RepeatBookingReason", "NonReturnSignal", "Alternative", "ReviewText"] if c in candidates.columns]
+        if candidate_cols:
+            st.dataframe(
+                candidates[candidate_cols],
+                use_container_width=True,
+                hide_index=True,
+            )
     st.markdown("**Field coverage (filtered reviews)**")
     coverage = []
     for column, label in [
@@ -1375,11 +1395,13 @@ with tab_quality:
     provenance_counts["Share"] = (
         provenance_counts["Records"] / max(len(provenance_view), 1) * 100
     ).round(1).astype(str) + "%"
-    st.dataframe(
-        provenance_counts[["AnalysisMethod", "AnalysisModel", "Records", "Share"]],
-        use_container_width=True,
-        hide_index=True,
-    )
+    provenance_display_cols = [c for c in ["AnalysisMethod", "AnalysisModel", "Records", "Share"] if c in provenance_counts.columns]
+    if provenance_display_cols:
+        st.dataframe(
+            provenance_counts[provenance_display_cols],
+            use_container_width=True,
+            hide_index=True,
+        )
 
     st.info(
         f"The {secondary_count:,} secondary-reviewed records are a subset of the {initial_llm_total:,} originally "
