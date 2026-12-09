@@ -102,6 +102,12 @@ def normalise_evidence(frame: pd.DataFrame) -> pd.DataFrame:
     for column in derived_columns:
         if column not in ev.columns:
             ev[column] = pd.NA if column.endswith(("Num", "Derived")) else ""
+    # Provenance is dashboard-only and absent from Google Sheets. Ensure these
+    # columns always exist (as null, not empty string) so downstream merge logic
+    # and rendering never hit a KeyError, even on older deployed code paths.
+    for column in ("AnalysisModel", "AnalysisMethod"):
+        if column not in ev.columns:
+            ev[column] = pd.NA
     return ev
 
 
