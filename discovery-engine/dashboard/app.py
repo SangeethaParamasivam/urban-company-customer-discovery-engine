@@ -902,16 +902,15 @@ if st.session_state.use_live:
         data_bundle = local_bundle
 
 if st.session_state.live_success_message:
-    # Render as an inline-styled card (not relying on Streamlit alert CSS) so
+    # Single inline-styled success card (no separate st.success duplicate), so
     # the refresh-success timestamp stays visible in deployed environments.
     st.sidebar.markdown(
-        f"<div style='background:#e4f2e8;border:1px solid #9bbfa8;"
-        f"border-radius:10px;padding:.6rem .8rem;margin:.4rem 0;"
-        f"color:#0b1f2a;font-weight:500;opacity:1;'>"
-        f"{st.session_state.live_success_message}</div>",
+        f"<div style='background:#E4F2E8;background:#e4f2e8;border:1px solid #9bbfa8;"
+        f"border-radius:10px;padding:.6rem .8rem;margin:.4rem 0;opacity:1;'>"
+        f"<span style='color:#0B1F2A;color:#0b1f2a;font-weight:500;opacity:1;'>"
+        f"{st.session_state.live_success_message}</span></div>",
         unsafe_allow_html=True,
     )
-    st.sidebar.success(st.session_state.live_success_message)
 
 if st.session_state.live_error:
     st.sidebar.error(st.session_state.live_error)
