@@ -671,3 +671,80 @@ class DashboardRuntimeRegressionTests(unittest.TestCase):
         frame = self.pd.DataFrame([{"Theme": "x"}])
         result = self.app.artifact_scan(frame)
         self.assertEqual(result, (0, 0, 0))
+
+    def test_normalise_evidence_adds_provenance_columns(self):
+        frame = self.pd.DataFrame([{"ReviewID": "r1", "ReviewText": "hello", "Theme": "x"}])
+        ev = self.app.normalise_evidence(frame)
+        self.assertIn("AnalysisModel", ev.columns)
+        self.assertIn("AnalysisMethod", ev.columns)
+        # Must be null (not empty string) so downstream fillna/merge logic works.
+        self.assertTrue(self.pd.isna(ev["AnalysisModel"].iloc[0]))
+        self.assertTrue(self.pd.isna(ev["AnalysisMethod"].iloc[0]))
+
+    def test_provenance_rendering_no_crash_local(self):
+        # Full dashboard render in local CSV mode (exercises provenance section).
+        from streamlit.testing.v1 import AppTest
+        at = AppTest.from_file(str(self.app.__file__.replace("\\", "/")), default_timeout=180)
+        at.run()
+        self.assertEqual(len(at.exception), 0, [str(e) for e in at.exception])
+
+    def test_provenance_rendering_mocked_sheets(self):
+        import textwrap
+        from pathlib import Path
+        from streamlit.testing.v1 import AppTest
+        dashboard_dir = Path(self.app.__file__).resolve().parent
+        wrapper = dashboard_dir / "_app_test_sheets_mock.py"
+        wrapper_content = textwrap.dedent(r'''
+            import sys
+            from pathlib import Path
+            D = Path(__file__).resolve().parent
+            if str(D) not in sys.path:
+                sys.path.insert(0, str(D))
+            import pandas as pd
+            import enrichment
+
+            def _build_bundle():
+                base = pd.read_csv(str(D / "data" / "public" / "evidence_log.csv"), dtype=str, keep_default_na=False).head(55)
+                ev = base.copy()
+                for c in ("AnalysisModel", "AnalysisMethod"):
+                    if c in ev.columns:
+                        ev = ev.drop(columns=[c])
+                import app as _am
+                ev = _am.normalise_evidence(ev)
+                for c in ("AnalysisModel", "AnalysisMethod"):
+                    if c in ev.columns:
+                        ev = ev.drop(columns=[c])
+                agg = enrichment.aggregate_valid(ev)
+                metrics = enrichment.build_metrics(ev, agg, {})
+                bias = enrichment.build_bias(ev, metrics)
+                sources = enrichment.build_sources(ev)
+                return _am.DataBundle(
+                    evidence=ev, aggregate=agg, bias=bias, metrics=metrics, sources=sources,
+                    legacy_bias=pd.DataFrame(), source="Google Sheets (read-only)",
+                    fetched_at=__import__("datetime").datetime.now().astimezone(),
+                    sheet_row_counts={"Evidence_Log": len(ev), "Analysis_Results": 27, "Bias_Analysis": 9},
+                )
+
+            def _mock_local():
+                return _build_bundle()
+
+            def _mock_google():
+                return _build_bundle()
+
+            ns = {"__name__": "__main__", "__file__": str(D / "app.py")}
+            ns["load_local_data"] = _mock_local
+            ns["load_google_data"] = _mock_google
+            code = open(str(D / "app.py"), encoding="utf-8").read()
+            exec(compile(code, str(D / "app.py"), "exec"), ns)
+        ''')
+        wrapper.write_text(wrapper_content, encoding="utf-8")
+        try:
+            at = AppTest.from_file(str(wrapper), default_timeout=240)
+            at.run()
+            self.assertEqual(len(at.exception), 0, [str(e) for e in at.exception])
+        finally:
+            try:
+                wrapper.unlink()
+            except OSError:
+                pass
+
