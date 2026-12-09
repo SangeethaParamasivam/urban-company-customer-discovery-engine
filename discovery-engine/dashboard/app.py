@@ -88,7 +88,21 @@ st.set_page_config(page_title="Urban Company | Discovery Engine", page_icon="ðŸ”
 
 
 def normalise_evidence(frame: pd.DataFrame) -> pd.DataFrame:
-    return enrichment.enrich_evidence(frame)
+    ev = enrichment.enrich_evidence(frame)
+    # Defensive: ensure derived columns exist even if enrichment was partial or
+    # the source frame was incomplete (e.g. a partially populated live sheet).
+    # These are never fabricated; missing values stay null/empty.
+    derived_columns = [
+        "Segment", "Eligible", "QuoteStatus", "QuoteVerified", "TaxonomyCorrected",
+        "QualityStatus", "RepeatImpactDerived", "RepeatReasonDerived",
+        "NonReturnSignalDerived", "ReturnBehaviourDerived", "SeverityDerived",
+        "OpportunityDerived", "LanguageBucket", "DateParsed", "RatingNum",
+        "OpportunityNum", "SeverityNum",
+    ]
+    for column in derived_columns:
+        if column not in ev.columns:
+            ev[column] = pd.NA if column.endswith(("Num", "Derived")) else ""
+    return ev
 
 
 def normalise_aggregate(frame: pd.DataFrame) -> pd.DataFrame:
@@ -920,7 +934,10 @@ all_sentiments = sorted([x for x in quality_filtered["Sentiment"].dropna().uniqu
 themes = st.sidebar.multiselect("Theme", all_themes, default=[])
 sources = st.sidebar.multiselect("Source", all_sources, default=[])
 sentiments = st.sidebar.multiselect("Sentiment", all_sentiments, default=[])
-ratings = sorted([int(x) for x in quality_filtered["RatingNum"].dropna().unique()])
+try:
+    ratings = sorted([int(x) for x in quality_filtered["RatingNum"].dropna().unique()])
+except (TypeError, ValueError):
+    ratings = []
 selected_ratings = st.sidebar.multiselect("Store rating", ratings, default=[])
 search_text = st.sidebar.text_input("Search original review text", placeholder="e.g. refund, price, technicianâ€¦")
 
@@ -1218,7 +1235,10 @@ with tab_evidence:
         "The raw ReviewText is the evidence. Quote text is not rewritten here."
     )
     max_rows = st.slider("Reviews to display", min_value=5, max_value=50, value=15, step=5)
-    display = filtered.sort_values("DateParsed", ascending=False, na_position="last").head(max_rows)
+    if "DateParsed" in filtered.columns:
+        display = filtered.sort_values("DateParsed", ascending=False, na_position="last").head(max_rows)
+    else:
+        display = filtered.head(max_rows)
     st.caption(f"Showing {len(display)} of {len(filtered)} matching records.")
     if display.empty:
         st.info("No reviews match the current filters.")
@@ -1261,7 +1281,11 @@ with tab_evidence:
             st.write(f"Unmet need: {row.get('UnmetNeed', 'Not mentioned')}")
             st.write(f"Severity (deterministic): {row.get('SeverityDerived', '')} of 4")
             opportunity_value = row.get("OpportunityDerived")
-            opportunity_label = "Not scored" if pd.isna(opportunity_value) else str(opportunity_value)
+            try:
+                opportunity_missing = pd.isna(opportunity_value)
+            except (TypeError, ValueError):
+                opportunity_missing = opportunity_value is None
+            opportunity_label = "Not scored" if opportunity_missing else str(opportunity_value)
             st.write(f"Opportunity score: {opportunity_label}")
             legacy_rows = [
                 {

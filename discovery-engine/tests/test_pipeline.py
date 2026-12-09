@@ -551,3 +551,79 @@ class SubscriptionRenewalGroundingTests(unittest.TestCase):
         unrelated = "I booked a refrigerator repair and the problem still was not fixed after the technician visited."
         self.assertEqual(rules.ground_check("Subscription renewal pricing", unrelated)[1], "rejected")
         self.assertEqual(rules.ground_check("Subscribed customer faced renewal price rise", unrelated)[1], "rejected")
+
+
+class LiveRuntimeRegressionTests(unittest.TestCase):
+    """Regression tests for the live Google Sheets dashboard runtime failure."""
+
+    def _minimal_row(self, **overrides):
+        row = {
+            "ReviewID": "live-1",
+            "ReviewText": "The cleaning was great and I will book again.",
+            "Source": "Google Play Store",
+            "Date": "2025-01-01",
+            "ReviewURL": "",
+            "Rating": "5",
+            "Theme": "Service Experience",
+            "Subtheme": "Other",
+            "Sentiment": "Positive",
+            "CustomerNeed": "Not mentioned",
+            "Expectation": "Not mentioned",
+            "Trigger": "Not mentioned",
+            "PainPoint": "Not mentioned",
+            "Experience": "Not mentioned",
+            "RepeatBookingImpact": "Not mentioned",
+            "RepeatBookingReason": "Not mentioned",
+            "NonReturnSignal": "Not mentioned",
+            "ReturnBehaviour": "Not mentioned",
+            "Alternative": "Not mentioned",
+            "UnmetNeed": "Not mentioned",
+            "SegmentContext": "Not mentioned",
+            "OpportunityScore": "",
+            "EvidenceQuote": "The cleaning was great",
+            "Confidence": "High",
+            "HumanReviewFlag": "",
+        }
+        row.update(overrides)
+        return row
+
+    def test_missing_optional_human_review_flag_does_not_crash(self):
+        row = self._minimal_row()
+        del row["HumanReviewFlag"]
+        frame = pd.DataFrame([row])
+        # ensure all evidence columns present except the deleted one
+        for col in enrichment.EVIDENCE_COLUMNS:
+            if col not in frame.columns:
+                frame[col] = ""
+        enriched = enrichment.enrich_evidence(frame)
+        self.assertIn("QualityStatus", enriched.columns)
+        self.assertEqual(len(enriched), 1)
+
+    def test_missing_opportunity_score_column_is_handled(self):
+        row = self._minimal_row()
+        del row["OpportunityScore"]
+        frame = pd.DataFrame([row])
+        for col in enrichment.EVIDENCE_COLUMNS:
+            if col not in frame.columns:
+                frame[col] = ""
+        enriched = enrichment.enrich_evidence(frame)
+        self.assertIn("OpportunityDerived", enriched.columns)
+        self.assertTrue(pd.isna(enriched.loc[0, "OpportunityDerived"]))
+
+    def test_opportunity_score_display_label_is_not_scored(self):
+        row = self._minimal_row()
+        frame = pd.DataFrame([row])
+        enriched = enrichment.enrich_evidence(frame)
+        value = enriched.loc[0, "OpportunityDerived"] if "OpportunityDerived" in enriched.columns else None
+        try:
+            missing = pd.isna(value)
+        except (TypeError, ValueError):
+            missing = value is None
+        label = "Not scored" if missing else str(value)
+        self.assertEqual(label, "Not scored")
+
+    def test_enrichment_preserves_review_text_for_live_data(self):
+        row = self._minimal_row()
+        frame = pd.DataFrame([row])
+        enriched = enrichment.enrich_evidence(frame)
+        self.assertEqual(enriched.loc[0, "ReviewText"], row["ReviewText"])
