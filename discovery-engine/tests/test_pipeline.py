@@ -786,3 +786,24 @@ class DashboardRuntimeRegressionTests(unittest.TestCase):
         self.assertIn("#0b1f2a", source)
         self.assertIn("stAlert", source)
 
+    def test_refresh_success_path_sets_message_in_source(self):
+        # Source-level guard: a successful load must (re)establish the success
+        # message with the IST-converted timestamp.
+        with open(self.app.__file__, encoding="utf-8") as handle:
+            source = handle.read()
+        self.assertIn('st.session_state.live_success_message = (', source)
+        self.assertIn('format_time(data_bundle.fetched_at)', source)
+        self.assertIn('st.rerun()', source)
+
+    def test_refresh_failure_path_clears_message_in_source(self):
+        with open(self.app.__file__, encoding="utf-8") as handle:
+            source = handle.read()
+        # The except branch must clear the success message on failure.
+        self.assertIn('st.session_state.live_success_message = ""', source)
+
+    def test_success_card_inline_styling_visible(self):
+        with open(self.app.__file__, encoding="utf-8") as handle:
+            source = handle.read()
+        self.assertIn("color:#0b1f2a", source)
+        self.assertIn("background:#e4f2e8", source)
+

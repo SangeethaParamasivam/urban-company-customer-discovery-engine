@@ -862,6 +862,8 @@ if st.sidebar.button(
     st.session_state.live_error = ""
     st.session_state.live_error_detail = ""
     st.session_state.live_just_refreshed = True
+    st.session_state.live_success_message = ""
+    st.rerun()
 
 if st.session_state.use_live and st.sidebar.button(
     "Use local CSV fallback",
@@ -872,6 +874,7 @@ if st.session_state.use_live and st.sidebar.button(
     st.session_state.live_error_detail = ""
     st.session_state.live_just_refreshed = False
     st.session_state.live_success_message = ""
+    st.rerun()
 
 st.sidebar.caption(config_message)
 st.sidebar.caption("Read-only access. The spreadsheet must be shared with the service-account email as Viewer.")
@@ -883,11 +886,13 @@ if st.session_state.use_live:
         st.session_state.last_success = data_bundle.fetched_at
         st.session_state.live_error = ""
         st.session_state.live_error_detail = ""
-        if st.session_state.live_just_refreshed:
-            st.session_state.live_success_message = (
-                f"Live refresh successful: {format_time(data_bundle.fetched_at)}"
-            )
-            st.session_state.live_just_refreshed = False
+        # Always (re)establish the success message on a successful load so the
+        # refresh-success card stays visible across reruns, even if the
+        # live_just_refreshed flag was lost. Failed refreshes clear it below.
+        st.session_state.live_success_message = (
+            f"Live refresh successful: {format_time(data_bundle.fetched_at)}"
+        )
+        st.session_state.live_just_refreshed = False
     except Exception as exc:
         st.session_state.use_live = False
         st.session_state.live_error = friendly_google_error(exc)
@@ -897,6 +902,15 @@ if st.session_state.use_live:
         data_bundle = local_bundle
 
 if st.session_state.live_success_message:
+    # Render as an inline-styled card (not relying on Streamlit alert CSS) so
+    # the refresh-success timestamp stays visible in deployed environments.
+    st.sidebar.markdown(
+        f"<div style='background:#e4f2e8;border:1px solid #9bbfa8;"
+        f"border-radius:10px;padding:.6rem .8rem;margin:.4rem 0;"
+        f"color:#0b1f2a;font-weight:500;opacity:1;'>"
+        f"{st.session_state.live_success_message}</div>",
+        unsafe_allow_html=True,
+    )
     st.sidebar.success(st.session_state.live_success_message)
 
 if st.session_state.live_error:
