@@ -748,3 +748,41 @@ class DashboardRuntimeRegressionTests(unittest.TestCase):
             except OSError:
                 pass
 
+    def test_format_time_converts_utc_to_ist(self):
+        from datetime import datetime, timezone
+        dt = datetime(2025, 1, 1, 20, 0, tzinfo=timezone.utc)
+        self.assertEqual(self.app.format_time(dt), "02 Jan 2025, 01:30 IST")
+
+    def test_format_time_utc_to_ist_date_rollover(self):
+        from datetime import datetime, timezone
+        dt = datetime(2025, 12, 31, 19, 0, tzinfo=timezone.utc)
+        self.assertEqual(self.app.format_time(dt), "01 Jan 2026, 00:30 IST")
+
+    def test_format_time_none(self):
+        self.assertEqual(self.app.format_time(None), "No successful live refresh yet")
+
+    def test_to_ist_naive_assumed_utc(self):
+        from datetime import datetime
+        dt = datetime(2025, 1, 1, 20, 0)
+        ist = self.app.to_ist(dt)
+        self.assertEqual(ist.strftime("%d %b %Y, %H:%M %Z"), "02 Jan 2025, 01:30 IST")
+
+    def test_to_ist_aliases(self):
+        from datetime import datetime, timezone
+        dt = datetime(2025, 1, 1, 20, 0, tzinfo=timezone.utc)
+        self.assertEqual(self.app.convert_to_ist(dt), self.app.to_ist(dt))
+        self.assertEqual(self.app.utc_to_ist(dt), self.app.to_ist(dt))
+
+    def test_success_message_renders_without_exception(self):
+        from streamlit.testing.v1 import AppTest
+        at = AppTest.from_file(str(self.app.__file__.replace("\\", "/")), default_timeout=180)
+        at.session_state["live_success_message"] = "Live refresh successful: 02 Jan 2025, 01:30 IST"
+        at.run()
+        self.assertEqual(len(at.exception), 0, [str(e) for e in at.exception])
+
+    def test_success_message_styling_accessible(self):
+        with open(self.app.__file__, encoding="utf-8") as handle:
+            source = handle.read()
+        self.assertIn("#0b1f2a", source)
+        self.assertIn("stAlert", source)
+

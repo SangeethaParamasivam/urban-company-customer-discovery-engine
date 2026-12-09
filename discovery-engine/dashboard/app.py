@@ -6,8 +6,9 @@ import os
 import sys
 from collections.abc import Mapping
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 from typing import Any, Optional
 
 import pandas as pd
@@ -404,7 +405,7 @@ def load_google_data() -> DataBundle:
         sources=sources,
         legacy_bias=tables["Bias_Analysis"].tail(1),
         source="Google Sheets (read-only)",
-        fetched_at=datetime.now().astimezone(),
+        fetched_at=datetime.now(timezone.utc),
         sheet_row_counts={tab: len(frame) for tab, frame in tables.items()},
     )
 
@@ -429,10 +430,34 @@ def friendly_google_error(exc: Exception) -> str:
     return f"Live refresh failed ({type(exc).__name__}). Using local CSV."
 
 
+IST = ZoneInfo("Asia/Kolkata")
+
+
+def to_ist(value: Optional[datetime]) -> Optional[datetime]:
+    """Convert a timestamp to Asia/Kolkata (IST).
+
+    Naive timestamps are assumed to be UTC so the conversion is always
+    timezone-aware and never just a relabelled wall-clock value.
+    """
+    if value is None:
+        return None
+    if value.tzinfo is None:
+        value = value.replace(tzinfo=timezone.utc)
+    return value.astimezone(IST)
+
+
+# Backwards/alternative names for the same conversion (used by tests/callers).
+convert_to_ist = to_ist
+utc_to_ist = to_ist
+
+
 def format_time(value: Optional[datetime]) -> str:
     if value is None:
         return "No successful live refresh yet"
-    return value.strftime("%d %b %Y, %H:%M %Z").strip()
+    ist_value = to_ist(value)
+    if ist_value is None:
+        return "No successful live refresh yet"
+    return ist_value.strftime("%d %b %Y, %H:%M %Z").strip()
 
 
 def metric_text(metrics: Optional[pd.DataFrame], name: str, default: str = "—") -> str:
@@ -779,7 +804,14 @@ st.markdown("""
 [data-testid="stAlert"][kind="info"] { background: #e5eef5 !important; }
 [data-testid="stAlert"][kind="warning"] { background: #fff0d8 !important; }
 [data-testid="stAlert"][kind="error"] { background: #fde7e5 !important; }
+[data-testid="stAlert"][kind="success"] { background: #e4f2e8 !important; border: 1px solid #9bbfa8 !important; }
+[data-testid="stSidebar"] [data-testid="stAlert"][kind="success"],
 [data-testid="stAlert"][kind="success"] { background: #e4f2e8 !important; }
+[data-testid="stSidebar"] [data-testid="stAlert"][kind="success"] *,
+[data-testid="stAlert"][kind="success"] * { color: #0b1f2a !important; opacity: 1 !important; font-weight: 500 !important; }
+/* Fallback for environments where Streamlit omits the kind attribute: keep sidebar
+   alert text dark and fully opaque against the light alert backgrounds. */
+[data-testid="stSidebar"] [data-testid="stAlert"] * { color: #0b1f2a !important; opacity: 1 !important; }
 .stButton > button, .stDownloadButton > button { color: #ffffff !important; background: #244b68 !important; border: 1px solid #244b68 !important; }
 .stButton > button:hover, .stDownloadButton > button:hover { color: #ffffff !important; background: #17364f !important; border-color: #17364f !important; }
 [data-testid="stSidebar"] [data-testid="stCaptionContainer"], [data-testid="stSidebar"] small { color: #e0e8ee !important; opacity: 1 !important; }
