@@ -820,6 +820,8 @@ st.markdown("""
 [data-testid="stMetricLabel"] p, [data-testid="stMetricValue"] { color: #172a3a !important; }
 *:focus-visible { outline: 2px solid #d97742 !important; outline-offset: 2px !important; }
 .stMarkdown, .stMarkdown p, .stMarkdown li, [data-testid="stCaptionContainer"] { color: #263b4c; }
+/* Keep refresh-success card text dark even though Streamlit strips inline color. */
+.uc-success-card, .uc-success-card span, .uc-success-text { color:#0b1f2a !important; opacity:1 !important; }
 /* Streamlit tab labels: dark slate when idle, coral accent when selected. */
 .stTabs [data-baseweb="tab-list"] { gap: .3rem; border-bottom: 1px solid #e3e0d8; }
 .stTabs [data-baseweb="tab"] { color: #33475b !important; padding: .55rem .85rem; }
@@ -905,9 +907,9 @@ if st.session_state.live_success_message:
     # Single inline-styled success card (no separate st.success duplicate), so
     # the refresh-success timestamp stays visible in deployed environments.
     st.sidebar.markdown(
-        f"<div style='background:#E4F2E8;background:#e4f2e8;border:1px solid #9bbfa8;"
+        f"<div class='uc-success-card' style='background:#E4F2E8;background:#e4f2e8;border:1px solid #9bbfa8;"
         f"border-radius:10px;padding:.6rem .8rem;margin:.4rem 0;opacity:1;'>"
-        f"<span style='color:#0B1F2A !important;color:#0b1f2a !important;font-weight:500;opacity:1 !important;'>"
+        f"<span class='uc-success-text' style='color:#0B1F2A !important;color:#0b1f2a !important;font-weight:500;opacity:1 !important;'>"
         f"{st.session_state.live_success_message}</span></div>",
         unsafe_allow_html=True,
     )
