@@ -907,7 +907,7 @@ if st.session_state.live_success_message:
     st.sidebar.markdown(
         f"<div style='background:#E4F2E8;background:#e4f2e8;border:1px solid #9bbfa8;"
         f"border-radius:10px;padding:.6rem .8rem;margin:.4rem 0;opacity:1;'>"
-        f"<span style='color:#0B1F2A;color:#0b1f2a;font-weight:500;opacity:1;'>"
+        f"<span style='color:#0B1F2A !important;color:#0b1f2a !important;font-weight:500;opacity:1 !important;'>"
         f"{st.session_state.live_success_message}</span></div>",
         unsafe_allow_html=True,
     )
