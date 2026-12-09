@@ -627,3 +627,47 @@ class LiveRuntimeRegressionTests(unittest.TestCase):
         frame = pd.DataFrame([row])
         enriched = enrichment.enrich_evidence(frame)
         self.assertEqual(enriched.loc[0, "ReviewText"], row["ReviewText"])
+
+
+class DashboardRuntimeRegressionTests(unittest.TestCase):
+    """Regression tests for direct DataFrame/Series column access in the dashboard."""
+
+    @classmethod
+    def setUpClass(cls):
+        import sys
+        from pathlib import Path
+        dashboard_dir = str(Path(__file__).resolve().parents[1] / "dashboard")
+        if dashboard_dir not in sys.path:
+            sys.path.insert(0, dashboard_dir)
+        import app as dashboard_app  # noqa: E402
+        cls.app = dashboard_app
+        import pandas as pd
+        cls.pd = pd
+
+    def test_quote_verification_scan_missing_columns(self):
+        frame = self.pd.DataFrame([{"ReviewText": "hello"}])
+        self.assertEqual(self.app.quote_verification_scan(frame), (0, 0, 1))
+
+    def test_quote_verification_scan_empty(self):
+        frame = self.pd.DataFrame(columns=["EvidenceQuote", "ReviewText"])
+        self.assertEqual(self.app.quote_verification_scan(frame), (0, 0, 0))
+
+    def test_sentiment_counts_missing_column(self):
+        frame = self.pd.DataFrame([{"Theme": "x"}])
+        self.assertEqual(self.app.sentiment_counts(frame), (0, 0, 0))
+
+    def test_completeness_scan_missing_columns(self):
+        frame = self.pd.DataFrame([{"Theme": "x"}])
+        report = self.app.completeness_scan(frame, self.pd.DataFrame())
+        self.assertIsInstance(report, dict)
+
+    def test_build_funnel_missing_columns(self):
+        frame = self.pd.DataFrame([{"Theme": "x"}])
+        metrics = self.pd.DataFrame(columns=["metric", "value"])
+        funnel = self.app.build_funnel(metrics, frame)
+        self.assertFalse(funnel.empty is None)
+
+    def test_artifact_scan_missing_columns(self):
+        frame = self.pd.DataFrame([{"Theme": "x"}])
+        result = self.app.artifact_scan(frame)
+        self.assertEqual(result, (0, 0, 0))
