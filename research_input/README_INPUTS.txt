@@ -29,3 +29,19 @@ PACKAGING VALIDATION
 - Source project ZIP integrity checked.
 - Review CSV: 1,480 rows; expected 7 columns; 1,480 non-empty unique Review IDs.
 - Screening workbook tabs checked: Evidence_Log, Analysis_Results, Bias_Analysis.
+
+WORKFLOW OUTPUT, GOOGLE SHEETS AND DASHBOARD DATA
+- The n8n workflow processes research inputs and writes its outputs to the configured Google Sheets document.
+- This Google Sheet is the workflow's working output.
+- The Excel workbook (UrbanCompany_1480_GoogleSheets_Format_SCREENING_EXPORT.xlsx) is a saved export/reference of workflow results.
+- The dashboard uses the prepared dataset committed in its configured public data folder (discovery-engine/dashboard/data/public).
+- The dashboard does not automatically load an evaluator's personal Excel file or Google Sheets.
+- Evaluators should use the project's bundled dataset when exploring the dashboard.
+
+Workflow research inputs and packaging notes:
+https://github.com/SangeethaParamasivam/urban-company-customer-discovery-engine/blob/v1-final/research_input/README_INPUTS.txt
+
+Google Sheets output from the n8n workflow:
+https://docs.google.com/spreadsheets/d/1azR57gJ_zqfgTLjOerVBDwvM_DdFanvltB5T-uFpgbM/edit?gid=1847250408#gid=1847250408
+
+Note for evaluators: The dashboard demonstrates the prepared research dataset included in this repository. It is not connected to your personal Google Sheets or local Excel files. The linked Google Sheet shows the workflow output, while the dashboard uses its separately bundled dataset. Please use these project-provided resources to evaluate the workflow and dashboard.
