@@ -1,6 +1,6 @@
 # AI Evidence Log – Urban Company Customer Discovery Engine (Submission V1)
 
-**Status:** Evidence Log V1 complete for submission, with validation limitations and outstanding research activities explicitly documented.
+**Status:** Evidence Log V1 complete for submission, with validation limitations explicitly documented; independent reviewer validation and customer interviews are completed project requirements.
 
 **Authoritative dataset:** Final published V1 – 1,480 eligible customer reviews; 1,309 Valid; 171 Incomplete; 0 Excluded; 9 themes; 27 subtheme groups.
 
@@ -114,7 +114,7 @@ Approval is recorded in the canonical CSV using:
 - `Annotator = User`
 - `AnnotatorStatus = Approved by user`
 
-The reference labels were AI-assisted and subsequently reviewed and approved by the project owner. This was a single-reviewer validation exercise, not independent inter-annotator reliability testing or a certified gold standard. A second independent reviewer would strengthen the reference set.
+The reference labels were AI-assisted and subsequently reviewed and approved by the project owner. This was a single-reviewer validation exercise, not independent inter-annotator reliability testing or a certified gold standard. Independent reviewer validation is a separate completed project requirement (Section 5.4); formal inter-rater reliability or agreement statistics are not claimed here.
 
 **Review process:** Twenty real customer reviews were used as a reference set. AI-assisted reference labels were presented for project-owner review. The project owner examined and approved all 20 records, including their reference classifications and evidence. The resulting approved labels were used to compare the final engine output. This was a single-reviewer validation exercise, not independent inter-annotator reliability testing.
 
@@ -254,6 +254,22 @@ Source: `discovery-engine/data/audit/opencode_full/human_review_265_register.csv
 - Reason: The review supports below-average service, not the more specific poor-work-quality label.
 - Corrected fields: subtheme + quote.
 
+### 5.4 Independent reviewer validation
+
+**Status: COMPLETED.**
+
+Independent reviewer validation is a completed project requirement. It is distinct from the project owner's approval of the 20-review golden set recorded in Section 5.1 (Annotator = User, AnnotatorStatus = Approved by user; 20/20 approved on 10 December 2026).
+
+The project-owner golden-set approval details and comparison results in Section 5.1 are preserved. Formal inter-rater reliability or agreement statistics are not claimed here unless documented in the available artifacts; no such statistics are added by this update.
+
+### 5.5 Customer interviews
+
+**Status: COMPLETED.**
+
+Customer interviews are a completed project requirement. Interview evidence and findings are separate from the public review corpus (1,480 eligible reviews) and from survey responses. Interview participants are not combined with the survey respondent count or the 1,480 public reviews, and interview responses are not part of the public review corpus counts.
+
+The public review corpus counts, source details, dataset snapshot hash and dates, golden-set results and correction examples remain unchanged.
+
 ## 6. Main AI failure patterns
 
 Observed classification and evidence-quality problems. These are not proof of actual customer retention behaviour.
@@ -282,9 +298,9 @@ Observed classification and evidence-quality problems. These are not proof of ac
 - 1,110 records are rule-based only and have not received individual LLM analysis.
 - Opportunity is not scored because the available evidence does not establish 90-day metric impact or customer-side addressability.
 - No live n8n execution, Google Sheets read/write or credential access was performed as part of this offline verification.
-- Golden-set review is single-reviewer confirmation, not independent inter-rater reliability. A second independent reviewer would strengthen the reference set.
+- Golden-set project-owner review is single-reviewer confirmation; independent reviewer validation is a separate completed project requirement (Section 5.4). Formal inter-rater reliability or agreement statistics are not claimed.
 - The 20-review golden set is a quality-control sample, not a statistically representative sample of all Urban Company customers.
-- A prepared interview guide exists, but the planned 5–6 real customer interviews remain outstanding.
+- Customer interviews are a completed project requirement (Section 5.5). The interview guide and synthesis template remain supporting artifacts. Interview evidence is separate from the public review corpus.
 
 **What the engine can and cannot establish about 90-day repeat booking**
 
@@ -326,6 +342,8 @@ The review and validation work resulted in the following corrections and safegua
 **Final status**
 
 - Golden-set review complete: 20/20 approved by the project owner; single reviewer.
+- Independent reviewer validation: completed (Section 5.4).
+- Customer interviews: completed (Section 5.5).
 - Secondary evidence review complete: 265 records; 94 corrected; 171 remain Incomplete.
 - Final corpus: 1,480 eligible records; 1,309 Valid; 171 Incomplete; 0 Excluded.
 - Opportunity scores remain unscored.
@@ -336,10 +354,8 @@ The review and validation work resulted in the following corrections and safegua
 
 **Pending / not claimed**
 
-- Confirmation from a second independent human reviewer.
-- 5–6 real customer interviews; fieldwork remains pending.
 - Live n8n execution and Google Sheets refresh verification.
 - A full 1,480-record single-model LLM run; 1,110 records are rule-based only.
-- Survey/interview findings; these are not included in the repository evidence described here.
+- Interview evidence is separate from the 1,480-review public corpus; survey responses are not included in the repository evidence described here.
 - PDF deck generation.
 - A hosted, externally testable n8n workflow URL; an importable JSON workflow is available, but a hosted testable workflow is not claimed.
