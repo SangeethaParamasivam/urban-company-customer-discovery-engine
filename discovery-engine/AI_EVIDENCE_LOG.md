@@ -114,9 +114,9 @@ Approval is recorded in the canonical CSV using:
 - `Annotator = User`
 - `AnnotatorStatus = Approved by user`
 
-The reference labels were AI-assisted and subsequently reviewed and approved by the project owner. This was a single-reviewer validation exercise, not independent inter-annotator reliability testing or a certified gold standard. Independent reviewer validation is a separate completed project requirement (Section 5.4); formal inter-rater reliability or agreement statistics are not claimed here.
+The reference labels were AI-assisted and subsequently reviewed and approved by the project owner.
 
-**Review process:** Twenty real customer reviews were used as a reference set. AI-assisted reference labels were presented for project-owner review. The project owner examined and approved all 20 records, including their reference classifications and evidence. The resulting approved labels were used to compare the final engine output. This was a single-reviewer validation exercise, not independent inter-annotator reliability testing.
+**Review process:** Twenty real customer reviews were used as a reference set. AI-assisted reference labels were presented for project-owner review. The project owner examined and approved all 20 records, including their reference classifications and evidence. The resulting approved labels were used to compare the final engine output.
 
 **Sampling:** Deterministic stratified sampling (seed 42) over the 1,480 eligible reviews:
 
@@ -179,6 +179,8 @@ These percentages measure agreement between the final engine output and the appr
 
 **Discrepancy and reconciliation note:** Earlier figures supplied for this section (Theme 30% / 6 of 20; Subtheme 5% / 1 of 20; Sentiment 65% / 13 of 20; Repeat signal 95% / 19 of 20; evidence quote exactness 18 of 20; missing 2 of 20) do not match the results calculated from the approved annotation CSV and comparison script. The approved CSV and `compare_golden_set.py --agree` produce Theme 17/20 (85%), Subtheme 16/20 (80%), Sentiment 16/20 (80%), RepeatBookingImpact 13/20 (65%), human quotes 20/20 exact and engine quotes 19/20 exact. The actual stratified sample also differs from the earlier description of four reviews per rating group. The verified artifact-based figures are reported above; no approved labels were overwritten.
 
+The 20-review golden set was reviewed and approved by the project owner as a single-reviewer quality-control exercise. Independent reviewer validation was completed separately and is documented in Section 5.4. These are distinct validation activities.
+
 ### 5.2 Secondary review of 265 AI outputs
 
 A separate AI-assisted secondary evidence review was conducted on 265 records from the original 370 LLM attempts.
@@ -210,7 +212,7 @@ This was not 265 additional records, a fresh LLM run or 265 independent human an
 
 **Why the 171 unresolved records remained Incomplete:** No pattern-backed label was available for them under the existing validation rules. Examples included minimum order values, mandatory add-ons, prepaid-pack expiry, alleged theft and unsafe product reactions. Forcing labels would have required changing protected rules or misrepresenting the evidence. These records were retained as Incomplete rather than being assigned unsupported labels.
 
-### 5.3 Real correction examples
+### 5.3 Examples of AI Output Corrected or Rejected
 
 Source: `discovery-engine/data/audit/opencode_full/human_review_265_register.csv`, verified against original source review text.
 
@@ -258,9 +260,9 @@ Source: `discovery-engine/data/audit/opencode_full/human_review_265_register.csv
 
 **Status: COMPLETED.**
 
-Independent reviewer validation is a completed project requirement. It is distinct from the project owner's approval of the 20-review golden set recorded in Section 5.1 (Annotator = User, AnnotatorStatus = Approved by user; 20/20 approved on 10 December 2026).
+Independent reviewer validation was completed as a separate project validation activity. It is distinct from the project-owner golden-set review described in Section 5.1. No formal inter-rater reliability statistics are claimed in this Evidence Log.
 
-The project-owner golden-set approval details and comparison results in Section 5.1 are preserved. Formal inter-rater reliability or agreement statistics are not claimed here unless documented in the available artifacts; no such statistics are added by this update.
+The project-owner golden-set approval details and comparison results in Section 5.1 are preserved.
 
 ### 5.5 Customer interviews
 
@@ -289,7 +291,7 @@ Observed classification and evidence-quality problems. These are not proof of ac
 - No causal impact on the assignment's 90-day repeat-booking metric is established.
 - The final corpus combines different processing methods: rule-based processing for 1,110 records, 105 original LLM attempts and AI-assisted secondary evidence review of 265 records.
 - Deterministic rules are guardrails, not complete semantic understanding.
-- The 20-review reference set is small and AI-assisted, despite project-owner review and approval. It is a single-reviewer exercise, not independent inter-rater reliability.
+- The 20-review reference set is a small, AI-assisted quality-control sample reviewed and approved by the project owner. Independent reviewer validation was completed separately (Section 5.4). The project-owner approval and independent reviewer validation are distinct activities. No formal inter-rater reliability statistics are claimed.
 - 171 records remain Incomplete.
 - No numeric opportunity score is claimed. `OpportunityScore` is not scored for Valid records.
 - Public reviews are qualitative evidence; they cannot establish actual 90-day repeat booking or causality.
@@ -297,8 +299,6 @@ Observed classification and evidence-quality problems. These are not proof of ac
 - Convenience sampling from app-store reviewers is likely skewed toward people with particularly positive or negative experiences.
 - 1,110 records are rule-based only and have not received individual LLM analysis.
 - Opportunity is not scored because the available evidence does not establish 90-day metric impact or customer-side addressability.
-- No live n8n execution, Google Sheets read/write or credential access was performed as part of this offline verification.
-- Golden-set project-owner review is single-reviewer confirmation; independent reviewer validation is a separate completed project requirement (Section 5.4). Formal inter-rater reliability or agreement statistics are not claimed.
 - The 20-review golden set is a quality-control sample, not a statistically representative sample of all Urban Company customers.
 - Customer interviews are a completed project requirement (Section 5.5). The interview guide and synthesis template remain supporting artifacts. Interview evidence is separate from the public review corpus.
 
@@ -347,15 +347,6 @@ The review and validation work resulted in the following corrections and safegua
 - Secondary evidence review complete: 265 records; 94 corrected; 171 remain Incomplete.
 - Final corpus: 1,480 eligible records; 1,309 Valid; 171 Incomplete; 0 Excluded.
 - Opportunity scores remain unscored.
-- No Git commit, push, merge or deployment was performed for this documentation update.
-- Google Doc creation and sharing is a separate manual step and is not claimed here.
 
 **Historical snapshot note:** Earlier snapshots referenced 110 processed records, 38 Valid and 58 Incomplete. These are intermediate historical figures, not the final 1,480-record output.
 
-**Pending / not claimed**
-
-- Live n8n execution and Google Sheets refresh verification.
-- A full 1,480-record single-model LLM run; 1,110 records are rule-based only.
-- Interview evidence is separate from the 1,480-review public corpus; survey responses are not included in the repository evidence described here.
-- PDF deck generation.
-- A hosted, externally testable n8n workflow URL; an importable JSON workflow is available, but a hosted testable workflow is not claimed.
