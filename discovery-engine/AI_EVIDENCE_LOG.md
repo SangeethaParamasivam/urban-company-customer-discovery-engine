@@ -1,6 +1,8 @@
 # AI Evidence Log – Urban Company Customer Discovery Engine (Submission V1)
 
-**Status:** Evidence Log V1 complete for submission, with validation limitations explicitly documented; independent reviewer validation and customer interviews are completed project requirements.
+Submission V1: AI Quality and Validation Audit Log
+
+**Status:** Evidence Log V1 prepared for submission. Project-owner golden-set review and AI-assisted secondary evidence review are documented. Independent reviewer validation is not substantiated by repository artifacts, and customer interviews remain pending.
 
 **Authoritative dataset:** Final published V1 – 1,480 eligible customer reviews; 1,309 Valid; 171 Incomplete; 0 Excluded; 9 themes; 27 subtheme groups.
 
@@ -22,7 +24,7 @@ No actual 90-day repeat-booking rate, retention outcome or causal impact is clai
 **Headline results:**
 
 - 1,611 raw source records; 1,480 eligible customer reviews; 1,309 Valid; 171 Incomplete; 0 Excluded.
-- 9 themes and 27 Valid theme/subtheme groups; 1,309 Valid mentions.
+- 9 themes and 27 Valid theme/subtheme groups; 1,309 Valid records.
 - Sentiment among Valid records: Positive 797, Negative 419, Mixed 93.
 - Exact evidence quotes: 1,406 (of 1,480); non-exact 0; empty 74.
 - Human review completed: 20/20 golden-set reviews approved by the project owner.
@@ -61,19 +63,20 @@ No actual 90-day repeat-booking rate, retention outcome or causal impact is clai
 
 This is a mixed-method output, not the result of a single full LLM run.
 
-| Method | Records |
-|---|---:|
-| Rule-based processing | 1,110 |
-| DeepSeek V4.1 Flash Free | 72 |
-| Iceman Free | 30 |
-| HY4 Flash Free | 2 |
-| Big Pickle | 1 |
-| AI-assisted secondary evidence review | 265 |
-| **Total** | **1,480** |
+| Method | Records | Percentage |
+|---|---:|---:|
+| Rule-based processing | 1,110 | 75.0% |
+| DeepSeek V4.1 Flash Free | 72 | 4.9% |
+| Iceman Free | 30 | 2.0% |
+| HY4 Flash Free | 2 | 0.1% |
+| Big Pickle | 1 | 0.1% |
+| AI-assisted secondary evidence review | 265 | 17.9% |
+| **Total** | **1,480** | |
 
-- The 265 secondary-reviewed records belong to the original LLM-attempted records (370 original LLM analysis attempts; checkpoint `checkpoint_llm370_backup_2026-12-08.jsonl`). They are not 265 additional fresh LLM analyses.
+Of the 370 records in the original LLM-attempt pool, 265 were subsequently assigned to the AI-assisted secondary-review category in this final processing breakdown. The remaining 105 are represented by the model-specific rows above. These categories account for the original 370 records; the 265 secondary-reviewed records are not additional records or fresh LLM analyses. The original 370 LLM attempts are recorded in checkpoint_llm370_backup_2026-12-08.jsonl.
+
 - 1,110 records were processed through deterministic rule-based classification only; they have not received individual LLM analysis.
-- The original 105 LLM attempts used DeepSeek V4.1 Flash Free, Iceman Free, HY4 Flash Free and Big Pickle.
+- The 105 records represented by the model-specific rows above came from original LLM attempts using DeepSeek V4.1 Flash Free, Iceman Free, HY4 Flash Free and Big Pickle.
 - The 265 records underwent AI-assisted secondary evidence review. This was a review of existing outputs, not a new 265-record LLM run.
 - Deterministic rules handle repeat signals, severity and opportunity, alias normalisation, evidence grounding, language and scope. LLM repeat, severity and opportunity values are ignored where deterministic recomputation applies.
 - Opportunity remains unscored.
@@ -89,11 +92,11 @@ This is a mixed-method output, not the result of a single full LLM run.
 
 - Quality status counts: Valid 1,309; Incomplete 171; Excluded 0.
 - Valid theme/subtheme groups: 27 across 9 themes.
-- Valid mentions: 1,309.
+- Valid records: 1,309.
 - Sentiment among Valid records: Positive 797; Negative 419; Mixed 93.
 - Exact evidence quotes: 1,406; non-exact 0; empty 74.
 - An exact quote must be a continuous substring of the original `ReviewText`.
-- Recognised subthemes require the quote to contain the configured evidence cue; contradictions with explicit negation are caught.
+- Recognised subthemes are checked against configured evidence cues. Some explicit-negation checks are implemented in the processing logic; these safeguards should not be interpreted as comprehensive semantic contradiction detection.
 - Free-form subthemes without a deterministic relevance rule are retained only as Incomplete / human-review records.
 - Theme and sentiment must be in configured allowlists.
 - Aggregates and bias views use Valid records only.
@@ -101,7 +104,7 @@ This is a mixed-method output, not the result of a single full LLM run.
 - `OpportunityScore`: Not scored for all 1,309 Valid records because the available evidence does not establish metric impact or customer-side addressability.
 - Non-Valid records receive Low confidence and a HumanReviewFlag.
 
-## 5. Human review and quality assurance
+## 5. Review and quality assurance
 
 ### 5.1 Project-owner review of the 20-review reference set
 
@@ -114,9 +117,9 @@ Approval is recorded in the canonical CSV using:
 - `Annotator = User`
 - `AnnotatorStatus = Approved by user`
 
-The reference labels were AI-assisted and subsequently reviewed and approved by the project owner.
+I manually labelled all 20 selected reviews, assigning reference labels for theme, subtheme, sentiment and repeat-booking impact based on the review text and supporting evidence. I then checked and validated each annotation, resolving cases where the classification did not adequately reflect the customer's stated experience. I approved the final 20 reference annotations on 10 December 2026 before comparing them with the Discovery Engine's output.
 
-**Review process:** Twenty real customer reviews were used as a reference set. AI-assisted reference labels were presented for project-owner review. The project owner examined and approved all 20 records, including their reference classifications and evidence. The resulting approved labels were used to compare the final engine output.
+The golden set was used to compare engine output against my reference labels.
 
 **Sampling:** Deterministic stratified sampling (seed 42) over the 1,480 eligible reviews:
 
@@ -125,7 +128,7 @@ The reference labels were AI-assisted and subsequently reviewed and approved by 
 - No Reddit or Trustpilot records in the selected 20.
 - All 9 themes represented.
 - Ratings 1–5: 9 × 1-star, 2 × 2-star, 3 × 3-star, 2 × 4-star and 4 × 5-star.
-- Sentiments: 12 Negative, 4 Positive, 3 Mixed and 1 Neutral.
+- Sentiments (20 approved golden-set reference annotations): 12 Negative, 4 Positive, 3 Mixed and 1 Neutral.
 - Text lengths: 81–1,579 characters.
 - No synthetic, duplicate, earnings-call or quick-service records.
 
@@ -153,6 +156,33 @@ Calculated by `compare_golden_set.py --agree` against the final V1 workflow outp
 | Sentiment | 80.0% | 16/20 |
 | RepeatBookingImpact | 65.0% | 13/20 |
 
+**Compact 20-review comparison: reference labels versus engine output.**
+
+| Review ID | Source | Reference theme | Reference subtheme | Engine theme | Engine subtheme | Agreement |
+|---|---|---|---|---|---|---|
+| 1eb70973-2940-4bef-ad97-67094b636386 | Google Play Store | App & Technology | App Malfunction | App & Technology | App Malfunction | Agree |
+| 7a9e6c4b-0c80-4cf2-942a-bcc5f74605ad | Google Play Store | App & Technology | App Malfunction | App & Technology | App Malfunction | Agree |
+| 1c783e70-abae-406c-971a-0d89cd8b97e2 | Google Play Store | Booking & Availability | Booking Cancellation | Booking & Availability | Booking Cancellation | Agree |
+| 28cee46e-288a-4967-a514-73af677203f6 | Google Play Store | Booking & Availability | Booking Cancellation | Booking & Availability | Booking Cancellation | Agree |
+| 49e9513b-db63-4569-b0a8-092d4132439f | Google Play Store | Convenience | Bulky App Access for Lock Feature | Convenience | Bulky App Access for Lock Feature | Agree |
+| 85820920-a89d-4326-ad34-144e8b250d97 | Google Play Store | Convenience | Ease of Use | Convenience | Ease of Use | Agree |
+| f8f45170-fd9a-49a5-ba2c-30b4befcf210 | Google Play Store | Customer Support | Poor Support Handling | Customer Support | Poor Support Handling | Agree |
+| hash_8ac89644ad59e0b8 | Apple App Store | Customer Support | Poor Support Handling | Customer Support | Support Praise | Theme only |
+| 3bcdba3c-a1bb-4c17-970a-e15b22891b14 | Google Play Store | Pricing & Transparency | Hidden Charges | Other | General Experience | Disagree |
+| ba5660f2-54ea-4df9-827b-77e9ba0e8231 | Google Play Store | Service Experience | Excellent Service | Other | General Experience | Disagree |
+| 363ccf46-2d8e-410a-b325-356ea65f88ce | Google Play Store | Other | Partner Training Suggestion | Other | Partner Training Suggestion | Agree |
+| hash_29625b91cf7d7c3b | Apple App Store | Customer Support | Poor Support Handling | Other | General Experience | Disagree |
+| 4452f001-a78c-49db-a4b1-76f510a6389c | Google Play Store | Pricing & Transparency | Price Increase | Pricing & Transparency | Price Increase | Agree |
+| hash_e462f0322d4bf7da | Apple App Store | Pricing & Transparency | Price Increase | Pricing & Transparency | Price Increase | Agree |
+| f60592fa-e1e7-4823-a026-9fbf44cef239 | Google Play Store | Professional Quality | Unprofessional Behaviour | Professional Quality | Unprofessional Behaviour | Agree |
+| hash_09a83ef87a3bc6c8 | Apple App Store | Professional Quality | Rude Behaviour | Professional Quality | Rude Behaviour | Agree |
+| 1c1f35bb-7db0-48a4-b328-b71d1f6fbb19 | Google Play Store | Service Experience | Excellent Service | Service Experience | Excellent Service | Agree |
+| hash_3669c096437dc2f5 | Apple App Store | Service Experience | Excellent Service | Service Experience | Excellent Service | Agree |
+| e4b68ac8-0849-4a2f-96c5-68daedb0054a | Google Play Store | Trust & Safety | Property Damage | Trust & Safety | Property Damage | Agree |
+| hash_cb6de989e446469e | Apple App Store | Trust & Safety | Fraud | Trust & Safety | Fraud | Agree |
+
+Agreement is based on exact match of both theme and subtheme labels. “Theme only” means the theme matched but the subtheme did not.
+
 These percentages measure agreement between the final engine output and the approved reference labels on this 20-review sample. They are not a general accuracy estimate for the full 1,480-review corpus.
 
 **Evidence quote integrity:**
@@ -179,7 +209,7 @@ These percentages measure agreement between the final engine output and the appr
 
 **Discrepancy and reconciliation note:** Earlier figures supplied for this section (Theme 30% / 6 of 20; Subtheme 5% / 1 of 20; Sentiment 65% / 13 of 20; Repeat signal 95% / 19 of 20; evidence quote exactness 18 of 20; missing 2 of 20) do not match the results calculated from the approved annotation CSV and comparison script. The approved CSV and `compare_golden_set.py --agree` produce Theme 17/20 (85%), Subtheme 16/20 (80%), Sentiment 16/20 (80%), RepeatBookingImpact 13/20 (65%), human quotes 20/20 exact and engine quotes 19/20 exact. The actual stratified sample also differs from the earlier description of four reviews per rating group. The verified artifact-based figures are reported above; no approved labels were overwritten.
 
-The 20-review golden set was reviewed and approved by the project owner as a single-reviewer quality-control exercise. Independent reviewer validation was completed separately and is documented in Section 5.4. These are distinct validation activities.
+The 20-review golden set was reviewed and approved by the project owner as a single-reviewer quality-control exercise. Independent reviewer validation is not substantiated by repository artifacts and is documented in Section 5.4. These are distinct validation activities.
 
 ### 5.2 Secondary review of 265 AI outputs
 
@@ -212,11 +242,11 @@ This was not 265 additional records, a fresh LLM run or 265 independent human an
 
 **Why the 171 unresolved records remained Incomplete:** No pattern-backed label was available for them under the existing validation rules. Examples included minimum order values, mandatory add-ons, prepaid-pack expiry, alleged theft and unsafe product reactions. Forcing labels would have required changing protected rules or misrepresenting the evidence. These records were retained as Incomplete rather than being assigned unsupported labels.
 
-### 5.3 Examples of AI Output Corrected or Rejected
+### 5.3 Examples of AI Output Corrections
 
 Source: `discovery-engine/data/audit/opencode_full/human_review_265_register.csv`, verified against original source review text.
 
-**Example 1 – Review ID `20d5117f-3a3c-4d5d-87ba-11ab49dfa7da`**
+**Example 1: Review ID `20d5117f-3a3c-4d5d-87ba-11ab49dfa7da`**
 
 - Earlier: Service Experience / Unresolved Repair; quote “Not mentioned”.
 - Corrected: Pricing & Transparency / Unexpected Charges.
@@ -224,7 +254,7 @@ Source: `discovery-engine/data/audit/opencode_full/human_review_265_register.csv
 - Reason: The review supports overcharging. The earlier repair label was not supported by the cited evidence.
 - Corrected fields: theme + subtheme + quote.
 
-**Example 2 – Review ID `64e9ba53-c9bf-41ac-acdb-e2dce4e07a22`**
+**Example 2: Review ID `64e9ba53-c9bf-41ac-acdb-e2dce4e07a22`**
 
 - Earlier: Pricing & Transparency / Unexpected Charges; quote “Not mentioned”.
 - Corrected: Professional Quality / Unprofessional Behaviour.
@@ -232,15 +262,7 @@ Source: `discovery-engine/data/audit/opencode_full/human_review_265_register.csv
 - Reason: The evidence concerns professional conduct rather than unexpected charges.
 - Corrected fields: theme + subtheme + quote.
 
-**Example 3 – Review ID `0397e6af-90bf-4dd3-9de2-dce87b6d4ea1`**
-
-- Earlier: Service Experience / Poor Service Quality.
-- Corrected: Other / General Experience.
-- Evidence: “I wish I could give lower ratings…”.
-- Reason: The text did not support the narrower service-failure label.
-- Corrected fields: theme + subtheme.
-
-**Example 4 – Review ID `e99e89e6-b88c-499c-912e-3e1984af3bf5`**
+**Example 3: Review ID `e99e89e6-b88c-499c-912e-3e1984af3bf5`**
 
 - Earlier: Convenience / Ease of Use; quote “Not mentioned”.
 - Corrected: Convenience / Ease of Use.
@@ -248,27 +270,21 @@ Source: `discovery-engine/data/audit/opencode_full/human_review_265_register.csv
 - Reason: The classification was supported, but the evidence quote was missing.
 - Corrected fields: quote.
 
-**Example 5 – Review ID `0d75cc47-42b4-4eba-b588-ad47fca80873`**
-
-- Earlier: Service Experience / Poor Work Quality; quote “Not mentioned”.
-- Corrected: Service Experience / Average Service.
-- Evidence: “Facial services are below average”.
-- Reason: The review supports below-average service, not the more specific poor-work-quality label.
-- Corrected fields: subtheme + quote.
+Two further correction examples are available in the supporting review register: `discovery-engine/data/audit/opencode_full/human_review_265_register.csv`.
 
 ### 5.4 Independent reviewer validation
 
-**Status: COMPLETED.**
+**Status: Not substantiated by repository artifacts.** Other project reports (`FINAL_SUBMISSION_READINESS_REPORT.md`, `DELIVERABLES_INDEX.md`) describe the golden-set review as single-reviewer and state that a second independent reviewer would strengthen the gold standard.
 
-Independent reviewer validation was completed as a separate project validation activity. It is distinct from the project-owner golden-set review described in Section 5.1. No formal inter-rater reliability statistics are claimed in this Evidence Log.
+It is distinct from the project-owner golden-set review described in Section 5.1. No formal inter-rater reliability statistics are claimed in this Evidence Log.
 
 The project-owner golden-set approval details and comparison results in Section 5.1 are preserved.
 
 ### 5.5 Customer interviews
 
-**Status: COMPLETED.**
+**Status: Not completed (fieldwork pending).** The repository records fieldwork as pending and states that no customer interviews have been conducted. No interview transcripts, recordings, interview-specific participant records or interview findings were found in the repository.
 
-Customer interviews are a completed project requirement. Interview evidence and findings are separate from the public review corpus (1,480 eligible reviews) and from survey responses. Interview participants are not combined with the survey respondent count or the 1,480 public reviews, and interview responses are not part of the public review corpus counts.
+Interview evidence and findings are separate from the public review corpus (1,480 eligible reviews) and from survey responses. Interview participants are not combined with the survey respondent count or the 1,480 public reviews, and interview responses are not part of the public review corpus counts.
 
 The public review corpus counts, source details, dataset snapshot hash and dates, golden-set results and correction examples remain unchanged.
 
@@ -291,7 +307,7 @@ Observed classification and evidence-quality problems. These are not proof of ac
 - No causal impact on the assignment's 90-day repeat-booking metric is established.
 - The final corpus combines different processing methods: rule-based processing for 1,110 records, 105 original LLM attempts and AI-assisted secondary evidence review of 265 records.
 - Deterministic rules are guardrails, not complete semantic understanding.
-- The 20-review reference set is a small, AI-assisted quality-control sample reviewed and approved by the project owner. Independent reviewer validation was completed separately (Section 5.4). The project-owner approval and independent reviewer validation are distinct activities. No formal inter-rater reliability statistics are claimed.
+- The 20-review reference set is a small quality-control sample reviewed and approved by the project owner. Independent reviewer validation is not substantiated by repository artifacts (Section 5.4). The project-owner approval and independent reviewer validation are distinct activities. No formal inter-rater reliability statistics are claimed.
 - 171 records remain Incomplete.
 - No numeric opportunity score is claimed. `OpportunityScore` is not scored for Valid records.
 - Public reviews are qualitative evidence; they cannot establish actual 90-day repeat booking or causality.
@@ -300,7 +316,7 @@ Observed classification and evidence-quality problems. These are not proof of ac
 - 1,110 records are rule-based only and have not received individual LLM analysis.
 - Opportunity is not scored because the available evidence does not establish 90-day metric impact or customer-side addressability.
 - The 20-review golden set is a quality-control sample, not a statistically representative sample of all Urban Company customers.
-- Customer interviews are a completed project requirement (Section 5.5). The interview guide and synthesis template remain supporting artifacts. Interview evidence is separate from the public review corpus.
+- Customer interviews are not completed; fieldwork is pending (Section 5.5). The interview guide and synthesis template remain supporting artifacts. Interview evidence is separate from the public review corpus.
 
 **What the engine can and cannot establish about 90-day repeat booking**
 
@@ -342,8 +358,8 @@ The review and validation work resulted in the following corrections and safegua
 **Final status**
 
 - Golden-set review complete: 20/20 approved by the project owner; single reviewer.
-- Independent reviewer validation: completed (Section 5.4).
-- Customer interviews: completed (Section 5.5).
+- Independent reviewer validation: not substantiated by repository artifacts (Section 5.4).
+- Customer interviews: not completed; fieldwork pending (Section 5.5).
 - Secondary evidence review complete: 265 records; 94 corrected; 171 remain Incomplete.
 - Final corpus: 1,480 eligible records; 1,309 Valid; 171 Incomplete; 0 Excluded.
 - Opportunity scores remain unscored.
